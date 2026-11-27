@@ -1,0 +1,85 @@
+---
+type: design-doc
+status: draft
+created: 2026-11-27
+target-ship: 2027-01-15
+---
+# Night Shift - Design Doc
+
+**Idea note:** [[projects/roblox/ideas/Night Shift|Night Shift]]
+**Studio place:** Untitled Experience (placeId 112959320129329), to be renamed.
+**Servers:** single-player (1 player per server). Simpler AI, no sync issues, fits "alone at the station".
+
+## Core loop
+1. Shift starts 12:00 AM. One shift = ~6 real minutes (1 game hour = 60 s).
+2. Random tasks: serve customers (shop items or fuel), restock, refuel generator.
+3. Generator burns fuel. No fuel = station goes dark = threat gets bolder.
+4. Random night events, harder each night.
+5. Survive to 6:00 AM: cash + XP.
+6. Buy upgrades between shifts. Next night.
+
+## The threat: the Lamplighter (designed 2026-11-27)
+Full spec + reasoning: [[brainstorms/2026-11-27-lamplighter-design|Lamplighter design capture]]
+- Who: the station's old night worker, caught in the dark decades ago. Wants the light and your place behind the counter. Light burns it.
+- Look: ~10 studs, too thin, stooped, old station uniform + cap, name tag shows YOUR username, dark oil lantern, no face.
+- Movement: Watching (head tracks you, never approaches while lit) / Creeping (moves when unseen, freezes when seen, new pose each time) / Darkness (stutter-step every 0.5s, never runs).
+- Signature: Imperfect Mimicry. Rarely copies you (stop, turn, crouch, strafe), delayed and slightly wrong. Paranoia, not patterns.
+- Light: flashlight on batteries pushes it back slowly, never defeats it. Signature visual: reaches a long arm toward the beam, fingers twitch, recoils, electrical crackle. Can intimidate in light, can only hurt in darkness. "Light is safety, not walls."
+- Sound: no monster sounds. Forest goes quiet, lantern creak, switch clicks on stutter steps, rare false footsteps, rare slow jingle hum, reaching hum. All 3D. No distance meter.
+- Catch: darkness only, 1.5s grab window (flashlight or light interrupts). Death: "Taking your place" scene, it stands where you serve, wearing your name tag. No scream.
+- Escalation: N1 watch, N2 creep, N3 hunt + mimicry, N4+ bolder. Quiet 12-1 AM, peak 3-5 AM.
+
+## Systems
+| System | Who builds it | Milestone | Status |
+|---|---|---|---|
+| Map + lighting | Claude (with me reviewing) | M1 | todo |
+| Interaction framework (prompts, doors, lights) | Claude | M2 | done 2026-11-27 |
+| Shift clock + win/lose | **me** | M2 | done 2026-11-27 |
+| Generator + power | Claude | M2 | done 2026-11-27 (tune drain after real-speed playtest) |
+| Customers + orders | Claude | M3 | done 2026-11-27 (walk-in + fuel cars) |
+| Inventory (server-validated) | Claude | M3 | done 2026-11-27 (Carry: one item in hand) |
+| Night events | Claude | M4 | todo |
+| Lamplighter AI | Claude | M4 | todo |
+| Economy + upgrades | Claude | M5 | todo |
+| DataStore saving | Claude (I review every line) | M5 | todo |
+| UI (menu, HUD, shop, end screens) | Claude | M6 | todo |
+| Audio | Claude | M6 | todo |
+
+## Milestones
+- [x] M1 (Nov 28 - Dec 4): Map. Status 2026-11-27: blockout, storefront, signs, lighting, 420-tree forest (user's pine, tall trunk) done; props in progress. Station, shop interior, pumps, parking, generator room, storage, forest edge, road. Lighting + fog.
+- [x] M2 (Dec 5 - 11): Interactions, shift clock, generator. Play a full empty night.
+- [x] M3 (Dec 12 - 18): Customers, orders, inventory. Earn cash.
+- [ ] M4 (Dec 19 - 25): 4 events + Lamplighter. Can lose.
+- [ ] M5 (Dec 26 - Jan 1): Upgrades, scaling difficulty, saving.
+- [ ] M6 (Jan 2 - 8): UI polish, audio, mobile.
+- [ ] M7 (Jan 9 - 15): Playtests, fixes, thumbnail, publish.
+
+## Art pass (after M4, once layout is locked)
+Decision 2026-11-27: go ahead with gameplay now, remodel later, so art isn't redone when the layout changes.
+Keep as is: forest (user's pine), night lighting, layout, neon details.
+Remodel in Blender:
+- [ ] Shop building: real roof, window frames, door, wall trim
+- [ ] Pumps + canopy as proper models
+- [ ] Shelves, counter, cooler, register, coffee machine
+- [ ] Generator shed + generator (player stares at it every night)
+- [ ] Dead trees (same style as the pine)
+- [ ] The Lamplighter
+- [ ] Product items (chips, soda, coffee, batteries, fuel can)
+- [ ] Flashlight in hand + arm "hold up" pose animation
+- [ ] Player crouch pose animation (crouch currently = slower walk + lower camera)
+- [ ] Fuel customer cars (several models)
+- [ ] Customer NPC looks (clothing, faces) beyond the 3 color variants
+- [ ] Desk clock
+
+## v1 cut (honest scope)
+In: 4 shop items + fuel, 3 customer types, 4 events (outage, knocking, flicker, silhouette), 6 upgrades.
+Out for v1.1: security cameras, "unusual customer" + "forest movement" events, more customer behaviors.
+
+## Upgrades (v1)
+Better generator (slower burn), bigger fuel can, faster movement, stronger flashlight (range + push), stronger doors (hold longer), more storage slots.
+
+## Out of scope (v1)
+Multiplayer, multiple maps, pets, trading.
+
+## Decisions
+Log big ones in [[decisions/log]].

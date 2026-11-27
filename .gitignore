@@ -7,3 +7,7 @@ node_modules/
 .claude/settings.local.json
 audits/
 brainstorms/
+
+# Obsidian per-device state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json

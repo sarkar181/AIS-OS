@@ -1,0 +1,15 @@
+{
+  "newFileLocation": "folder",
+  "newFileFolderPath": "projects/roblox/ideas",
+  "attachmentFolderPath": "projects/roblox/assets",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "relative",
+  "userIgnoreFilters": [
+    "archives/",
+    "audits/",
+    ".claude/",
+    ".agents/",
+    "scripts/",
+    "docs/"
+  ]
+}
