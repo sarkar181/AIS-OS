@@ -11,3 +11,6 @@ brainstorms/
 # Obsidian per-device state
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+
+# Blender auto-backups
+*.blend1

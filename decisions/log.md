@@ -97,3 +97,33 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 **Alternatives considered:** Restart same night (current free behaviour), skip to next night (buys past quota/danger), full reset to $0, R$ 49, unlimited revives.
 
 **Owner:** yungpl4to
+
+## 2026-11-28 - Night Shift: cashier redesign (M4.5)
+
+**Decision:** Replace "deliver the requested item" with real checkout: customers browse, take items from shelves, put them on the belt, the player scans each one into a POS screen, customer pays and leaves. Front door becomes automatic sliding glass. Fuel-pump customers walk in and pay at the register. The player keeps carrying for their own use only (fuel can to the generator, batteries). Customers react to the Lamplighter by threat level (uneasy, stare, drop baskets, run, hide). Night 1 sightings vanish when looked at instead of standing still. The checkout counter is moved next to the entrance and built first, because queue spots, the scanner and customer paths depend on it.
+
+**Why:** The old loop was repetitive and didn't feel like a cashier job. Ordinary work makes the horror land harder, and customers in the store give the Lamplighter something to disrupt.
+
+**Alternatives considered:** Keep delivery customers. Keep the swing door. Fuel customers auto-pay. Remove carrying completely.
+
+**Owner:** yungpl4to
+
+## 2026-11-28 - Night Shift: Pinewood mart model replaces the old shop
+
+**Decision:** Use the user's gas-station-mart model as the whole building (shop, canopy, pumps, lot). It was rebuilt in Studio as 1,616 plain Parts (every piece of the model is a box), not uploaded meshes. Every product is its own part, so customers can take real items. The front doors become automatic sliding glass that needs generator power; with the power out they are opened by hand. The old shop, the custom checkout lane and the old props are archived in ServerStorage, not deleted. The working checkout parts (scanner, belt, POS, card terminal) get fitted onto the model's own counter in step 2.
+
+**Why:** The user prefers their model's look. Parts instead of meshes give exact collisions for players, customers and the Lamplighter's line-of-sight checks, individually pickable products, and no upload or moderation wait.
+
+**Alternatives considered:** Use the model only as a layout blueprint. Use only its interior pieces. Upload it as meshes.
+
+**Owner:** yungpl4to
+
+## 2026-11-30 - Night Shift: 1-4 player co-op (replaces single-player)
+
+**Decision:** Night Shift becomes 1-4 player co-op. A lobby comes later: players form a group, choose 1-4, and are sent together into a private server. When the Lamplighter catches a player, they spectate a living teammate until dawn; the shift keeps running; if everyone is caught, the night is lost. A caught player can be revived with Robux, paid by themselves or by a teammate. Money: one shared team quota per night, each player keeps their own cash for their own upgrades. Order: server size 4, Lamplighter multi-target, per-player peripheral sightings, death -> spectate + Robux revive (self or teammate), money check, then saving (built multiplayer-ready), then the lobby. The story line moves to the first update after launch.
+
+**Why:** The big Roblox horror hits are co-op, and playing with friends drives recommendations. Co-op fits the station naturally (register, fuel, generator) and the Lamplighter gets scarier when it picks off whoever is alone in the dark. The paid revive becomes a co-op purchase.
+
+**Alternatives considered:** Stay single-player (simpler, worse growth). 1-2 duo. 1-6 (horror weakens). Teammate revive by reaching the body with a light (more to build). Respawn after a delay (death stops being scary). Fully shared wallet. Fully separate quotas.
+
+**Owner:** yungpl4to

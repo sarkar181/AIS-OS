@@ -8,7 +8,7 @@ target-ship: 2027-01-15
 
 **Idea note:** [[projects/roblox/ideas/Night Shift|Night Shift]]
 **Studio place:** Untitled Experience (placeId 112959320129329), to be renamed.
-**Servers:** single-player (1 player per server). Simpler AI, no sync issues, fits "alone at the station".
+**Servers:** 1-4 player co-op (decided 2026-11-30, see [[decisions/log]]). Lobby later: group picks 1-4, private server. Caught = spectate till dawn, all caught = night lost, Robux revive (self or teammate). Shared nightly quota, own wallet.
 
 ## Core loop
 1. Shift starts 12:00 AM. One shift = ~6 real minutes (1 game hour = 60 s).
@@ -20,6 +20,7 @@ target-ship: 2027-01-15
 
 ## The threat: the Lamplighter (designed 2026-11-27)
 Full spec + reasoning: [[brainstorms/2026-11-27-lamplighter-design|Lamplighter design capture]]
+Story, envelope, endings (draft 2026-11-30): [[projects/roblox/design-docs/Night Shift - Lamplighter Legend|Lamplighter Legend]]
 - Who: the station's old night worker, caught in the dark decades ago. Wants the light and your place behind the counter. Light burns it.
 - Look: ~10 studs, too thin, stooped, old station uniform + cap, name tag shows YOUR username, dark oil lantern, no face.
 - Movement: Watching (head tracks you, never approaches while lit) / Creeping (moves when unseen, freezes when seen, new pose each time) / Darkness (stutter-step every 0.5s, never runs).
@@ -38,8 +39,8 @@ Full spec + reasoning: [[brainstorms/2026-11-27-lamplighter-design|Lamplighter d
 | Generator + power | Claude | M2 | done 2026-11-27 (tune drain after real-speed playtest) |
 | Customers + orders | Claude | M3 | done 2026-11-27 (walk-in + fuel cars) |
 | Inventory (server-validated) | Claude | M3 | done 2026-11-27 (Carry: one item in hand) |
-| Night events | Claude | M4 | todo |
-| Lamplighter AI | Claude | M4 | todo |
+| Night events | Claude | M4 | in progress: flicker done, knocking done 2026-11-30, silhouette = Peripheral Watcher done; random outage done 2026-11-30 |
+| Lamplighter AI | Claude | M4 | mostly done 2026-11-29 (watch, hunt, mimicry, peripheral, death scene, sound; rig not yet the in-game hunter) |
 | Economy + upgrades | Claude | M5 | todo |
 | DataStore saving | Claude (I review every line) | M5 | todo |
 | UI (menu, HUD, shop, end screens) | Claude | M6 | todo |

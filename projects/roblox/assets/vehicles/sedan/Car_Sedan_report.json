@@ -1,0 +1,405 @@
+{
+ "vehicle": "Car_Sedan",
+ "objects": {
+  "Body_Paint": {
+   "tris": 1996,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 2.8032,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.875,
+    -2.14,
+    0.2
+   ],
+   "max": [
+    0.875,
+    2.14,
+    1.4
+   ]
+  },
+  "Body_Trim": {
+   "tris": 1326,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.64022,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.9803,
+    -2.2,
+    0.15
+   ],
+   "max": [
+    0.9803,
+    2.2,
+    1.3724
+   ]
+  },
+  "Glass": {
+   "tris": 72,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.01771,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.8048,
+    -0.9,
+    0.9209
+   ],
+   "max": [
+    0.8048,
+    1.535,
+    1.3676
+   ]
+  },
+  "Interior": {
+   "tris": 300,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.62417,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.76,
+    -0.86,
+    0.4
+   ],
+   "max": [
+    0.76,
+    1.5,
+    1.3145
+   ]
+  },
+  "Tire_FL": {
+   "tris": 240,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.03324,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.648,
+    -1.63,
+    0.0
+   ],
+   "max": [
+    0.842,
+    -1.01,
+    0.62
+   ]
+  },
+  "Tire_FR": {
+   "tris": 240,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.03324,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.842,
+    -1.63,
+    0.0
+   ],
+   "max": [
+    -0.648,
+    -1.01,
+    0.62
+   ]
+  },
+  "Tire_RL": {
+   "tris": 240,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.03324,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.648,
+    1.01,
+    0.0
+   ],
+   "max": [
+    0.842,
+    1.63,
+    0.62
+   ]
+  },
+  "Tire_RR": {
+   "tris": 240,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.03324,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.842,
+    1.01,
+    0.0
+   ],
+   "max": [
+    -0.648,
+    1.63,
+    0.62
+   ]
+  },
+  "Rim_FL": {
+   "tris": 200,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.01634,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.675,
+    -1.516,
+    0.114
+   ],
+   "max": [
+    0.829,
+    -1.124,
+    0.506
+   ]
+  },
+  "Rim_FR": {
+   "tris": 200,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.01634,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.829,
+    -1.516,
+    0.114
+   ],
+   "max": [
+    -0.675,
+    -1.124,
+    0.506
+   ]
+  },
+  "Rim_RL": {
+   "tris": 200,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.01634,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.675,
+    1.124,
+    0.114
+   ],
+   "max": [
+    0.829,
+    1.516,
+    0.506
+   ]
+  },
+  "Rim_RR": {
+   "tris": 200,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.01634,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.829,
+    1.124,
+    0.114
+   ],
+   "max": [
+    -0.675,
+    1.516,
+    0.506
+   ]
+  },
+  "Headlight_L": {
+   "tris": 28,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.00084,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.3285,
+    -2.152,
+    0.48
+   ],
+   "max": [
+    0.7661,
+    -2.0833,
+    0.6
+   ]
+  },
+  "Headlight_R": {
+   "tris": 28,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.00084,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.7661,
+    -2.152,
+    0.48
+   ],
+   "max": [
+    -0.3285,
+    -2.0833,
+    0.6
+   ]
+  },
+  "Taillight_L": {
+   "tris": 28,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.00082,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.4932,
+    2.0808,
+    0.62
+   ],
+   "max": [
+    0.7959,
+    2.152,
+    0.79
+   ]
+  },
+  "Taillight_R": {
+   "tris": 28,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.00082,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.7959,
+    2.0808,
+    0.62
+   ],
+   "max": [
+    -0.4932,
+    2.152,
+    0.79
+   ]
+  },
+  "Plate_Front": {
+   "tris": 12,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.0007,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.152,
+    -2.208,
+    0.275
+   ],
+   "max": [
+    0.152,
+    -2.191,
+    0.41
+   ]
+  },
+  "Plate_Rear": {
+   "tris": 12,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.00057,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    -0.152,
+    2.137,
+    0.62
+   ],
+   "max": [
+    0.152,
+    2.15,
+    0.765
+   ]
+  },
+  "FuelCap": {
+   "tris": 28,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_normals": 0,
+   "signed_volume": 0.00016,
+   "ngons": 0,
+   "degenerate": 0,
+   "materials": 1,
+   "min": [
+    0.8488,
+    1.4015,
+    0.7215
+   ],
+   "max": [
+    0.875,
+    1.5585,
+    0.8785
+   ]
+  }
+ },
+ "total_tris": 5618,
+ "bounds_all": {
+  "min": [
+   -0.98,
+   -2.208,
+   0.0
+  ],
+  "max": [
+   0.98,
+   2.2,
+   1.4
+  ]
+ },
+ "length": 4.408,
+ "height": 1.4,
+ "width_body": 1.75,
+ "width_mirrors": 1.96,
+ "tire_min_z": 0.0,
+ "wheel_diameter": 0.62,
+ "fails": []
+}

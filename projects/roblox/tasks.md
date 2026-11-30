@@ -9,5 +9,6 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 ## Next
 - [x] Build first core system myself: shift clock (12 AM-6 AM, win/lose, night loop) 2026-11-27
 - [ ] Set up Roblox Creator Dashboard tracking once the game is published
+- [ ] Roblox standards backlog (mobile, tutorial, settings, badges...): see design-docs/Night Shift - Roblox Standards Gaps.md
 
 ## Done

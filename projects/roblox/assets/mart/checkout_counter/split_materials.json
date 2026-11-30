@@ -1,0 +1,194 @@
+{
+ "materials": {
+  "Bag_White": {
+   "color": "#eae7e0",
+   "rough": 0.6,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Cardboard": {
+   "color": "#a47c51",
+   "rough": 0.85,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Display_VFD": {
+   "color": "#12201b",
+   "rough": 0.2,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#246b4b"
+  },
+  "FloorMat": {
+   "color": "#5a5851",
+   "rough": 0.8,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Gum_Blue": {
+   "color": "#325fa7",
+   "rough": 0.4,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Gum_Green": {
+   "color": "#33894f",
+   "rough": 0.4,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Gum_Red": {
+   "color": "#b22a2e",
+   "rough": 0.4,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Kick_Scuffed": {
+   "color": "#3d3a36",
+   "rough": 0.85,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Laminate_Speckle": {
+   "color": "#7e786d",
+   "rough": 0.55,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Lighter_Yellow": {
+   "color": "#dfb42e",
+   "rough": 0.35,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Metal_Trim": {
+   "color": "#a8aaac",
+   "rough": 0.35,
+   "metal": 1.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Panel_OffWhite": {
+   "color": "#d5cebe",
+   "rough": 0.7,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Paper_White": {
+   "color": "#f1efe7",
+   "rough": 0.8,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Plastic_Beige": {
+   "color": "#c8c0ac",
+   "rough": 0.5,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Plastic_Black": {
+   "color": "#222223",
+   "rough": 0.45,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Plexi_Clear": {
+   "color": "#dee8eb",
+   "rough": 0.05,
+   "metal": 0.0,
+   "alpha": 0.18,
+   "emit": "#ffffff"
+  },
+  "Rubber_Belt": {
+   "color": "#252526",
+   "rough": 0.9,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Scanner_Glass": {
+   "color": "#1c2722",
+   "rough": 0.08,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  },
+  "Scanner_Red": {
+   "color": "#2e110e",
+   "rough": 0.1,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#791912"
+  },
+  "Screen_Glass": {
+   "color": "#161d1b",
+   "rough": 0.15,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#132e22"
+  },
+  "Wood_Laminate": {
+   "color": "#856441",
+   "rough": 0.65,
+   "metal": 0.0,
+   "alpha": 1.0,
+   "emit": "#ffffff"
+  }
+ },
+ "objects": [
+  "Bag_Rack__Bag_White",
+  "Bag_Rack__Metal_Trim",
+  "Belt_or_Mat__Metal_Trim",
+  "Belt_or_Mat__Plastic_Black",
+  "Belt_or_Mat__Rubber_Belt",
+  "Card_Terminal__Display_VFD",
+  "Card_Terminal__Kick_Scuffed",
+  "Card_Terminal__Metal_Trim",
+  "Card_Terminal__Plastic_Beige",
+  "Card_Terminal__Plastic_Black",
+  "Cash_Drawer__Metal_Trim",
+  "Cash_Drawer__Plastic_Black",
+  "Counter_Body__Kick_Scuffed",
+  "Counter_Body__Metal_Trim",
+  "Counter_Body__Panel_OffWhite",
+  "Counter_Body__Wood_Laminate",
+  "Customer_Display__Display_VFD",
+  "Customer_Display__Metal_Trim",
+  "Customer_Display__Plastic_Black",
+  "Impulse_Rack__Gum_Blue",
+  "Impulse_Rack__Gum_Green",
+  "Impulse_Rack__Gum_Red",
+  "Impulse_Rack__Lighter_Yellow",
+  "Impulse_Rack__Metal_Trim",
+  "Keyboard__Plastic_Beige",
+  "POS_Monitor__Plastic_Black",
+  "POS_Monitor__Screen_Glass",
+  "Plexi_Shield__Metal_Trim",
+  "Plexi_Shield__Plexi_Clear",
+  "Receipt_Printer__Kick_Scuffed",
+  "Receipt_Printer__Paper_White",
+  "Receipt_Printer__Plastic_Black",
+  "Scanner_Flat__Plastic_Black",
+  "Scanner_Flat__Scanner_Glass",
+  "Scanner_Tower__Plastic_Black",
+  "Scanner_Tower__Scanner_Red",
+  "Shelf_Stock__Bag_White",
+  "Shelf_Stock__Cardboard",
+  "Shelf_Stock__Paper_White",
+  "Worktop__Laminate_Speckle",
+  "Worktop__Metal_Trim"
+ ]
+}
