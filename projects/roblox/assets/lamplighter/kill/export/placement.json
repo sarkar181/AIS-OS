@@ -1,0 +1,25 @@
+{
+ "note": "Offset of each new part's bounding-box centre from the ORIGINAL Torso part centre, Roblox studs, in the rig's own frame. new.CFrame = oldTorso.CFrame * CFrame.new(offset)",
+ "offsets": {
+  "Torso": [
+   -0.0,
+   0.066,
+   0.0
+  ],
+  "CoatVoid": [
+   0.028,
+   -0.7059,
+   -0.1487
+  ],
+  "CoatFront": [
+   0.028,
+   -0.7054,
+   -0.3034
+  ],
+  "Tendrils": [
+   -0.0493,
+   0.8037,
+   -5.1246
+  ]
+ }
+}
