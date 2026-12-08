@@ -1,0 +1,326 @@
+{
+ "Room_Walls": {
+  "tris": 276,
+  "ok": true,
+  "fails": [],
+  "surface": "Plaster"
+ },
+ "Room_Floor": {
+  "tris": 12,
+  "ok": true,
+  "fails": [],
+  "surface": "FloorWood"
+ },
+ "Room_Ceiling": {
+  "tris": 12,
+  "ok": true,
+  "fails": [],
+  "surface": "Ceiling"
+ },
+ "Room_Skirting": {
+  "tris": 60,
+  "ok": true,
+  "fails": [],
+  "surface": "Skirting"
+ },
+ "Window_Frame": {
+  "tris": 180,
+  "ok": true,
+  "fails": [],
+  "surface": "WindowFrame"
+ },
+ "Window_Sill": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "WindowFrame"
+ },
+ "Window_Glass": {
+  "tris": 12,
+  "ok": true,
+  "fails": [],
+  "surface": "Glass"
+ },
+ "Window_Blinds": {
+  "tris": 180,
+  "ok": true,
+  "fails": [],
+  "surface": "Blind"
+ },
+ "Door_Leaf": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "DoorWood"
+ },
+ "Door_Handle": {
+  "tris": 240,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalChrome"
+ },
+ "Desk_Top": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "DeskTop"
+ },
+ "Desk_Legs": {
+  "tris": 220,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalDark"
+ },
+ "Desk_Drawers": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "DeskTop"
+ },
+ "Desk_DrawerFronts": {
+  "tris": 132,
+  "ok": true,
+  "fails": [],
+  "surface": "DeskTop"
+ },
+ "Desk_DrawerPulls": {
+  "tris": 132,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalChrome"
+ },
+ "Monitor_Body": {
+  "tris": 252,
+  "ok": true,
+  "fails": [],
+  "surface": "CRTBody"
+ },
+ "Monitor_Screen": {
+  "tris": 392,
+  "ok": true,
+  "fails": [],
+  "surface": "ScreenGlass"
+ },
+ "Monitor_Stand": {
+  "tris": 320,
+  "ok": true,
+  "fails": [],
+  "surface": "CRTBody"
+ },
+ "Monitor_Buttons": {
+  "tris": 160,
+  "ok": true,
+  "fails": [],
+  "surface": "BlackPlastic"
+ },
+ "Monitor_PowerLED": {
+  "tris": 12,
+  "ok": true,
+  "fails": [],
+  "surface": "Bulb"
+ },
+ "PC_Tower": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "CRTBody"
+ },
+ "PC_Front": {
+  "tris": 24,
+  "ok": true,
+  "fails": [],
+  "surface": "BlackPlastic"
+ },
+ "PC_LED": {
+  "tris": 12,
+  "ok": true,
+  "fails": [],
+  "surface": "Bulb"
+ },
+ "Keyboard_Body": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "KeyPlastic"
+ },
+ "Keyboard_Keys": {
+  "tris": 3036,
+  "ok": true,
+  "fails": [],
+  "surface": "KeyPlastic"
+ },
+ "MousePad": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "MousePad"
+ },
+ "Mouse": {
+  "tris": 158,
+  "ok": true,
+  "fails": [],
+  "surface": "KeyPlastic"
+ },
+ "Mouse_Cable": {
+  "tris": 48,
+  "ok": true,
+  "fails": [],
+  "surface": "KeyPlastic"
+ },
+ "Chair_Base": {
+  "tris": 408,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalDark"
+ },
+ "Chair_Cushions": {
+  "tris": 88,
+  "ok": true,
+  "fails": [],
+  "surface": "ChairFabric"
+ },
+ "Chair_Frame": {
+  "tris": 140,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalDark"
+ },
+ "Bed_Frame": {
+  "tris": 264,
+  "ok": true,
+  "fails": [],
+  "surface": "BedWood"
+ },
+ "Bed_Mattress": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "Mattress"
+ },
+ "Bed_Duvet": {
+  "tris": 2848,
+  "ok": true,
+  "fails": [],
+  "surface": "Duvet"
+ },
+ "Bed_Pillows": {
+  "tris": 600,
+  "ok": true,
+  "fails": [],
+  "surface": "Pillow"
+ },
+ "Rack_Frame": {
+  "tris": 160,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalChrome"
+ },
+ "Rack_Garment1": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "ShirtRed"
+ },
+ "Rack_Garment2": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "ShirtGrey"
+ },
+ "Rack_Garment3": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "ShirtBlack"
+ },
+ "Rack_Garment4": {
+  "tris": 24,
+  "ok": true,
+  "fails": [],
+  "surface": "Jeans"
+ },
+ "Rack_Garment5": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "ShirtCream"
+ },
+ "Rack_Garment6": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "ShirtBlack"
+ },
+ "Rack_Hangers": {
+  "tris": 576,
+  "ok": true,
+  "fails": [],
+  "surface": "MetalChrome"
+ },
+ "Clutter_Papers": {
+  "tris": 120,
+  "ok": true,
+  "fails": [],
+  "surface": "Paper"
+ },
+ "Clutter_NoodleCup": {
+  "tris": 80,
+  "ok": true,
+  "fails": [],
+  "surface": "CupFoam"
+ },
+ "Clutter_NoodleLid": {
+  "tris": 80,
+  "ok": true,
+  "fails": [],
+  "surface": "Paper"
+ },
+ "Clutter_Mug1": {
+  "tris": 216,
+  "ok": true,
+  "fails": [],
+  "surface": "Mug"
+ },
+ "Clutter_Mug2": {
+  "tris": 216,
+  "ok": true,
+  "fails": [],
+  "surface": "Mug"
+ },
+ "Clutter_CansRed": {
+  "tris": 128,
+  "ok": true,
+  "fails": [],
+  "surface": "CanRed"
+ },
+ "Clutter_CansBlue": {
+  "tris": 64,
+  "ok": true,
+  "fails": [],
+  "surface": "CanBlue"
+ },
+ "Clutter_PenCup": {
+  "tris": 64,
+  "ok": true,
+  "fails": [],
+  "surface": "BlackPlastic"
+ },
+ "Clutter_Pens": {
+  "tris": 96,
+  "ok": true,
+  "fails": [],
+  "surface": "KeyPlastic"
+ },
+ "Clutter_DeskLamp": {
+  "tris": 208,
+  "ok": true,
+  "fails": [],
+  "surface": "LampShade"
+ },
+ "Clutter_Box": {
+  "tris": 44,
+  "ok": true,
+  "fails": [],
+  "surface": "Cardboard"
+ }
+}

@@ -1,0 +1,42 @@
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\build_pump.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\build_pump.py:295: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  decal_mat.use_nodes = True
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\build_pump.py:336: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  baked.use_nodes = True
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Info: Removed 32 vertices
+Info: Baking map saved to internal image, save it externally or pack it
+baked Color
+Info: Baking map saved to internal image, save it externally or pack it
+baked Roughness
+Info: Baking map saved to internal image, save it externally or pack it
+baked Normal
+{"PumpBody": {"tris": 3124, "min": [-2.0, -1.25, 0.0], "max": [2.0, 1.25, 8.235]}, "PumpDecals": {"tris": 88, "min": [-1.1, -0.956, 1.2], "max": [1.1, 0.956, 8.135]}}
+
+FBX export starting... 'C:\\Users\\Acer\\Documents\\milllion\\AIS-OS\\projects\\roblox\\assets\\pump\\Pump.fbx'
+export finished in 0.0200 sec.
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+21:25:53 | INFO: Starting glTF 2.0 export
+21:25:53 | INFO: Extracting primitive: PumpBody
+21:25:53 | INFO: Primitives created: 1
+21:25:53 | INFO: Extracting primitive: PumpDecals
+21:25:53 | INFO: Primitives created: 1
+21:25:53 | INFO: Finished glTF 2.0 export in 0.24588227272033691 s
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\build_pump.py:375: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\build_pump.py:384: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm.use_nodes = True
+01:09.141  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\render_front.png'
+01:24.422  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\render_front34.png'
+01:38.563  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\pump\render_back34.png'
+
+Info: Saved as "Pump.blend"
+rendered render_front.png
+rendered render_front34.png
+rendered render_back34.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

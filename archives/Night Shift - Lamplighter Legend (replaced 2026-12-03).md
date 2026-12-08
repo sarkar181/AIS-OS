@@ -37,7 +37,7 @@ The girl never spoke again, except once. She said: *"He didn't save me. He trade
 4. **Back to the fire.** "The girl never spoke again, except once. She said, 'He didn't save me. He traded me.'"
 5. **The kid asks:** "Traded you for what?" Grandma looks into the fire: "That's what the envelope is for."
 6. **Cut to black.** One lamp flickers out.
-7. **First shift.** The gas station today, on the same spot as the old road. The manager hands the player the keys: "Don't open the envelope." Camera settles on the envelope on the counter. Gameplay starts at 12:00 AM.
+7. **First shift.** The gas station today, on the same spot as the old road. The manager hands the player the keys: "Don't open the envelope." Camera settles on the envelope on the counter. Gameplay starts at 11:00 PM.
 
 ## The envelope
 Sits on the front counter. Pay shift cash to ask the Lamplighter questions. Each open shows three questions; you pick one, and the Lamplighter answers **one of the three, its choice, not yours**.

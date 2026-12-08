@@ -1,0 +1,130 @@
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\bedroom\build_bedroom.py:81: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+PIECES 54  TRIS 12866  GATE FAILS 0
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+12:44:45 | INFO: Starting glTF 2.0 export
+12:44:45 | INFO: Extracting primitive: Bed_Duvet
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Bed_Frame
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Bed_Mattress
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Bed_Pillows
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Chair_Base
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Chair_Cushions
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Chair_Frame
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_Box
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_CansBlue
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_CansRed
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_DeskLamp
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_Mug1
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_Mug2
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_NoodleCup
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_NoodleLid
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_Papers
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_PenCup
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Clutter_Pens
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Desk_DrawerFronts
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Desk_DrawerPulls
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Desk_Drawers
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Desk_Legs
+12:44:45 | INFO: Primitives created: 1
+12:44:45 | INFO: Extracting primitive: Desk_Top
+12:44:45 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Door_Handle
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Door_Leaf
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Keyboard_Body
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Keyboard_Keys
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Monitor_Body
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Monitor_Buttons
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Monitor_PowerLED
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Monitor_Screen
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Monitor_Stand
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Mouse
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Mouse_Cable
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: MousePad
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: PC_Front
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: PC_LED
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: PC_Tower
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Frame
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Garment1
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Garment2
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Garment3
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Garment4
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Garment5
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Garment6
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Rack_Hangers
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Room_Ceiling
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Room_Floor
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Room_Skirting
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Room_Walls
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Window_Blinds
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Window_Frame
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Window_Glass
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Extracting primitive: Window_Sill
+12:44:46 | INFO: Primitives created: 1
+12:44:46 | INFO: Finished glTF 2.0 export in 0.3641233444213867 s
+C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\bedroom\build_bedroom.py:525: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  glow.use_nodes = True
+01:06.016  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\bedroom\render_reference.png'
+02:08.032  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\bedroom\render_room.png'
+03:02.922  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\bedroom\render_desk.png'
+03:51.922  render           | Saved: 'C:\Users\Acer\Documents\milllion\AIS-OS\projects\roblox\assets\bedroom\render_screen.png'
+
+Info: Saved as "Bedroom.blend"
+rendered render_reference.png
+rendered render_room.png
+rendered render_desk.png
+rendered render_screen.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

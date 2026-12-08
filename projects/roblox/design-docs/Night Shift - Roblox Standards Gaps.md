@@ -25,7 +25,7 @@ Ranked by how much it hurts if missing.
 - [ ] **Analytics funnel.** Track where players quit: tutorial step, night reached, cause of death. Tells you what to fix after launch.
 - [ ] **Subtitles for sound cues.** Knocking, footsteps, the hum. Helps accessibility and phone players with sound off.
 - [ ] **Leaderboard.** Most nights survived / most cash.
-- [ ] **Clear end goal.** Set the final night (open question in [[projects/roblox/design-docs/Night Shift - Lamplighter Legend|Lamplighter Legend]]).
+- [ ] **Clear end goal.** Set the final night (the story now has 5 nights and three endings: [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|The Failed Ritual]]).
 - [ ] **Monetization beyond the revive.** Cosmetic or convenience passes (flashlight skins, uniform colors, extra battery slot). Avoid pay-to-skip-the-scare.
 
 ## Honest flag

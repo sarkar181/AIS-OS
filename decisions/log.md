@@ -127,3 +127,73 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 **Alternatives considered:** Stay single-player (simpler, worse growth). 1-2 duo. 1-6 (horror weakens). Teammate revive by reaching the body with a light (more to build). Respawn after a delay (death stops being scary). Fully shared wallet. Fully separate quotas.
 
 **Owner:** yungpl4to
+
+## 2026-12-03 - Night Shift: intro set lighting and rendering rules
+
+**Decision:** Every light in the intro sets (Workspace.IntroSets) has Shadows off. Light that must not pass through walls uses a SpotLight aimed away from the room, not a PointLight. IntroSets and every model inside it use LevelOfDetail = Disabled. Scene 1 keeps subtitles on, and voice lines are added later via `IntroConfig.Dialogue[*].Voice` once the user records them.
+
+**Why:** Shadow-casting lights rendered black in this place. With StreamingEnabled and the character waiting at the station 3000 studs away, LevelOfDetail Automatic drew the bedroom as a far-away proxy, so the room was invisible at the start of the intro. Robotic text-to-speech would break the voice brief.
+
+**Alternatives considered:** Keep shadows on and debug the black render. Move the intro sets next to the station. Move the character to the set during the intro. Use Windows text-to-speech voices.
+
+**Owner:** yungpl4to
+
+## 2026-12-03 - Night Shift: playable job form asks for a name only
+
+**Decision:** In the opening cutscene (Scene 2) the player types only a name on the job form. Email and phone are never asked: they fill in by themselves with fictional values (the email is built from the name). The name is filtered on the server (`IntroNameFilter`, TextService) before it is shown again, stays on that player's client, and is never saved. The form says "Type any name. Don't use your real details." Empty, idle 75 s, or filter failure falls back to "Alex Carter". Scene 3's email greets the player by the filtered first name.
+
+**Why:** The user wanted players to fill in the form themselves. Asking for an email or phone risks Roblox's personal-info rules, and younger players would type real details. Roblox requires player-typed text to be filtered before it is shown, even only to that player. Autofilled contact details keep the creepy "they already know you" beat.
+
+**Alternatives considered:** Let players type name, email and phone. Keep the form fully scripted with no player input. Show the typed name without filtering.
+
+**Owner:** yungpl4to
+
+## 2026-12-04 - Night Shift: manager character and animation set approved
+
+**Decision:** The generated "Manager V1" (R15, dynamic head, charcoal suit) is the manager's look. All 13 clips built in the test place are approved: Walk, Stop, LookBack, Idle, HeadTilt, three twitches (head, shoulder, hand), Talking, Standing_Stare, WalkAway, TurnAround and TieAdjust, plus the ManagerFace eye and blink module. The "slightly wrong" movement is controlled stillness: a perfectly level head while walking, a head-first look-back, and long near-motionless pauses. The name badge becomes a separate prop. Next: upload the clips and swap him into the game (needs a separate OK).
+
+**Why:** The movement reads as a tired man holding fear down, which fits the story better than monster-style twitching. Building and reviewing everything in a separate test place kept the game untouched until the set was approved.
+
+**Alternatives considered:** Keep the blocky placeholder. Use Roblox default walk and idle. Hand the animation to a Blender workflow.
+
+**Owner:** yungpl4to
+
+## 2026-12-05 - Night Shift: manager walks at 2.9, hurries at 3.6, animations live in ManagerBody
+
+**Decision:** The manager tours at 2.9 studs/s, the walk clip's own pace (80 steps per minute), and hurries to the car at 3.6. The 13 uploaded clips are wired into the welcome through a new module, `Systems.Manager.ManagerBody`, which owns animation, turning, eyes and twitches. `Systems.Manager` keeps the tour logic.
+
+**Why:** 4.5 and 7 were tried first and read as unrealistic: at 7 the walk clip ran 2.4x, a running cadence. Matching the clip's own pace keeps the feet planted and fits a tired, careful man. One module for the body keeps the welcome script readable and makes a later model swap safe.
+
+**Alternatives considered:** 4.5 / 7. Keeping Roblox's default 9 / 15. Putting the animation code straight into the Manager script.
+
+**Owner:** yungpl4to
+
+## 2026-12-05 - Night Shift: manager walk raised to 3.4 / 4.2, turns rebuilt
+
+**Decision:** The manager walks at 3.4 studs/s and hurries at 4.2. He follows his facing round corners (120 deg/s, started early) instead of sliding sideways. Turns of 35 deg or more on the spot use a stepping turn clip for the correct side. A mirrored left-turn clip (Manager_TurnAround_L, asset 91895433665180) was uploaded for this.
+
+**Why:** The user found 2.9 a bit slow and the turns unrealistic. Measured causes: up to 75 deg of sideways slip at corners; small turns spun on planted feet; left turns played the right-turn clip, so his head led the wrong way.
+
+**Alternatives considered:** Keep one turn clip for both sides. Use a plain rotation with no steps. Stop at every corner and turn on the spot.
+
+**Owner:** yungpl4to
+
+## 2026-12-05 - Night Shift: landscape only, no jumping
+
+**Decision:** The game is locked to landscape (`StarterGui.ScreenOrientation = LandscapeSensor`) and the player can't jump (`StarterPlayer.CharacterJumpHeight = 0`), which also removes the phone jump button.
+
+**Why:** First step of the mobile plan. Portrait was allowed but nothing was laid out for it. The game never needs a jump, and the jump button took the best thumb spot and sat on top of the action buttons and the POS panel. Checked: no script relies on jumping, and every interaction spot is reachable on foot.
+
+**Alternatives considered:** Keep the jump button and only move the action buttons. Support portrait with a second layout.
+
+**Owner:** yungpl4to
+
+## 2026-12-05 - Night Shift: phones get their own lighting tier
+
+**Decision:** Phones and tablets (touch, no keyboard) on Automatic or graphics 1-5 use a new `Mobile` lighting tier (`LightingConfig.QualityTiers.Mobile`): exposure 0.25, ambient a bit above PC, lamps x1.1, softer contrast, classic fog to 130 studs. They used to get the `Lowest` tier.
+
+**Why:** Real-phone test was nearly black. `Lowest` was built to darken low-graphics PCs (where lights spread into a flat glow), but on phones it stacked lower exposure, half the ambient, dimmer lamps and harder contrast on top of the phone's own weaker lights. Horror games keep darkness through contrast between light pools, not by dimming everything.
+
+**Alternatives considered:** Retune `Lowest` for everyone (would also brighten low-graphics PCs). A brightness slider only (still planned as fix B, but players shouldn't need it to see the store).
+
+**Owner:** yungpl4to

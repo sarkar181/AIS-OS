@@ -1,0 +1,218 @@
+{
+ "Room_Walls": {
+  "Material": "SmoothPlastic",
+  "Color": "#6f7469"
+ },
+ "Room_Floor": {
+  "Material": "WoodPlanks",
+  "Color": "#4a3626"
+ },
+ "Room_Ceiling": {
+  "Material": "SmoothPlastic",
+  "Color": "#7a7c74"
+ },
+ "Room_Skirting": {
+  "Material": "Wood",
+  "Color": "#3d3a34"
+ },
+ "Window_Frame": {
+  "Material": "Plastic",
+  "Color": "#c9c6bc"
+ },
+ "Window_Sill": {
+  "Material": "Plastic",
+  "Color": "#c9c6bc"
+ },
+ "Window_Glass": {
+  "Material": "Glass",
+  "Color": "#25303a"
+ },
+ "Window_Blinds": {
+  "Material": "Plastic",
+  "Color": "#b9b4a6"
+ },
+ "Door_Leaf": {
+  "Material": "Wood",
+  "Color": "#5a4a3a"
+ },
+ "Door_Handle": {
+  "Material": "Metal",
+  "Color": "#9a9ea3"
+ },
+ "Desk_Top": {
+  "Material": "Wood",
+  "Color": "#6b5a48"
+ },
+ "Desk_Legs": {
+  "Material": "Metal",
+  "Color": "#2b2d30"
+ },
+ "Desk_Drawers": {
+  "Material": "Wood",
+  "Color": "#6b5a48"
+ },
+ "Desk_DrawerFronts": {
+  "Material": "Wood",
+  "Color": "#6b5a48"
+ },
+ "Desk_DrawerPulls": {
+  "Material": "Metal",
+  "Color": "#9a9ea3"
+ },
+ "Monitor_Body": {
+  "Material": "Plastic",
+  "Color": "#a39a84"
+ },
+ "Monitor_Screen": {
+  "Material": "Glass",
+  "Color": "#0d1418"
+ },
+ "Monitor_Stand": {
+  "Material": "Plastic",
+  "Color": "#a39a84"
+ },
+ "Monitor_Buttons": {
+  "Material": "Plastic",
+  "Color": "#1c1d1f"
+ },
+ "Monitor_PowerLED": {
+  "Material": "Neon",
+  "Color": "#ffd9a0"
+ },
+ "PC_Tower": {
+  "Material": "Plastic",
+  "Color": "#a39a84"
+ },
+ "PC_Front": {
+  "Material": "Plastic",
+  "Color": "#1c1d1f"
+ },
+ "PC_LED": {
+  "Material": "Neon",
+  "Color": "#ffd9a0"
+ },
+ "Keyboard_Body": {
+  "Material": "Plastic",
+  "Color": "#d2ccbc"
+ },
+ "Keyboard_Keys": {
+  "Material": "Plastic",
+  "Color": "#d2ccbc"
+ },
+ "MousePad": {
+  "Material": "Fabric",
+  "Color": "#22262b"
+ },
+ "Mouse": {
+  "Material": "Plastic",
+  "Color": "#d2ccbc"
+ },
+ "Mouse_Cable": {
+  "Material": "Plastic",
+  "Color": "#d2ccbc"
+ },
+ "Chair_Base": {
+  "Material": "Metal",
+  "Color": "#2b2d30"
+ },
+ "Chair_Cushions": {
+  "Material": "Fabric",
+  "Color": "#2a2d33"
+ },
+ "Chair_Frame": {
+  "Material": "Metal",
+  "Color": "#2b2d30"
+ },
+ "Bed_Frame": {
+  "Material": "Wood",
+  "Color": "#3f3027"
+ },
+ "Bed_Mattress": {
+  "Material": "Fabric",
+  "Color": "#c6c1b3"
+ },
+ "Bed_Duvet": {
+  "Material": "Fabric",
+  "Color": "#4b5560"
+ },
+ "Bed_Pillows": {
+  "Material": "Fabric",
+  "Color": "#b7b3a6"
+ },
+ "Rack_Frame": {
+  "Material": "Metal",
+  "Color": "#9a9ea3"
+ },
+ "Rack_Garment1": {
+  "Material": "Fabric",
+  "Color": "#6a2a26"
+ },
+ "Rack_Garment2": {
+  "Material": "Fabric",
+  "Color": "#55575b"
+ },
+ "Rack_Garment3": {
+  "Material": "Fabric",
+  "Color": "#1f2022"
+ },
+ "Rack_Garment4": {
+  "Material": "Fabric",
+  "Color": "#2c3a52"
+ },
+ "Rack_Garment5": {
+  "Material": "Fabric",
+  "Color": "#bdb5a2"
+ },
+ "Rack_Garment6": {
+  "Material": "Fabric",
+  "Color": "#1f2022"
+ },
+ "Rack_Hangers": {
+  "Material": "Metal",
+  "Color": "#9a9ea3"
+ },
+ "Clutter_Papers": {
+  "Material": "SmoothPlastic",
+  "Color": "#e6e2d6"
+ },
+ "Clutter_NoodleCup": {
+  "Material": "SmoothPlastic",
+  "Color": "#e9e4d6"
+ },
+ "Clutter_NoodleLid": {
+  "Material": "SmoothPlastic",
+  "Color": "#e6e2d6"
+ },
+ "Clutter_Mug1": {
+  "Material": "SmoothPlastic",
+  "Color": "#2f4f4a"
+ },
+ "Clutter_Mug2": {
+  "Material": "SmoothPlastic",
+  "Color": "#2f4f4a"
+ },
+ "Clutter_CansRed": {
+  "Material": "Metal",
+  "Color": "#7c1a1c"
+ },
+ "Clutter_CansBlue": {
+  "Material": "Metal",
+  "Color": "#1d3a6e"
+ },
+ "Clutter_PenCup": {
+  "Material": "Plastic",
+  "Color": "#1c1d1f"
+ },
+ "Clutter_Pens": {
+  "Material": "Plastic",
+  "Color": "#d2ccbc"
+ },
+ "Clutter_DeskLamp": {
+  "Material": "Metal",
+  "Color": "#3a3c40"
+ },
+ "Clutter_Box": {
+  "Material": "Cardboard",
+  "Color": "#8e6f4e"
+ }
+}

@@ -5,10 +5,10 @@ created: 2026-11-27
 ---
 # Night Shift
 
-**One line pitch:** Run a lonely forest gas station from 12 AM to 6 AM. Serve customers, keep the lights on, and don't let the thing in the trees reach you.
+**One line pitch:** Run a lonely forest gas station from 11 PM to 5 AM. Serve customers, keep the lights on, and don't let the thing in the trees reach you.
 
 ## Core loop
-Serve customers and keep the generator fueled while watching the dark. Survive to 6 AM, get paid, upgrade, next night is harder.
+Serve customers and keep the generator fueled while watching the dark. Survive to 5 AM, get paid, upgrade, next night is harder.
 
 ## Why would someone play it?
 - Cozy job sim + slow-burn horror. Easy to learn, tense to master.
@@ -21,7 +21,7 @@ Serve customers and keep the generator fueled while watching the dark. Survive t
 
 ## Scope check
 - Ship by Jan 15, 2027: yes, if v1 is cut (see design doc).
-- Core system I build myself: shift clock (12 AM to 6 AM, win at 6 AM).
+- Core system I build myself: shift clock (11 PM to 5 AM, win at 5 AM).
 
 ## References
 - Similar genre: night-shift horror sims (genre, not a copy).
