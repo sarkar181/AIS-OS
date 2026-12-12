@@ -197,3 +197,121 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 **Alternatives considered:** Retune `Lowest` for everyone (would also brighten low-graphics PCs). A brightness slider only (still planned as fix B, but players shouldn't need it to see the store).
 
 **Owner:** yungpl4to
+
+## 2026-12-10 - Night Shift: the manager only comes at $0
+
+**Decision:** The 5 AM manager audit only happens when the player earned $0 that night. Under quota but above $0 shows a "Short tonight: $X of $Y" note and nothing else. The strike system (second night under quota = killed) is removed from `Systems.ManagerAudit`. `Story.QuotaStrikes` stays in the save layout, unused.
+
+**Why:** Matches the 2026-12-09 design (Offering Questions doc, section 8). Dying for being a little short felt unfair; the manager is the punishment for doing nothing at all.
+
+**Alternatives considered:** Keep warning-then-kill on repeat misses. Fired and replay the night.
+
+**Owner:** yungpl4to
+
+## 2026-12-10 - Night Shift: Night 1 questions prepare you for Night 2
+- Night 1 tree questions: What is this place? / How do I stay safe? / Who is the man with the lamp? / What comes tomorrow?
+- "How do I stay safe?" now tells the truth (feed the generator; hiding, not light, beats his visit). "What comes tomorrow?" warns about the 2:30 AM visit: watch the cameras, hide behind the counter, he won't look like himself.
+- "Who are you?" cut. The "Stay in the light" lie (F_Light) has no source now.
+- Why: Night 2 has no envelopes to find, so players need to learn on Night 1 that the Lamplighter comes to drop them and that they must hide. Picking those two questions = survive Night 2.
+- Next: the Lamplighter visits in a shapeshift form (model from yungpl4to later). Night 2 code untouched for now.
+
+## 2026-12-10 - Night Shift: Night 1 earnings tuned to envelope tiers
+- Night 1: 4 shop customers (was 5), 1 fuel car (was 2). Nights 2-5 unchanged.
+- Target: noob ~$20 (1 envelope), average ~$40 (2), pro ~$60 (3). Envelopes are $20.
+- Why: how well you work decides how many questions you get, so how ready you are for Night 2.
+- Backup: ServerStorage.Backup_NightPlan_2026-12-10.
+
+## 2026-12-10 - Night Shift: envelopes are paid from tonight's sales
+- Filling an envelope takes $20 from cash AND tonight's earnings, only during the shift. Spend everything and the manager comes at dawn ($0 rule).
+- Night 1 tiers: noob ~$20, average ~$40, good ~$60, pro ~$80 (3 envelopes + $20 kept).
+- Register bonuses raised for all nights: fast +50% (was 25%), perfect +$3 (was $1), receipt tip +$3 (was $1).
+- Why: greed is a risk. You can ask everything, but you must keep something to survive the audit.
+- Backups: ServerStorage.Backup_EnvTonight_2026-12-10_* and Backup_NightPlan_2026-12-10.
+
+## 2026-12-10 - Night Shift: no quota
+- The nightly quota is gone. The only money rule: $0 earned tonight at 5 AM = the manager kills you.
+- HUD shows "TONIGHT: $X" (green above $0). No "Short tonight" warning.
+- Backups: ServerStorage.Backup_NoQuota_2026-12-10_*.
+
+## 2026-12-10 - Night Shift: Night 2 visit at midnight, new Night 2 questions
+- Night 2: the Lamplighter comes at 12:00 AM sharp (was 2:30 AM). Night 1's "What comes tomorrow?" now says midnight.
+- Night 2 questions: Why do the lights matter? / When does he come next? / Tell me one of your names. / Is the counter still safe? The two new ones are the Night 3 survival questions.
+- Cut: "Will the manager help me?" (F_Manager) and "What do the symbols mean?".
+- Why: same pattern as Night 1. Each night, 2 of the 4 questions teach you how to survive the next night.
+- Backups: ServerStorage.Backup_N2Midnight_2026-12-10_*.
+
+## 2026-12-10 - Night Shift: Night 2 questions point to the road and the basement
+- Night 2: Why do the lights matter? / Is the offering safe in the dark? / Tell me one of your names. / How can I go below?
+- "Is the offering safe in the dark?" -> keep your torch on crossing the road. "How can I go below?" -> a key in the tree's roots where the Lamplighter dances.
+- Planned features these promise: road kill with torch off, the key at the tree, the basement ritual that frees the Lamplighter.
+- Replaced the Night 3 timing / counter-memory questions.
+
+## 2026-12-11 — Night 3 road rule and the four-legged Lamplighter
+- **Decision:** Nights 3-5: stepping onto the road with the torch off brings the Lamplighter out of the north trees on all fours. Torch on before he reaches you = he stops and scrambles back. He reaches you = the brain's normal soul kill.
+- **Also:** Night 3 rain starts heavy (0.8 at 11 PM, full storm by 1 AM, lightning from midnight).
+- **Why:** the Night 2 tree answer ("Keep your torch on when you cross") now has teeth. The crawl gives Night 3 a new, readable threat without new AI.
+- **How:** new `Story.RoadWatch` (server) borrows his body via `BorrowBody`; new `ReplicatedStorage.Lamplighter.CrawlGait` draws the crawl (IK hands/feet, head locked on you); `LamplighterLocomotion` got a small hook behind `Gait = "Crawl"` (approved, backup in ServerStorage). AI scripts not changed.
+
+## 2026-12-11 — Road crawl v2: stalk, charge, vanish
+- **Decision:** outside with the torch off on Nights 3-5, he crawls slowly out of the trees where you can't see him and creeps closer. Step toward the road with the torch off and he charges. Shine the torch ON him and he vanishes.
+- **Why:** more dread before the attack, and the torch becomes an aimed weapon, not just a switch.
+- **Change from v1:** a torch that is only switched on no longer stops a charge; it has to hit him.
+- Stalk waits until the player has been inside once that night (spawn is on the forecourt).
+
+## 2026-12-12 — Night 3 tree dance on CAM 01 (where the key is)
+- **Decision:** once a player knows "How can I go below?" (K_Key), the next time they open the cameras on Night 3+ the Lamplighter is dancing in front of a lone pine on CAM 01. He stares into the lens now and then, then walks off. Seeing it saves K_KeyTree. The key at that tree comes later.
+- **Where:** a new lone pine on a small dirt island at the forecourt's road edge (`04_Props.KeyTree`, between the in and out car lanes). yungpl4to picked this over the forest: the Night 3 storm fog hides anything past ~58 studs on CAM 01, so trees across the road (75-90 studs) were invisible.
+- **How:** `Story.TreeDance` (server) decides who sees it. `TreeDanceClient` draws a local-only puppet. AI, CCTV and Lamplighter scripts not changed. If missed on Night 3 it carries on to later nights until seen. Dev key ' (Quote).
+
+## 2026-12-12 - Night Shift: dev keys replaced by a click menu
+- **Decision:** the letter/number dev keys are gone. Press 0 (or tap DEV) and click a named button. Every dev feature has one.
+- **Why:** `,` (finale) and `'` (tree dance) got mixed up, and X (skip the tour) also blew a fuse.
+- **Also new:** Night 1-5 buttons, Power back on, Revive me. Tree dance now always sets Night 3 and fixes the power.
+- **Backup:** ServerStorage.Backup_DevMenu_2026-12-12. The other dev needs to know: their keys (H, Y, O, P, M) are buttons now.
+
+## 2026-12-12 - Night Shift: asking the tree switches things on
+- **Decision:** two new story questions (Night 2 "What happened here?", Night 4 "Does the manager know?"). Two Night 2 questions reworded: "Is it safe to cross in the dark?" and "How do I go down?".
+- **Road:** asked = hunted near the road with the torch off right away. Not asked = safe until 1 AM, then hunted with no warning. From Night 2.
+- **Dance:** plays on Night 2, the next camera check 30 s after asking. Cut from 33 s to about 16 s.
+- **Why:** questions now change the game instead of only warning about it.
+- **Later:** key can be picked up on Night 2, the basement opens on Night 3.
+- **Backup:** ServerStorage.Backup_AskTriggers_2026-12-12. The other dev needs to know: `RoadWatch` now starts on Night 2.
+
+## 2026-12-12 - Night Shift: one-button register, pump and envelope
+- **Decision:** one button serves the whole customer: Scan once per item, then Take payment. Change and receipt happen by themselves. Same button on PC (E or Enter), phone (tap) and gamepad (X).
+- **Also:** hold Fill Up at the car and the nozzle comes to you, then hangs itself up when full. One press fills and takes an envelope. The envelope pile can't be used while a customer is checking out.
+- **Why:** a playtester found the register hectic. A 6-item cash customer took about 19 actions, now 7.
+- **Trade-off:** no more wrong-change mistakes, so the perfect +$3 and receipt +$3 bonuses are gone. Fast +50% stays.
+- **Dev menu:** new CUSTOMERS group (Till test, Customer now, Fuel car now).
+- **Backup:** ServerStorage.Backup_SimpleCashier_2026-12-12.
+
+## 2026-12-12 - Night Shift: one-tap interactions on phones
+- **Decision:** touch players get a big USE button in a fixed spot left of the action buttons, for every prompt. One tap does it all: held actions (fill up, refuel, pull cord) finish by themselves. Walking away cancels.
+- **Why:** the only touch button was a 40 px card that moved with the world, and slipping off it cancelled the hold.
+- **How:** `PromptUI` (all prompts, so new ones get it for free). Two prompts at once = two stacked buttons. Hidden at the till, where the POS button is. PC and gamepad still hold the key.
+- **Also:** the Note button moved out from behind the money box; fuel cans can be grabbed from 7 studs (was 5).
+- **Backup:** ServerStorage.Backup_TouchPrompts_2026-12-12.
+
+## 2026-12-12 - Night Shift: cellar beside the shed, and his key
+- **Decision:** the basement entrance is now chained double doors outside, next to the generator shed. The trapdoor in the shop is gone. The rooms moved with it, unchanged.
+- **Locks:** cellar doors are chained on Nights 1-2 and open to everyone from Night 3. The steel door to the ritual room needs his key.
+- **Why two locks:** the fuse panel is in the cellar and fuses can blow from Night 3. If the cellar itself needed the key, a player who missed it would be stuck in the dark.
+- **Key:** ask "How do I go down?", see the dance on CAM 01, pick it up at the lone pine (Night 2+). Per player, saved, wiped by START OVER.
+- **Also:** the rusty wrench no longer opens the steel door (its note now says he keeps the key on him). New lamp over the doors. Dev menu group CELLAR + KEY.
+- **Backup:** ServerStorage.Backup_CellarMove_2026-12-12 (floor parts, trapdoor, scripts; Move = how far the rooms shifted).
+
+## 2026-12-12 - Night Shift: second playtest fixes (simpler actions, minimal phone UI)
+- **Fuel:** no nozzle to pick up. Hold at the car: white circle, "Hold", done. The nozzle moves by itself. All hold actions use the circle.
+- **Doors:** one button per door. Phones had the card on the door AND the USE button; now only the button. Fridge pair opens with one prompt.
+- **Drawers:** shut themselves once the item is taken, or after 4 s with nobody near (`Systems.Drawers`).
+- **Register:** works only standing up, at the scanner, facing the counter (`ReplicatedStorage.CashierSpot`). Not while crouched or hiding.
+- **Tree answers:** all cut to about 60 characters or less, shown upper middle, clear of the UI. Text lives in `Story.QuestionBank`.
+- **Hint board:** the red-string board shows a TONIGHT note with 3 hints per night (`Story.HintBoard`). The other board stays about envelopes.
+- **Phone HUD:** icon + bar, cash only, night card for 6 s, stamina only while used, Light and Reload buttons only when useful.
+- **Backup:** ServerStorage.Backup_Playtest2_2026-12-12.
+
+## 2026-12-12 - Night Shift: creepier hints, plainer tree answers, small animated UI
+- **Hint board:** new creepy lines, none repeat a tree answer (`Story.HintBoard`).
+- **Tree answers:** plain words, all under 60 characters (`Story.QuestionBank`). Meanings and flags unchanged.
+- **HUD:** one small layout on every device. Icon + bar and cash only. Night card drops in for 5 s. Stamina only while used. Low bars throb. Hotbar only while carrying. Dropped from the PC HUD: percent text, TONIGHT earnings, key labels until the battery is low.
+- **Backup:** ServerStorage.Backup_SmallUI_2026-12-12.

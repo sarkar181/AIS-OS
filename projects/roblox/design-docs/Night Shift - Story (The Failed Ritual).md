@@ -62,3 +62,16 @@ Still to update in the game:
 | Players | Single-player | 1-4 co-op decided 2026-11-30 (decisions log) |
 | Structure | 5 scripted nights with story beats + 3 endings | Endless nights, harder each night; story via the envelope |
 | Night-end lines | (none) | NightTransitionConfig lines reference the girl, the road lamps, the envelope |
+
+## Built: Night 1 story beats (2026-12-09)
+Code: `ServerScriptService.Story.StoryDirector` (when) + `StarterPlayerScripts.StoryBeatClient` (look and sound). Scares only, nothing can hurt the player. Times are on the shift clock.
+
+| Time | Beat | What happens | Dev key |
+|---|---|---|---|
+| 12:30 AM | Silhouette | A black human figure stands 40-55 studs out, at the edge of your view, outdoors. Look straight at it or walk close: gone. | 8 |
+| 2:20 AM | Floor knocks | Three slow, muffled knocks under the floor right next to you. Waits until you're inside the store. | 9 |
+| 4:40 AM | The Seven | Lights stutter and die (your screen only, the generator hum stops), 7 knocks under the checkout counter, the 7th deeper, then the lights flicker back. | B |
+| (later) | Camera glitch | Waits for the CCTV monitor (references coming). | - |
+
+- The silhouette is the manager's model painted black, a stand-in for one of the Seven. Swap `ReplicatedStorage.Story.SilhouetteFigure` (built by StoryDirector from `ServerStorage.ManagerModel`) when the real model exists.
+- Known gap: the drinks fridge, its sign and the desk clock are not on the generator, so they stay lit in any blackout (also in real outages).

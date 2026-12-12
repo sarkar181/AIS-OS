@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: steps 1, 2, 4 and 5 done 2026-12-05; step 3 with yungpl4to; step 6 (full test pass) next
+status: steps 1, 2, 4, 5 done 2026-12-05; step 7 (new screens) done 2026-12-10; step 3 (hints) done 2026-12-10; step 6 (full test pass) next; main menu fixed 2026-12-10 (see 7)
 created: 2026-12-05
 ---
 # Night Shift - Mobile Plan
@@ -51,8 +51,8 @@ From [[Night Shift - Roblox Standards Gaps]] ("Mobile controls", must have befor
      - Tested on the A06: cluster Light 48 px and the others 40 px, no overlap. At the till, all touch buttons are hidden and the whole panel fits (bottom at 272 of 280).
      - Bill buttons are still 32x17 px, which step 4 fixes.
      - Backups: `TouchLayout_v1` and `POSClient` in `ServerStorage.MobileBackups_2026-12-05_TouchLayout`.
-3. **Right hints for the device.** yungpl4to building it, see [[Night Shift - Input Hints Build Guide]]. Show "[X]" on keyboard, "Hold to skip" on touch, controller glyph name on gamepad. Switches live when the player changes input.
-4. **POS on phones.** Scale the panel up on small screens, bill buttons at least 44 px tall, readable text. While the POS is open, hide Run and Crouch (useless at the till) and move the panel clear of the jump button.
+3. **Right hints for the device.** **Done 2026-12-10** (Claude built it; summary at the top of the guide). Was: yungpl4to building it, see [[Night Shift - Input Hints Build Guide]]. Show "[X]" on keyboard, "Hold to skip" on touch, controller glyph name on gamepad. Switches live when the player changes input.
+4. **(Replaced 2026-12-12: the POS is now one button, with a 250x138 card bottom right on phones. The notes below describe the old panel.)** **POS on phones.** Scale the panel up on small screens, bill buttons at least 44 px tall, readable text. While the POS is open, hide Run and Crouch (useless at the till) and move the panel clear of the jump button.
    - **Done 2026-12-05.**
      - Short screens (usable height under 624 px) get a phone layout at real size, not a shrunk panel. It runs full height on the right and is 42% of the width, up to 320 px. Buttons are pinned to the bottom and the item list gets the leftover height.
      - Once you're taking payment (Cash or Receipt), the list and the scanned count hide, and the cash buttons or the receipt use that space.
@@ -79,6 +79,18 @@ From [[Night Shift - Roblox Standards Gaps]] ("Mobile controls", must have befor
      - The footer text "[N] close / reopen" is left for your hint swap (step 3, hint 2).
      - Backup: `ManagerClient_beforeStep5` in `ServerStorage.MobileBackups_2026-12-05_TouchLayout`.
      - Test-tool note: Studio MCP mouse clicks land 47 px left of the target in the A06 simulator. Aim at x+47 when scripting taps.
+7. **Screens built after Dec 5** (checked 2026-12-10 on the Galaxy A06, 705x338).
+   - **Fine as built:** hotbar (64 px slots, clear of the touch buttons, tap switches), death choice (41 px buttons), hide label and his lines (scale-sized), note reader (fits), CCTV < EXIT > (48 px).
+   - **Fixed: CCTV camera list.** Rows were 31 px with 8 px text after the phone UIScale. On touch screens, rows are now 72 px before scaling (44 px on the A06) and the text is bigger. PC is unchanged. Tapping CAM 02 switched the feed. In `CCTVClient` `loadFeeds()`.
+   - **Fixed: tree menu "Walk away".** Was 25 px. It is now a fixed 44 px button pinned to the card bottom, and the answer list ends above it and scrolls. In `OfferingClient`.
+   - Backups: `ServerStorage.MobileBackups_2026-12-10`.
+   - **Fixed: main menu on phones** (was 14 px rows on the A06, Options/Credits rows about 12 px).
+     - Screens under 500 px tall: rows 34 px, title smaller (0.24 of height), no hint line (a tap starts straight away). Options/Credits panel rows 30 px, panel moves up if it's too tall to fit.
+     - Re-applies when the screen size changes. At startup ViewportSize isn't the real size yet, which first put PCs on the phone layout.
+     - Settings in `MenuConfig` `C.Menu.Short`; code in `MenuUIBuilder` (`layoutForScreen`, `panel`).
+     - NEW GAME now asks twice ("NEW GAME - WIPES SAVE"), like EXIT. Moving off it cancels. In `MenuController` (`armed` / `CONFIRM`).
+     - Tested: A06 main menu, Options and Credits; PC layout unchanged (23 px rows, hint shown); confirm arms and cancels. Backups: `*_beforeMenuRows` in `ServerStorage.MobileBackups_2026-12-10`.
+   - Left alone: Roblox's own thumbstick ring shows faintly over POWER on the cameras. Not ours, harmless.
 6. **Full test pass.** iPhone 17 Pro, Galaxy A06, iPad: intro (name form + on-screen keyboard), manager talk and skip, a full night with a cash sale, generator refuel, death screen. Screenshots of each.
 
 ## Decisions for you

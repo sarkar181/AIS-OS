@@ -1,9 +1,17 @@
 ---
 type: build-guide
-status: yungpl4to building, started 2026-12-05
+status: built by Claude 2026-12-10 (yungpl4to handed it over); tested keyboard + touch
 created: 2026-12-05
 ---
 # Night Shift - Input Hints Build Guide (Mobile step 3)
+
+> **Built 2026-12-10.** Read `ReplicatedStorage.InputHints` (about 30 lines) to see the finished version of this guide.
+> - API: `pick(keyboard, touch, gamepad)` (gamepad falls back to keyboard), `onChanged(callback)`, `isTouch()`, `isGamepad()`.
+> - Wired: the 7 hints below, plus the note reader (was `TouchEnabled`), the main menu footer (`TAP TO SELECT` / `[A] SELECT`) and the hotbar slot numbers (keyboard only).
+> - Gamepad text uses Xbox names: LB flashlight, X reload and printer, Y note, View skip, B close note, A select.
+> - Tested: keyboard text unchanged; Galaxy A06 shows no brackets; pressing a key mid-game flips every hint back live.
+> - Not tested: gamepad (Studio can't fake a controller).
+> - Backups: `ServerStorage.Backup_InputHints_2026-12-10`.
 
 Part of [[Night Shift - Mobile Plan]]. Your "build one core system yourself" piece.
 

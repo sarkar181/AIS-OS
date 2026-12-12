@@ -39,13 +39,23 @@ Story and endings: [[projects/roblox/design-docs/Night Shift - Story (The Failed
 | Shift clock + win/lose | **me** | M2 | done 2026-11-27 |
 | Generator + power | Claude | M2 | done 2026-11-27 (tune drain after real-speed playtest) |
 | Customers + orders | Claude | M3 | done 2026-11-27 (walk-in + fuel cars) |
-| Inventory (server-validated) | Claude | M3 | done 2026-11-27 (Carry: one item in hand) |
+| Inventory (server-validated) | Claude | M3 | done 2026-11-27; 2-slot hotbar 2026-12-10 (see below) |
 | Night events | Claude | M4 | in progress: flicker done, knocking done 2026-11-30, silhouette = Peripheral Watcher done; random outage done 2026-11-30 |
 | Lamplighter AI | Claude | M4 | mostly done 2026-11-29 (watch, hunt, mimicry, peripheral, death scene, sound; rig not yet the in-game hunter) |
 | Economy + upgrades | Claude | M5 | todo |
 | DataStore saving | Claude (I review every line) | M5 | todo |
 | UI (menu, HUD, shop, end screens) | Claude | M6 | todo |
 | Audio | Claude | M6 | todo |
+
+### Hotbar (built 2026-12-10)
+- 2 slots at the bottom of the screen, Minecraft style. The selected slot is what's in your hand.
+- Any 2 items: fuel can + envelope, 2 envelopes, or 2 fuel cans.
+- Switch: keys 1 / 2, mouse wheel, tap a slot (phone), d-pad left / right (gamepad).
+- Both slots full and you pick something up: it replaces the item in your hand. That item goes back where it came from (fuel can to the rack, envelope to its spot).
+- The generator needs the fuel can selected. The tree takes the envelope selected.
+- Die or rejoin: both slots empty, carried envelopes go back.
+- Hidden during the intro, on the cameras and in the death scene.
+- Code: `Systems.Carry` (slots, server only), `StarterPlayerScripts.HotbarClient` (UI and input), icons in `ReplicatedStorage.HotbarIcons`. Dev key `\` fills both slots. Cash dev keys moved from 1 / 2 to `[` and `;`.
 
 ## Milestones
 - [x] M1 (Nov 28 - Dec 4): Map. Status 2026-11-27: blockout, storefront, signs, lighting, 420-tree forest (user's pine, tall trunk) done; props in progress. Station, shop interior, pumps, parking, generator room, storage, forest edge, road. Lighting + fog.
