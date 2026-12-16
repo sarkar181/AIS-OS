@@ -13,14 +13,14 @@ Some of them want to be freed, so they tell the truth. Some want a new vessel so
 There is no tell. The player only finds out which answers were lies from clues.
 
 ## 2. Envelopes and limits (changed 2026-12-10, replaces the price ladder)
-- **1 envelope = 1 question.** 12 envelopes in the whole story, so 12 questions out of 20. The player can never ask everything.
+- **1 envelope = 1 question.** Night 1 has 3 envelopes. From Night 2 the Lamplighter tops you up to 3 unused ones each visit, 4 on Night 3 (2026-12-16): used 1, he brings 1; used all, he brings 3; used none, nothing. The player can never ask everything.
 - Night 1 has 3 hidden in the store: generator shed shelf (`N1_Shed`), the counter envelope (`N1_Counter`), the coffee-station drawer (`N1_Coffee`, open the drawer first).
-- The other 9 come from the Lamplighter: 2 on Night 2, 2 on Night 3, 2 on Night 4, 3 on Night 5 (built 2026-12-10).
+- The other 11 come from the Lamplighter: 2 on Night 2, 4 on Night 3, 2 on Night 4, 3 on Night 5 (built 2026-12-10).
   - Night 2: at 12:00 AM sharp (changed 2026-12-10, was 2:30 AM; the Night 1 answer "What comes tomorrow?" says midnight). Nights 3-5: a random time in a window. He walks out of the forest beside the old tree, crosses the road at the knocked-down guardrail, walks over the forecourt, opens the front door, goes to the checkout and leaves the envelopes on the worktop in a pile. He looks behind the counter for 4 s, then walks back out the same way. About 55 s.
   - Hiding (Milestone 4, built 2026-12-10): crouch (C) in the strip of floor behind the checkout counter. A "HIDDEN" hint shows while you're safe.
     - Not hidden and in his line of sight (45 studs, 70 degrees either side of where he faces): found.
     - Hidden: found if you move more than 1.5 studs or stand up while he's inside the shop, or on a roll when he looks behind the counter: 10% Night 2, 18% Night 3, 26% Night 4, 35% Night 5.
-    - Found: the visit stops (envelopes still appear, always 12) and he hunts that player for up to 25 s. Light does not stop him for that player. No lunge for the first 3 s, so get up and run. Break line of sight for 5 s and he searches, then gives up.
+    - Found: the visit stops (envelopes still appear, always all of them) and he hunts that player for up to 25 s. Light does not stop him for that player. No lunge for the first 3 s, so get up and run. Break line of sight for 5 s and he searches, then gives up.
     - Night 1 never kills, so being found on Night 1 (dev key only) just sends him away.
     - Code: tuning at the top of `Story.Deliveries` (HIDE_ZONE, FIND_CHANCE, SIGHT_RANGE, MOVE_LIMIT). The hand-off to the hunt is in `Systems.Lamplighter` (BorrowBody, `chaseActive`, CHASE_SECONDS, CHASE_GRACE). Hint: `StarterPlayerScripts.HideClient`.
     - Dev key - (minus): sets Night 2 if lower, puts you crouched behind the counter, starts the delivery.
@@ -41,18 +41,18 @@ There is no tell. The player only finds out which answers were lies from clues.
     - Dev key ] (right bracket): prints tonight's visit time and difficulty, then skips the clock to 2 minutes before the visit.
     - Dev key 7 now also prints envelopes used, offerings and his counter memory.
   - Teasing (Milestone 5): he talks during the visit, as whispered subtitles (no voice recorded yet). Lines for coming in, leaving the envelopes, looking, remembering the counter, giving up, finding you, and leaving. All in `LINES` at the top of `Story.Deliveries`; shown by `HideClient` to players within 80 studs.
-  - Always 12: an earlier night's envelopes are already in the pile when a night starts, even if a visit was missed (late join, restart). Night 1 / START OVER clears the pile.
+  - An earlier night's envelopes are already in the pile when a night starts, even if a visit was missed (late join, restart). Night 1 / START OVER clears the pile.
   - Only the top envelope of the pile shows Take.
   - Code: `ServerScriptService.Story.Deliveries` (route, timing, counts at the top). It borrows the body through `Lamplighter.BorrowBody`, a small hook added to `Systems.Lamplighter`.
   - Dev key Z: he delivers now (on Night 1 he brings Night 2's envelopes).
   - No sound when he puts them down yet: the game has no paper sound. Upload one and add it in `Deliveries`.
-- **Paid envelopes (2026-12-10):** every envelope starts EMPTY. Its prompt says "Put in $20" first: that takes $20 from tonight's sales (`Economy.spend`: cash AND tonight's earnings). Spend it all and tonight's earnings hit $0, so the manager comes at dawn (changed 2026-12-10, was saved cash only). Only during the shift. Then the same prompt says "Take". Not enough: "It's empty. You need $20 from tonight's sales to fill it". Deliveries work the same way.
-  - Night 1 tiers (NightPlan: 4 customers, 1 car; Register bonus fast +50%; the perfect and receipt bonuses were removed 2026-12-12, so these tiers need a re-check): noob ~$20, average ~$40, good ~$60, pro ~$80. Pro = 3 envelopes + $20 kept.
+- **Paid envelopes (2026-12-10):** every envelope starts EMPTY. Its prompt says "Put in $20" first: that takes $20 from your cash (`Economy.spend`). One wallet since 2026-12-15: serving adds to it, envelopes take from it, and it carries over between nights. Only during the shift. Then the same prompt says "Take". Not enough: "It's empty. You need $20 to fill it". Deliveries work the same way.
+  - Since 2026-12-16 Night 1 has 5 customers with up to 5 items: ~$72 fast, ~$52 slow. Old tiers (4 customers, 1 car; Register bonus fast +50%; the perfect and receipt bonuses were removed 2026-12-12, so these tiers need a re-check): noob ~$20, average ~$40, good ~$60, pro ~$80. Pro = 3 envelopes + $20 kept.
   - Filled is saved per envelope (`Story.EnvelopesFilled`), so losing a filled envelope to a death or a full hotbar keeps the money in it. START OVER wipes the story, so money in filled-but-unused envelopes is lost.
   - New players start with little cash, so on a first Night 1 they must sell before they can make an offering (about one offering on a first Night 1).
   - Code: `Economy.spendCash` (new), `Story.Envelopes.take` (fills first), `EnvelopeClient` (prompt text per player via attribute `EnvelopesFilled`). Dev key I also empties them again. Backup: `ServerStorage.Backup_PaidEnvelopes_2026-12-10`.
 - **Offering notice (2026-12-10):** `04_Props.OfferingNotice`, a red-bordered paper with its own lamp: "MAKE AN OFFERING / The envelope answers the truth. / Put $20 in an envelope. Take it to the old tree." Final spot (confirmed 2026-12-10): on the wall above the counter envelope.
-- Unasked questions carry over to the next night. New ones get added.
+- The tree only offers tonight's questions (changed 2026-12-15). Unasked ones are gone for that run, asked ones disappear.
 - Pick up: Take prompt (E; Q on the counter envelope, where E reads the note). One item in hand, like the fuel can.
 - Tree: hold E while carrying one. Asking takes the envelope. "Walk away" keeps it.
 - Die, rejoin or pick up something else: the carried envelope goes back where it was. Used ones are saved and never come back. START OVER brings all of them back.
@@ -101,7 +101,7 @@ T = truth, L = lie. Answers are short on purpose: kids skip long text.
 | What is this place? | "A lid. You're standing on what it covers." | T: K_Circle |
 | How do I stay safe? | "Feed the generator. In the dark, he can take you. But when he comes inside, the light won't save you. Only hiding will." | T: K_Generator (survival) |
 | Who is the man with the lamp? | "His name was Elias. He lit the first candle, and he never stopped." | L: F_Elias |
-| What comes tomorrow? | "He comes at half past two to bring more envelopes. He won't look like himself, but something will be wrong. Watch the cameras. Spot him, then hide behind the counter and don't move." | T: K_Visit (survival) |
+| What comes tomorrow? | "He comes tomorrow in disguise. Watch the CCTV, then hide." | T: K_Visit (survival) |
 
 - The two survival questions are the ones that get a player through Night 2. Skip them and the visit (2:30 AM, hide behind the counter) and the dark generator kill come with no warning.
 - "Who are you?" (K_Seven) was cut. The old "Stay in the light" lie (F_Light) is gone, so the "Stay in the light" trap ending below has no source for now.
@@ -121,16 +121,37 @@ T = truth, L = lie. Answers are short on purpose: kids skip long text.
 - **Asking switches things on (2026-12-12):**
   - Road: asked = he hunts you near the road with the torch off from then on (`Story.RoadWatch`). Not asked = safe until 1 AM each night, then he hunts you with no warning. Nights 2-5.
   - Dance: 30 s after asking, the next time you open the cameras he dances on CAM 01 (about 16 s). Never during his visit or a hunt. Missed = carries over.
-- BUILT 2026-12-12: his key lies on the kerb of the lone pine after the dance (`Story.CellarKey`, K_CellarKey). Cellar doors beside the shed open to everyone from Night 3; his key opens the steel door to the ritual room. Still to design: what happens in the ritual room.
+- BUILT 2026-12-12: his key lies on the kerb of the lone pine after the dance (`Story.CellarKey`, K_CellarKey). Cellar doors beside the shed open to everyone from Night 3; his key opens the chain one night early, on Night 2 (changed 2026-12-15). The steel door to the ritual room now needs the ritual key, see Night 3 and 4.
 - Cut: "Will the manager help me?" (F_Manager, so the "Finish the rite for the manager" trap ending has no source now) and "What do the symbols mean?" (hint only).
 
-**Night 3: The Summoning** (4 new)
+**Night 3: The Summoning** (3 new, then 3 others after the cassette, changed 2026-12-15)
 | Question | Answer | Effect |
 |---|---|---|
-| Can I quit? | "Six of you tried." | T: previous clerks never left (sets up K_Chosen) |
-| Why me? | "Your name was written down before you ever wrote it." | T: K_Chosen |
-| What's under the floor? | "Where the wires go down, the cage can be opened." | T: K_Breaker |
+| Hand me the cassette. | "Take it. Play it below. Don't turn around." | T: K_Cassette. Plays on the old TV in the cellar (`Story.TapeTV`): K_TapeSeen, breaks F_Elias. The tape ends with the seven merging into him |
+| What if the lights die? | "The fuses are in the cellar. Bring your flashlight." | T: K_Fuse |
 | Tell me one of your names. | "Ida Wren. I was the youngest." | T: name 3 |
+
+**After "Hand me the cassette."** (set by yungpl4to 2026-12-15, built). The fuse and name questions are gone and these take over:
+| Question | Answer | Effect |
+|---|---|---|
+| How do I get the ritual key? | "A sacrifice. The boss never takes it off." | T: K_Sacrifice |
+| Who comes tomorrow? | "The manager. Shine the holy light on him." | T: K_HolyLightUse. Night 3 only |
+| How do I quit? | "Nobody quits. The last one is under your counter." | Mood only |
+
+- Never asked for the cassette = the three never show.
+- He tops you up to 4 that night (2026-12-16): the cassette + all three questions ($80). Estimate from the prices: serving everyone makes about $93, or $118 with fast checkouts.
+- True ending: ask for the name (Ida Wren) BEFORE the cassette. It is gone after it.
+- **Ritual room:** the steel door in the cellar says "Locked. It needs the ritual key". Nothing gives that key on Night 3.
+- **Holy light:** a small brass candle lamp on the cellar floor, between the old machine and the barrels near the steel door (`Story.HolyLight`, K_HolyLight). Saved per player. It has no use until Night 4.
+
+**Night 4 blueprint** (yungpl4to 2026-12-15, NOT BUILT, Nights 4-5 are on hold)
+1. The manager comes to the station.
+2. You shine the holy light on him.
+3. You sacrifice him. That gives the ritual key (K_RitualKey).
+4. The key opens the steel door: the ritual room.
+- Still open: what happens if you never found the holy light or never asked for the cassette, and what happens in the ritual room.
+
+- Cut: "Can I quit?", "Why me?" (K_Chosen) and "What's under the floor?" (K_Breaker). Night 4 gives both flags.
 
 **Night 4: The Vessel** (5 new, changed 2026-12-12)
 | Question | Answer | Effect |
@@ -172,8 +193,8 @@ On Night 5, in the chamber under the counter, the player picks one action. **Wha
 ## 8. Death (decided 2026-12-09)
 - Dying + START OVER: back to Night 1 with a **fresh story** (truths, lies, names, asked questions all wiped). Cash is kept. Reason: players often die because of wrong choices, so a fresh run lets them choose differently.
 - Robux "Continue Your Shift" (R$25, once per night): stay on the same night, story kept.
-- Getting fired was removed (2026-12-09). Replaced by **the manager's count**: if the night ends with **$0 earned** (nobody was served), the manager shows up at 5 AM, asks how much you made, sees $0 and snaps (jumpscare). Then the normal death screen: START OVER = Night 1, fresh story; Robux Continue = the night still passes.
-- Any amount above $0 at 5 AM = safe. No quota (removed 2026-12-10): the HUD shows "TONIGHT: $X", green above $0. Envelopes come out of tonight's earnings, so spending it all = $0 = the manager.
+- Getting fired was removed (2026-12-09). Replaced by **the manager's count**: if **nobody was served** that night ($0 earned; spending doesn't count since 2026-12-15), the manager shows up at 5 AM, asks how much you made, sees $0 and snaps (jumpscare). Then the normal death screen: START OVER = Night 1, fresh story; Robux Continue = the night still passes.
+- Any amount above $0 at 5 AM = safe. No quota (removed 2026-12-10): the HUD shows "TONIGHT: $X", green above $0. Buying envelopes never brings the manager (2026-12-15).
 - Confirmed 2026-12-10: the code had grown a strike system (second night under quota = the manager kills you). Removed; `Systems.ManagerAudit` now matches this section again.
 - Code: `Systems.ManagerAudit` (lines + timing at the top), `ManagerAuditClient` (camera, light, face, sting). Studio test: DevCommand "Audit".
 - Still open: a catch-up so replaying Nights 1 to N isn't a chore (shorter replay nights or a pre-filled envelope).

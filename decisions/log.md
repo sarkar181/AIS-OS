@@ -315,3 +315,403 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 - **Tree answers:** plain words, all under 60 characters (`Story.QuestionBank`). Meanings and flags unchanged.
 - **HUD:** one small layout on every device. Icon + bar and cash only. Night card drops in for 5 s. Stamina only while used. Low bars throb. Hotbar only while carrying. Dropped from the PC HUD: percent text, TONIGHT earnings, key labels until the battery is low.
 - **Backup:** ServerStorage.Backup_SmallUI_2026-12-12.
+
+## 2026-12-12 - Night Shift: he comes in disguise, and sleep paralysis instead of a kill
+
+**Decision:** On Nights 2-5 the Lamplighter brings the envelopes disguised as a black, faceless, jittering customer (CCTV glitches while he's on camera). In the doorway he stops and looks at the register.
+- Everyone hidden: he drops the envelopes and leaves.
+- Someone in the shop not hidden: sleep paralysis. They can't move, the camera locks on him, he says "If you had made enough offerings, you would know how to survive." (asked players: "You knew I was coming."), then lights, lightning, black jump cuts and his real form, then dark and he's gone.
+- After it: Night 2 and never asked = spared. Asked but not hidden, or Night 3+: 8 seconds to hide, then he hunts from the front door.
+- Tree answer, Night 1 "What comes tomorrow?": "He comes tomorrow in disguise. Watch the CCTV, then hide."
+
+**Why:** He came too fast and killed players who never knew he was coming. Now the first mistake scares and teaches.
+
+**Alternatives considered:** Attack on sight (the old way). Cut: it felt unfair.
+
+**Where:** `Story.Deliveries`, `LamplighterVisitClient` (empty `SOUNDS` table at the top), `ReplicatedStorage.Lamplighter.DisguiseRig`. His brain script was not changed. Dev menu: "Visit: never asked", "Visit: asked, not hidden". Version 629, backup `ServerStorage.Backup_DisguiseVisit_2026-12-12`.
+
+**Owner:** yungpl4to
+
+## 2026-12-12 - Night Shift: the tree gives a cassette, the old TV shows the failed ritual
+
+**Decision:** Night 3 has three new questions. "Hand me the cassette." gives a tape for the old TV in the cellar. It plays a 23 second scene, filmed live on a hidden set made of parts.
+- Seven in hooded robes, a chalk circle, seven lamps, a well. Something takes the rope, the lamps die, they vanish, the Lamplighter climbs out.
+- Elias holds the camera, so watching it breaks the lie F_Elias and saves K_TapeSeen.
+- Scare only. No kill. Can be watched again.
+- Robes, circle and captions were added after the first version looked like workers at a well.
+
+**Why:** Shows the story instead of telling it.
+
+**Alternatives considered:** Uploaded pictures of the ritual. Cut: Roblox moderation gave a warning. Uploaded video costs 2,000 Robux.
+
+**Where:** `Story.TapeTV`, `TapeSceneClient` (`SOUNDS` table at the top, `Voice` is empty), `ReplicatedStorage.Story.WellSet`, `Worker`, `Cassette`, `Basement.TapeTV`. Dev menu: "Cassette + old TV", "Take cassette away". Version 634, backup `ServerStorage.Backup_TapeTV_2026-12-12`.
+
+**Owner:** yungpl4to
+
+## 2026-12-13 - Night Shift: the tape gets real robes, chanting and humming
+
+**Decision:** The seven are now a modelled hooded figure (made in Blender), not blocks. The tape runs about 32 seconds.
+- New opening shot along the hoods. They sway, raise an arm, then kneel as the lamp goes into the well. Candles go out one by one.
+- Banners and floor marks use our own sign: a lantern with a flame. No crosses or real religious signs.
+- Sound: humming from the first picture, chanting over it that gets louder. All voices stop when the rope is taken. After the seven vanish, a voice hums alone.
+
+**Why:** Players didn't read the first version as a ritual.
+
+**Where:** `ReplicatedStorage.Story.Cultist` (replaces `Worker`), `WellSet`, `TapeSceneClient` (`Chant`, `Hum`, `LoneHum` in `SOUNDS`). Sounds are Epic Score "GREGORIAN 01 / 02 / 06" from the Creator Store (9043351479, 9043351784, 9043351958). Robe model asset 134946513754604, source `projects/roblox/assets/cultist/`. Version 640, backup `ServerStorage.Backup_TapeRobes_2026-12-13`.
+
+**Owner:** yungpl4to
+
+## 2026-12-13 - Night Shift: the seven souls become the Lamplighter
+
+**Decision:** He no longer climbs out of the well. After the full ritual the robes are empty, the seven rise, are dragged together, and form him. The tape now runs about 54 seconds.
+- Order: they wake (heads hanging, twitching), one hard pull, a black mass, then legs, torso, arms, head last. Smoke falls in, he stands still, his head turns.
+- One of the seven presses out of his chest, opens its mouth and is gone: "Let us out." The red pulse is the only colour on the tape.
+- He keeps his own model (teeth, bandages, hat). The brief also asked for a faceless head, but not redesigning him came first.
+- The roof beams are hidden in this part. Behind him they made a cross.
+
+**Why:** He is not a demon in a body. He is made of the people the ritual took (K_Seven).
+
+**Where:** `TapeSceneClient.TapeFormation` (timings at the top: `WAKE, DRAG, FORM, REVEAL`). `Story.TapeTV` `MAX_SECONDS` is 70. Version 646, backup `ServerStorage.Backup_TapeSouls_2026-12-13`. Test: dev menu, "Cassette + old TV".
+
+**Owner:** yungpl4to
+
+## 2026-12-13 - Night Shift: the merge is rebuilt with real bodies
+
+**Decision:** Replaces the v646 merge above. The seven are now human bodies with skeletons, animated in Blender. The tape runs 70 seconds.
+- Robes sink to the floor while the souls rise out of them. No cut.
+- They are pulled together and climb each other: two are his legs, two his body, two his arms, the last is his head. Then black smoke, then the real Lamplighter (not redesigned).
+- Three small faces push out of him, then a big one opens its mouth: "Let us out." About 9.5 seconds in total. The camera eases out after it.
+- Under the gowns they wear wraps, so no one is ever bare (taste, and Roblox rules).
+
+**Why:** The code-moved version looked fake, the merge was unclear, and there was not enough smoke or mood.
+
+**Where:** `TapeSceneClient.TapeFormation` (timings at the top: `START, MERGE, REVEAL`), movement data in `TapeFormation.TapeSouls`, models `Story.TapeSoul` and `Story.TapeFace`. `MAX_SECONDS` is 85. Version 651, backup `ServerStorage.Backup_TapeMergeV646_2026-12-13`. Blender source: `projects/roblox/assets/souls/` (`animate.py -- bake` writes the movement, `pack_rbxm.py` packs it for upload). The script in Studio is the real one. Uploaded models: Veiled Figure 106987362312832, Pressed Face 72998896698209, TapeMergeInstall 112208756842497 (installer only, can be archived).
+
+**Owner:** yungpl4to
+
+## 2026-12-14 - Night Shift: the Lamplighter gets a new body
+
+**Decision:** The new burnt, skeletal, faceless model replaces the old one everywhere. Same rig, animations, AI, attack and timings.
+- Crawl: low on all fours, long arms, head down. Hands and feet stay put on the ground.
+- Lantern: his fingers close round the handle. It hangs upright and swings a little.
+- Feet: every foot rests on the real floor, on the road and in the shop. The standing foot stays where it landed.
+- Tape: refitted to the new body. It runs 76.6 seconds. `MAX_SECONDS` (85) still covers it.
+
+**Why:** The old coat hid his legs and the sliding. The new legs are bare, so every foot mistake shows.
+
+**Where:** `ReplicatedStorage.ConductorRig`, `Lamplighter.ConductorBones` (`groundFeet`), `Lamplighter.CrawlGait`, `LamplighterLocomotion`, new `LamplighterLantern`, `TapeSceneClient.TapeFormation`. Versions 666 and 669. Backup `ServerStorage.Backup_LamplighterModel_2026-12-14`. Blender source: `projects/roblox/assets/lamplighter/v2/`.
+
+**Owner:** yungpl4to
+
+## 2026-12-14 - Night Shift: last scenes fitted to the new body
+
+**Decision:** Three leftovers from the old body are fixed. No timing, AI or rules changed.
+- Death scene: your cap is 60% of its old size and your name tag sits on his chest.
+- Shop visit: he stoops under the ceiling with his feet on the floor. `REAL_SINK` in `Story.Deliveries` went from 2.4 to 0.
+- Standing still: he works out his pose again when he has been moved more than 1 stud. Before, he kept the pose from where he first appeared.
+
+**Why:** In the visit he was pushed 2.4 studs into the floor to hide that he didn't stoop.
+
+**Where:** `ReplicatedStorage.DeathSceneOutside` (`CAP_SCALE`), `ServerScriptService.Story.Deliveries`, `LamplighterLocomotion`. Saved 2026-12-14.
+
+**Owner:** yungpl4to
+
+## 2026-12-14 - Night Shift: the antique lantern is in his hand
+
+**Decision:** The new oil lantern replaces the old, darkened one. Rusty iron, wire cage, glass, small flame. Same light, grip and swing.
+
+**Why:** The old lantern was only a stand-in until the upload was approved.
+
+**Where:** `ReplicatedStorage.ConductorRig` (`LanternFrame`, `LanternGlass`, `LanternFlame`). Asset 74849788007365 with its textures, uploaded with yungpl4to's OK. Old parts are in `ServerStorage.Backup_LamplighterModel_2026-12-14.OldLantern`. Source: `projects/roblox/assets/lamplighter/v2/` (`lantern.py`, `export_lantern.py`).
+
+**Owner:** yungpl4to
+
+## 2026-12-14 - Night Shift: the cellar goes dark after the tape
+
+**Decision:** When the tape ends, the cellar lamps flicker for 2.6 s and die. They stay dead for everyone until the shift ends. Players find the way out with the torch.
+- Down there in the dark: three knocks on the wall behind you, then someone runs past behind your back. They take turns, 9-20 s apart. Only sound, no kill.
+- The red indicators and the candles in the ritual room stay lit.
+- The torch does not drain while the tape plays (a battery is 90 s, the tape 77 s).
+
+**Why:** yungpl4to found the cellar dark in a playtest (most likely a blown fuse) and liked it. It also fits "Don't turn around."
+
+**Where:** `Story.TapeTV` sets the Basement attribute `Dark`. `BasementClient` does the flicker and sounds (`STUTTER_SECONDS`, `SCARE_GAP`). `Systems.Flashlight` drain. Dev menu, CELLAR + KEY: "Cellar blackout", "Cellar lights back". Backup `ServerStorage.Backup_CellarBlackout_2026-12-14`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-14 - Night Shift: full sweep, and the Night 5 ending gets its screen
+
+**Decision:** Fix what was broken, leave the AI and the design alone (place v680).
+- **Night 5 ending:** the server part was finished, but the screen part and the map markers were missing. Players got 94 s of nothing, then a silent "Dawn". Built from `FinaleConfig`: at 5 AM the lamps die, he stands behind the counter and your view turns to him. Then the doors open: his lantern, the front door, and seven candles on the floor (True ending only). Black, the ending's lines, THE END.
+- **Tape:** the server cut the tape off after 85 s. It is 77 s plus loading, so a slow phone could miss the end. Now 110 s.
+- **Paid continue:** after START OVER, a player who had already paid on that night number could not continue again. Now a new run resets it.
+
+**Why:** the ending is the payoff of the whole game and nobody could reach it properly.
+
+**Tested:** Nights 1-5 with every dev button, no script errors. All three endings and the time-out ran to the end. **Not tested:** the ending on a phone (Studio froze), two players, sound by ear. (The tape and paid continue fixes were played and work, same evening.)
+
+**New draft lines to approve:** "Five o'clock. He came for his answer." and "Take his lantern. Or find another way out." (`FinaleConfig.OpeningLine`, `ChoiceLine`).
+
+**Where:** `StarterPlayerScripts.FinaleClient`, `NightShift_Map.04_Props.Finale.Anchor` (move the attachments to move him, the doors and the gather spots), `Story.TapeTV`, `Systems.DeathScene`. Dev menu: "Finale (Night 5, 4:59)", "Unlock True ending". Backup `ServerStorage.Backup_Sweep_2026-12-14`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-14 - Night Shift: finish Nights 1-3 first, Nights 4-5 on hold
+
+**Decision:** No more work on Nights 4 and 5 for now. Nights 1-3 are mostly done but not finished, so they come first. What 4 and 5 become gets decided later. The Night 5 ending built today stays in the place as it is.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-15 - Night Shift: Night 3 leads to the manager (ritual key + holy light)
+
+**Decision (yungpl4to):** After "Hand me the cassette." the tree's Night 3 questions change to: how do I get the ritual key (a sacrifice: the manager), who comes tomorrow (the manager, shine the holy light on him), how do I quit. The ritual room stays locked on Night 3. A holy light is hidden in the cellar.
+
+**My calls, easy to change:**
+- The fuse and name questions come back on Night 4, so the name Ida Wren (needed for the True ending) is not lost.
+- His key from the lone pine no longer opens the ritual room. It opens the chained cellar doors one night early, on Night 2.
+- The tree menu shows tonight's questions first. The new ones were buried at 10 to 12.
+
+**Envelopes (yungpl4to):** the Lamplighter leaves 4 on Night 3 instead of 2 (`Story.Deliveries`, PER_NIGHT), so one night can pay for the cassette and all three new questions. 14 in the whole story.
+
+**Not built:** Night 4 (manager, sacrifice, ritual key, ritual room). Blueprint is in the Offering Questions doc.
+
+**Tested:** menu before and after the cassette, hidden question refused by the server, lamp taken and saved after a rejoin, both locks, no script errors. **Not tested:** phone, two players, sound.
+
+**Where:** `Story.QuestionBank` (Needs / GoneBy / LastNight), `Story.Offerings`, `Story.HolyLight`, `Systems.Basement`, `04_Props.HolyLight`. Dev menu: NIGHT 3 STORY. Backup `ServerStorage.Backup_Night3Blueprint_2026-12-15`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-15 - Night Shift: the tree only offers tonight's questions
+
+**Decision (yungpl4to):** Unasked questions from earlier nights no longer show. Asked ones disappear. Replaces "unasked questions carry over" and, from the entry above, "fuse and name come back on Night 4" and "tonight's questions first".
+
+**Why:** by Night 3 the list had up to 12 questions. Now the longest is 5.
+
+**What it costs the player:** the True ending needs the name on Nights 2, 3 and 4 plus "How do we free you?" on Night 4, each on its own night. On Night 3 the name must be asked before the cassette. "How do I go down?" (the dance and his key) is Night 2 only.
+
+**Where:** `QuestionBank.open`, `Story.Offerings`. Place v694. Backup `ServerStorage.Backup_TonightOnly_2026-12-15`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-15 - Night Shift: Nights 1-3 played branch by branch, two fixes
+
+**Fixed:**
+- 5 AM now waits for the cassette to end. Before, the manager talked over the tape and the death screen opened on top of it. Where: `shiftclock`.
+- The tree takes the envelope from your other hotbar slot. Before, a second question was refused while you still carried an envelope. Where: `Story.Offerings`.
+
+**Tested:** every branch up to the TV, with dev buttons to skip waiting. No script errors. **Not tested:** phone, two players, sound, one full run at normal speed.
+
+**Open:** surviving Night 3 still starts the old Night 4, which is on hold.
+
+**Where:** place v695. Backup `ServerStorage.Backup_Playthrough_2026-12-15`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-15 - Night Shift: one wallet
+
+**Decision (yungpl4to):** you serve, you earn, envelopes cut from it directly. Replaces "envelopes are paid from tonight's sales".
+
+**How it works now:**
+- Serving adds to your cash. An envelope takes $20 from it. Cash carries over between nights and START OVER.
+- Spending everything is safe. The manager only comes if nobody was served that night.
+
+**Why:** the game checked two numbers but showed one, so a player with $1,600 could be refused a $20 envelope.
+
+**What it changes:** leftover money from one night helps the next. After START OVER a player can afford every envelope sooner.
+
+**Where:** `Systems.Economy`, `Story.Envelopes`, `Systems.ManagerAudit` (comment). Dev menu: "Nobody served tonight", "Wallet to $0". Backup `ServerStorage.Backup_OneWallet_2026-12-15`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: Night 1 pays about $70, the Lamplighter tops you up to 3
+
+**Decision (yungpl4to):**
+- Night 1 gets more shoppers so it pays about $70: 5 shoppers, up to 5 items each (was 4 and 4). Simulated: $72 with fast service, $52 slow. 3 envelopes cost $60.
+- He only brings what you're missing to have 3 unused envelopes. Used 1, he brings 1. Used 3, he brings 3. Used none, he visits but leaves nothing. Once per night, per player. Replaces the fixed 2 / 4 / 2 / 3.
+
+**What it changes:** on Night 3 he brings 3 at most. The cassette plus its three questions needs 4, so the player must save one from Night 2.
+
+**Where:** `Systems.NightPlan`, `Story.Envelopes` (topUp), `Story.Deliveries`, `Story.StoryState`. Dev menu: "Use 1 envelope". Backup `ServerStorage.Backup_TopUpThree_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: Night 3 tops you up to 4
+
+**Decision (yungpl4to):** on Night 3 the Lamplighter brings enough to make 4 unused envelopes, not 3. Other nights stay at 3. Replaces "must save one from Night 2" in the entry above.
+
+**Why:** the cassette plus its three questions needs 4 envelopes ($80).
+
+**Where:** `Story.Envelopes` (KEEP per night), `Story.Deliveries`. Backup `ServerStorage.Backup_NightThreeFour_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: Nights 1 and 2 are shorter
+
+**Decision (yungpl4to):** Night 1 lasts 6 real minutes, Night 2 lasts 7.5. Nights 3 to 5 stay at 9. The shift is still 11 PM to 5 AM, the clock just runs faster.
+
+**What moved with it:**
+- Night 1: 5 shoppers between about 0:30 and 4:05, the car around 2:15.
+- Night 2: 6 shoppers between about 0:30 and 5:40, cars around 1:40 and 5:20.
+- The generator burns the same fuel per game hour, so a night needs the same cans.
+
+**Tested:** one full Night 1 and one full Night 2 at real speed with a scripted cashier. 360 s and 455 s. Every shopper and car was served before 5 AM. Night 1 paid $59, Night 2 $76.
+
+**Where:** `Systems.NightPlan` (MinuteSeconds per night), `shiftclock`, `Systems.Generator`, `CCTVClient`. Backup `ServerStorage.Backup_ShorterNights_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: one fuel can, filled at a tap
+
+**Decision (yungpl4to):** fuel was free and unlimited (three cans in the back room that never ran out). Now there is one can in the whole station, under a tap in the generator shed. All other cans are gone.
+
+**How it works:** open the tap, the can fills in 8 seconds, take it, pour it in the generator (+50%), put the empty can back under the tap. It works in a blackout. The can can't be thrown away. If the holder dies, leaves or swaps it away, it goes back under the tap. Every night starts with it empty.
+
+**Open:** the tank behind the tap never runs dry. The cost is the time and the trip.
+
+**Where:** `Systems.FuelTap` (new), model `GeneratorShed.FuelTap`, `Systems.Carry` (EmptyCan), `Systems.Generator`, `Systems.Interactions`, `HotbarClient`. Dev menu: "Generator almost low", "Fill the can now". Backup `ServerStorage.Backup_FuelTap_2026-12-16` (old cans and rack included).
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: nozzle on a hose fills the can
+
+**Decision (yungpl4to):** fix the filling animation. A nozzle on a hose goes into the can's opening, with no yellow beam.
+
+**What changed:** the nozzle hangs on a hook, swings to the can, slides into the neck, stays there for 8 seconds, then goes back. The player's free hand holds it. The fuel is a thin dull stream, seen through the can's window. The can was turned around so the player can see its opening. Filling now takes about 10 seconds in total (8 of fuel, the rest is the nozzle moving). The tap's rules did not change.
+
+**Tested:** first person in Studio, full loop (fill, take, pour, put back), walking away mid-fill, flashlight in the other hand. No script errors. Not tested: phone, two players, sound.
+
+**Where:** model `GeneratorShed.FuelTap` (`Nozzle`, `Hose`), `Systems.FuelTap` (state and sound), `FuelTapClient` (new, the motion), `ViewmodelAnimator` (hand on the grip). Saved as v712. Backup `ServerStorage.Backup_Nozzle_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: first-person hands fixed
+
+**Decision (yungpl4to):** the first-person hands felt broken when they moved. Fix them.
+
+**What was wrong:**
+- Reaching sent the hand up and outward, like a wave, instead of to the thing being used.
+- Taking the flashlight made the left arm shoot up, because the script picked the hand again halfway.
+- The walking bob had a sharp corner at every step, so the hands jerked.
+- Standing still, the hand drifted more than it did while walking.
+- The hands were glued to the view when turning.
+
+**Now:** the hand goes forward to the middle of the view. The hand that starts a reach finishes it. The bob is smooth and grows when sprinting. Breathing is small. Hands trail slightly when you turn. With both hands full, neither waves. At the fuel tap the right hand puts the flashlight away and holds the nozzle.
+
+**Tested:** Studio video and measurements: idle, walk, sprint, turn, drawer, flashlight, tap with and without the flashlight, can. No script errors. Not tested: phone, crouch.
+
+**Open:** hands can still sink into a wall or desk when you stand right against it.
+
+**Where:** `ViewmodelAnimator` only. Saved as v716. Backup `ServerStorage.Backup_Hands_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: hands stay out of walls, new idle hand
+
+**Decision (yungpl4to):** stop the hands sinking into walls and desks, and fix the idle hand (it looked like a stiff claw).
+
+**Walls:** the arms and held items are drawn at 0.3 size, closer to the eye. They look the same on screen but end about 0.6 studs away, so a wall can't cut into them. Legs keep their real size. At 0.2 the camera cut the sleeve, so don't go smaller.
+
+**Idle hand:** the back of the glove faces the player, thumb on top, fingers relaxed and pointing away, a bit lower on screen. Reach and grab use the same hand angle.
+
+**Tested:** Studio: against the shed wall, idle, fuel tap. Can, flashlight and drawer were checked on the builds just before the final size. No script errors. Not tested: phone, crouch, other carried items.
+
+**Where:** `ViewmodelAnimator` only. Saved as v718. Backup `ServerStorage.Backup_HandsClip_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: no hand on the fuel nozzle
+
+**Decision (yungpl4to):** the hands don't need to move for the fuel tap. Do it like the generator refuel, where the can pours by itself.
+
+**Now:** hold "Open tap" and the nozzle does it all alone. The arm doesn't reach and the flashlight stays in hand. Taking the can and putting it back keep the normal reach. This replaces "the player's free hand holds it" from the earlier nozzle and hands entries.
+
+**Tested:** Studio: fill, take, pour, put back, and a fill with the flashlight out. No script errors.
+
+**Where:** `ViewmodelAnimator` (hand-on-nozzle code removed), `FuelTapClient`, `Systems.FuelTap` (prompt attribute `NoHand`). Saved as v719. Backup `ServerStorage.Backup_TapNoHand_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: hotbar put away, shoppers off the shelves
+
+**Decision (yungpl4to):** fix hotbar equip and unequip, and the shopper standing on a shelf.
+
+**Hotbar:** pressing the slot you hold (1 / 2, tap, d-pad) puts the item away. Same slot again takes it out. The arm lowers with the item and comes up with the next one. `ActiveSlot` = 0 means put away. The tree still finds an envelope that is put away, and the can can still go back under the tap.
+
+**Shoppers:** the spot at the counter (x 14.3) was inside the ledge, so no path reached it. They walked straight into the shelves and climbed them, because the boards work as a ladder. The spot is now x 13.6, and shoppers can't climb.
+
+**Tested:** Studio: all key presses, fast presses, tree, tap, two shoppers at the counter, routes from every aisle. No script errors. Not tested: tapping on a phone, mouse wheel, controller, two players.
+
+**Open:** players can climb the shelves too. Not changed.
+
+**Where:** `Systems.Carry`, `HotbarClient`, `ViewmodelAnimator`, `Systems.Customers`. Saved as v723. Backup `ServerStorage.Backup_Hotbar_2026-12-16`.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: players can't climb the shelves
+
+**Decision (yungpl4to):** stop players climbing the store shelves. There is no ladder in the game, so climbing is off everywhere. If a ladder is ever added, remove the script.
+
+**Tested:** Studio: walked into all three shelves and tried jumping, no climbing. Not tested: phone, two players.
+
+**Open:** the candy pegboard side of the third shelf has no solid front. You can step onto its low base, through the bags. Not changed.
+
+**Where:** new script `StarterCharacterScripts.NoClimb`. Saved as v727. To undo, delete the script.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: the candy rack is solid
+
+**Decision (yungpl4to):** players can't step into the hanging candy on the third shelf. One invisible wall at the front of the rack. It only blocks bodies, not sight lines or clicks.
+
+**Tested:** Studio: walked into it in three places, 22 shopper routes to and from the rack, a dummy walking rack to counter. No script errors. Not tested: phone, two players.
+
+**Where:** `PinewoodMart.Shelves.CandyRackWall`. Saved as v728. To undo, delete the part. Closes the open point from the climbing entry.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: the cashier booth vanished, rebuilt
+
+**What happened:** `PinewoodStation.Booth` was gone from the place itself, in the editor too. Who or what removed it is not confirmed. Another editor was in the place. The booth's build script deletes the booth first and then rebuilds it, so an interrupted run could do this.
+
+**Fix:** rebuilt with `ServerStorage.StationRebuild.CashierCounterBuilder`, which includes today's glass and steel door. Hand edits made to the booth outside that script would be lost.
+
+**Tested:** Studio: booth loads, steel door opens, a shopper reached the counter, one full sale ($4 + $2 tip). No script errors. Not tested: phone, two players.
+
+**If it happens again:** Edit mode, command bar: `print(require(game.ServerStorage.StationRebuild.CashierCounterBuilder).build())`
+
+**Where:** saved as v731.
+
+**Owner:** yungpl4to
+
+
+## 2026-12-16 - Night Shift: left hand grips, hands further apart
+
+**Decision (yungpl4to):** fix the left hand, and move the hands apart because they were too close together. Check phone and laptop.
+
+**Left hand:** the can hangs from its handle, thumb in front, label showing. The letter sits between thumb and fingers, facing the player, with its wax seal and writing. Before, the wrist was twisted and the items cut through or floated beside the hand.
+
+**Spacing:** hands rest at about 21% and 78% of the screen width on every screen shape. Before: about 30% and 65%. One number controls it: `HAND_AT` (0.56; higher = further apart). No published numbers were found for other horror games, so this is our own choice.
+
+**Tested:** Studio: laptop 1366x768, simulated iPhone 17 Pro and iPad, drawer, flashlight, switching items, against a wall. No script errors. Not tested: a real phone, crouch, two players.
+
+**Where:** `ViewmodelAnimator` only. Saved as v732. Backup `ServerStorage.Backup_LeftHand_2026-12-16`.
+
+**Owner:** yungpl4to
