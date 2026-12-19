@@ -715,3 +715,297 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 **Where:** `ViewmodelAnimator` only. Saved as v732. Backup `ServerStorage.Backup_LeftHand_2026-12-16`.
 
 **Owner:** yungpl4to
+
+## 2026-12-16: Night Shift, new first-person hands and grip system
+
+**Decision (yungpl4to):** suitcase carry for the can, new flashlight hold, slimmer arms, smoother hands, everything lower on screen. Upload of the hand model approved.
+
+**What:** new gloves with finger bones and cuffs, slim sleeves (asset 73707160762916). One grip per kind of object in `ReplicatedStorage.HandGrips`: can, flashlight, letter, nozzle, relaxed. Each object has a `HandGrip` attachment. A new object needs that attachment and one entry.
+
+**Tested:** Studio on PC: can, flashlight, letter, walking, looking down, switching and putting away, reaching and taking the can, refueling, against a wall, crouching. Simulated iPhone 17 Pro, Galaxy A06 and iPad: hands and items fit. No errors from the hand scripts. Not tested: a real phone, two players. Known: the movement stick sits over the left arm on touch screens.
+
+**Fuel tap:** stays hands-free (yungpl4to, 2026-12-17). The nozzle grip stays in `HandGrips`, unused.
+
+**Where:** `ViewmodelAnimator`, `HandGrips`, `FlashlightModel`, `ReplicatedStorage.Viewmodel`. Backups in ServerStorage: `Backup_Viewmodel_20261216`, `Backup_ViewmodelAnimator_20261216b`.
+
+**Owner:** yungpl4to
+
+## 2026-12-17: Night Shift, movement stick moved off the left arm
+
+**Decision (yungpl4to):** the phone movement stick sat on top of the left arm and the held item. Move it.
+
+**What:** Roblox's movement stick shows a resting ring in the bottom-left corner until the first touch. That ring now rests at half the screen height, clear of the arm. Touching anywhere on the left side still works, and the stick still appears under the thumb. After the first touch Roblox hides the ring, as before.
+
+**Tested:** simulated iPhone 17 Pro, Galaxy A06 and iPad: ring clear of the arm on all three. A drag at the bottom-left moved the player. No errors. Not tested: a real phone, turning the phone to portrait.
+
+**Where:** `StarterPlayerScripts.TouchLayout` (new `liftStick` block). Backup `ServerStorage.Backup_TouchLayout_20261217`. Saved as v739.
+
+**Owner:** yungpl4to
+
+## 2026-12-17: Night Shift, map shrunk to a circle, edge deaths, first optimization pass
+
+**Decision (yungpl4to):** the playable map is a 115-stud circle around the station (shop, garage, shed, offering tree, the road in front). Cars appear and vanish in the mist. Past the road line, the Lamplighter comes and kills you. Backups kept until the new map is confirmed working.
+
+**Edge (new `Systems.EdgeWatch` + `EdgeMistClient`):**
+- Forest: past 115 studs, mist closes over the screen. At 137 studs you die: black, his face at your counter, CONTINUE or START OVER.
+- Road: past |x| 100, he crawls out of the mist down the road and gets you in about 3 seconds. Every night, torch or not. Uses his own body and crawl (BorrowBody, like RoadWatch). His AI is not changed. If his body is busy, the mist kills you instead.
+- Between nights nobody dies: at full mist you are walked back to the edge.
+- Dev menu: MAP EDGE > Forest mist, Road line.
+
+**Cars:** `CarSpawner.isHidden` counts anything more than 150 studs from every player as hidden (`BorderConfig.Occlusion.MistDistance`). Traffic still starts 330 studs out, with no tunnels.
+
+**Cut (moved to `ServerStorage.Backup_MapOutsideCircle_20261217`, players never download it):** the old world border (tunnels, mountains, ring wall, funnel: 2,543 instances), 531 trees and bushes beyond 170 studs (1,063 parts), 139 roadside pieces beyond |x| 170. Road surface and shoulders stay: walk-in shoppers need ground.
+
+**Settings:** StreamingTargetRadius 1024 → 320 (old value saved on the backup folder). CastShadow off on 574 parts smaller than 1 stud (tagged `ShadowOffTiny`).
+
+**Result:** each player loads 9,752 parts instead of 12,973 (−25%). No errors. Forest and road look the same from inside the circle.
+
+**Found:** the old drain kill (`DeathScene.play(..., false)`) fails with the current rig. Nothing in the game calls it now. `ConductorPeripheral` hides him unless his Behavior is a chase state: RoadWatch's own road chase may have the same problem (not checked, not changed).
+
+**Not tested:** a real phone, two players, the FPS on a phone (Studio's FPS on this PC is limited by Studio itself).
+
+**Where:** `Systems.EdgeWatch`, `EdgeMistClient`, `WorldBorder.CarSpawner`, `WorldBorder.BorderConfig`, `WorldBorder.BorderRuntime`, `Systems.DevTools`, `DevToolsClient`. Script backups: `ServerStorage.Backup_Edge_20261217`. Saved as v742.
+
+**Owner:** yungpl4to
+
+## 2026-12-17: Night Shift, optimization pass 2 (cars, rain, candles, basement lights)
+
+**Decision (yungpl4to):** "Do the next pass". Measured with the Script Profiler first, then fixed only the measured hotspots.
+
+**Cars (biggest win):** every car was 75-1,500 anchored parts moved one by one each frame, so the server sent every part's position to every player. New `Systems.CarRig` welds the body to `ChassisRoot` (root stays anchored, car is still anchored). ShopCars, FuelCustomers and Manager keep the wheels as separate parts so they still spin. TrafficManager welds the wheels too (they never spun).
+- Client download during a shift: about 170 kbps → 0-10 kbps.
+- Server script time: about 33 → 13 ms per second. `PivotTo`: 22 → 3.7.
+- Checked: a traffic car drove 102 studs and a fuel car 45 studs with zero body or wheel drift on the client.
+
+**Client loops:**
+- `WeatherClient`: roof raycasts for the rain sheets now rerun only after you move a stud (was 10 raycasts every 0.05 s). The rain loop dropped out of the top list (was 8.3 ms/s).
+- `CandleFlicker`: 30 updates a second, skipped past 90 studs.
+- `BasementClient`: basement lights update 2 times a second while you're upstairs; glow material only written when it changes.
+
+**Checked, left alone:** no loose physics parts awake. 166 MB textures across 181 images, mostly NPC and driver models (other dev) and the hand items. Roblox lowers texture quality on weak phones itself.
+
+**Not done (bigger jobs, need a yes):** intro and menu sets stay loaded on every player (Persistent, about 2,250 instances). The basement is 1,799 plain parts. 25 shadow-casting lights.
+
+**Backups:** `ServerStorage.Backup_Perf_20261217` (WeatherClient, CandleFlicker, BasementClient, ShopCars, FuelCustomers, Manager, TrafficManager). Saved as v744.
+
+**Not tested:** a real phone, two players, the Manager's car at the end of a night (same weld, same code path as the shop cars).
+
+**Owner:** yungpl4to
+
+## 2026-12-17: Night Shift, YOU DIED buttons fit their frames
+
+**Problem (yungpl4to, phone test):** "CONTINUE • already paid" ran past its frame, and the small lines sat on the bottom border. Cause: a UIPadding inside each button squeezed the frame art and the text into the same space.
+
+**Fix (`DeathChoiceClient`, layout only):** each button has two labels, `Main` and `Note`, both shrinking to fit inside the border. CONTINUE is 580x112 and START OVER is 520x104. The timer bar moved down to match. "(keep your cash)" became "keep your cash". Callbacks, remotes and attributes are unchanged.
+
+**Tested:** PC, Galaxy A06 and iPhone 17 Pro in the simulator. No console errors. Backup: `ServerStorage.Backup_DeathChoice_20261217`. Saved as v745 (not published).
+
+**Owner:** yungpl4to
+
+## 2026-12-17: Night Shift, shadow-casting lights 25 → 16
+
+**Decision (yungpl4to):** "Next bigger job". Shadow-casting lights cost frame time every frame on mid-range devices, so they went first.
+
+**Cut (Shadows off, light itself unchanged, tagged `ShadowOffPerf`):**
+- 4 of the 6 canopy lights. Fixtures 5 and 6 in the middle still cast shadows over the pumps.
+- 2 of the 4 shop ceiling panels. The two brighter ones keep theirs.
+- 2 of the 3 basement tubes in a row. The middle one keeps its shadows.
+- The back door spotlight, which overlaps the back room bulb.
+
+**Tested:** before and after screenshots of the forecourt, the shop aisle and the basement in one Play session. They look the same; the only change is a slightly lighter top on one shelf. No script turns these shadows back on.
+
+**Undo:** set `Shadows = true` on every light with the `ShadowOffPerf` attribute.
+
+**Still open:** the intro and menu sets stay loaded (Persistent, about 2,250 instances). The basement is 1,799 plain parts. Saved as v746.
+
+**Owner:** yungpl4to
+
+## 2026-12-17: Night Shift, basement parts 1,799 → 731
+
+**Decision (yungpl4to):** "Basement parts".
+
+**Done:**
+- Merged decorative, non-solid parts into unions (`GeometryService:UnionAsync`), grouped by parent, material, color and transparency so nothing changes shade.
+- Ritual chamber: 871 parts became 20 unions (sigil strokes, marks, chain links, bones, wax).
+- Main, Wear, Storage, Utility and Maintenance: 246 parts became 29 unions.
+- Never merged: candle flames, anything with a light, tag, attribute or child, the trapdoor, stairs, TapeTV, secret door, release tool, fuses and fuse box, fault lamp, padlocks, documents and photo.
+- Each union has a `MergedFrom` attribute (how many parts). The originals are in `ServerStorage.Backup_Basement_20261217`.
+
+**Tested:**
+- Before and after screenshots of the ritual chamber (2 angles) and the main room look the same.
+- Every scripted piece is still found where its script looks.
+- 23 BasementLight lights are still tagged. No console errors.
+- Each player now loads 8,683 parts (was 9,752).
+
+**Not tested:** the full Night 3 ritual and fuse puzzle run start to end. Saved as v747.
+
+**Flag for yungpl4to:** the ritual chamber shows inverted pentagrams, a ram skull centrepiece and red drips on the walls. That's close to the "no real religious symbols, no blood" rule, and Roblox moderation may flag it. Not changed: it's a design call.
+
+**Owner:** yungpl4to
+
+## 2026-12-18: Night Shift, ritual chamber symbols kept for now
+
+**Decision (yungpl4to):** "Keep them for now". The inverted pentagrams, ram skull and red drips stay in the ritual chamber. If moderation flags the place, swap them for original symbols first.
+
+**Owner:** yungpl4to
+
+## 2026-12-18 — Forest trees always loaded (mobile)
+- iPhone 12 showed trees as flat jagged cutouts. Cause: low phone memory shrinks the streaming radius toward 64 studs, and streamed-out trees draw as crude StreamingMesh stand-ins.
+- Fix: all 652 ForestTree models set to ModelStreamingMode = Persistent. One shared 1,494-tri mesh, so memory cost is small. Verified in Studio at radius 64: real trees all the way out.
+- Not chosen: SLIM (beta, needs user to enable). Revisit if join time or phone memory becomes a problem.
+
+## 2026-12-18 — Moon shadows off (phone performance)
+- iPhone 12 felt choppy. SceneAnalysis in a rainy Night 1: shadows were 60-95% of all triangles at every spot.
+- The moon's shadow re-renders every frame and was invisible at night (before/after screenshots at the counter and pumps matched).
+- Fix: LightingConfig GlobalShadows = false. Lamp shadows kept (they stop light leaking through walls and carry the mood).
+- Triangles before -> after: counter 1.47M -> 0.36M, pumps 1.90M -> 0.19M, forest 0.92M -> 0.07M, aisle 0.48M -> 0.09M, store front 0.59M -> 0.18M.
+- Left: draw calls 590-870 inside the store (signs/labels + lamp shadows). Next lever if the phone still stutters.
+- Backup: ServerStorage.Backup_Perf_20261218.LightingConfig.
+
+## 2026-12-18 — Objective box + mouse arrow (UX)
+- Manager objective moved from 27% to 14% down the screen (was covering interaction prompts) and lost its "[E]" (read as "E does this" next to the door prompt). ManagerClient.
+- PC mouse arrow no longer shows in first person: FirstPersonLock hides it while the mouse is locked to the centre and gives it back to any screen that frees the mouse (dev menu verified; YOU DIED / note / offering use the same path).
+- Backups: ServerStorage.Backup_Perf_20261218.
+
+## 2026-12-18 — Empty right hand hidden (idle)
+- The empty right hand idled in the corner and read as a stiff claw (3rd attempt at the pose). Fix: the right arm now works like the left one already did. Empty = lowered out of view and hidden. It comes up to reach for a prompt or to hold something (flashlight, items).
+- The other arm no longer rises into a "Support" pose while one hand reaches.
+- Tested in Studio: idle shows no hand; door (E) shows the hand for ~0.9 s then hides; flashlight held in the right hand as before. Not tested: phone, carrying the can and the letter at once.
+- Where: ViewmodelAnimator only. Saved as v754. Backup ServerStorage.Backup_Perf_20261218.ViewmodelAnimator.
+
+## 2026-12-18 — Register works along the whole counter
+- The till only worked inside a 7-stud box at the scanner. A step to the side: no till screen, no reason given (found in the Nights 1-3 playtest).
+- CashierSpot (shared by Systems.Checkout.Register and POSClient): SIDE 3.5 -> 7 studs either side of the scanner (covers drop spots to bag spots), REACH_X 4.5 -> 6.8 (full depth of the cashier zone), FACING 0.35 -> 0.15.
+- Kept: you must stand up, so crouching / hiding still can't ring up (the 2026-12-12 rule).
+- Tested: real sale from the old failing spot (+$11). Bag end and back wall pass; crouched and the far end of the zone fail as intended.
+- Saved as v755. Backup ServerStorage.Backup_Perf_20261218.CashierSpot.
+
+## 2026-12-18 - Manager welcome is now a skippable first-person cutscene
+- Chose "stand and show": he stays by the front door and the camera looks at the counter, pump 1 and the generator (inside the shed, behind one short dip to black). The walking tour took 90+ s and waited on the player.
+- "Check generator" and the "Take" press happen on their own in the cutscene. The rules card opens at the end, like skipping did before.
+- Every line, its wording and order are unchanged (same Config.Lines / Stops / Handover). Each shot starts when the server starts its line (player attribute ManagerShot), never on a timer.
+- Full run is about 52 s. Skip = the existing hold button (tap on phones) or hold X / Space. Skip runs the existing finish(): note given, manager and car gone, ManagerDone set.
+- New: StarterPlayerScripts.ManagerCinematic (camera, only bound per frame while the scene runs). Changed: ManagerConfig (Cinematic block + shot per stop), Systems.Manager (cinematicWelcome, ManagerTalkNow), ManagerClient (Space + bigger skip button), DevTools "Manager talk now (Night 1)".
+- Rollback: set Config.Cinematic = nil to get the walking tour back. Backups in ServerStorage.Backup_Cinematic_20261218.
+- Tested in Studio: full run, skip mid-glide, skip mid-fade, movement locked during and restored after. Not tested on a real phone. Saved as v757.
+
+## 2026-12-18 - Manager cutscene: closer counter shot, new counter line, HUD-style subtitles
+- Counter shot now glides through the front door right up to the cashier window (was: stopped just inside the door). It leaves by a short dip to black, because the straight line back to the pump shot crosses the glass and the manager.
+- Counter line is now "This is the counter. Earn good." (yungpl4to's wording). The "knocks from underneath" warning is no longer spoken; it stays as rule 2 on the rules note.
+- Subtitles use the HUD's worn card and typewriter font, his name in red, typed out as he talks. Was plain white on black.
+- Tested in Studio by feeding the real shots and lines by hand in a Night 2 session, to avoid overwriting the Night 2 save. Not yet run from the Talk prompt in a NEW GAME, and not on a phone.
+- Saved as v758. Backups in ServerStorage.Backup_CinematicV2_20261218.
+
+## 2026-12-18 - Manager's exit is part of the cutscene; white circle on fuel tanks
+- After his last line you watch him walk off, then a shot across the car: he opens the door (cabin light comes on), ducks in and drives out. Last shot is the car leaving up the road from your own eyes, then control returns. Scene is about 68 s (was 52).
+- Getting in uses Roblox's R15 sit plus a short move into the seat, seen over the roof so the car hides his legs. The car door itself does not swing open (the model has no separate door).
+- The rules card now opens after he has driven off, not over his last line.
+- Fixed on the way: the car model's built-in driver figure sat in the parked car while the manager was talking to you. It is hidden until he is in. His old exit path also ran through the player's cutscene spot.
+- New StarterPlayerScripts.FuelCapGlow: a pulsing white circle and soft light on a customer car's fuel tank while it waits (45 studs, shows through the car). Within 7 studs the normal Hold circle takes over. Removed when the car is filled or leaves.
+- Tested in Studio: full scene from NEW GAME, skip while he gets in, real fill (+$15). Night 2 test save kept. Not tested on a phone.
+- Saved as v760. Backups in ServerStorage.Backup_ManagerExit_20261218.
+
+## 2026-12-18 - Manager cutscene shortened to about 44 s (was 68 s)
+- Every line kept, same words and order. Cut: long holds after each line, his turns while he is out of frame, the tie fiddle before the rules, and the middle of the walk to the car (hidden by the dip to black).
+- Line lengths are now per line in ManagerConfig (Config.Lines, Config.Stops seconds, Cinematic.BeforeSeconds / AfterSeconds).
+- Timed in a NEW GAME run in Studio: 43.6 s. Skip was not re-run after the trim (same cancel code as the v760 test).
+- Saved as v761. Backups in ServerStorage.Backup_ManagerShorter_20261218.
+
+## 2026-12-18 - Conveyor checkout and first-person cashier hands
+- New counter Booth.CheckoutLane: belt, red scanner, monitor, receipt printer, card terminal, cash drawer, bagging area. One collision part, nothing uses physics.
+- Each press carries one product: reach, grab, scan (red flash, beep, total), into a paper bag. About 1.4 s each. Then the hand taps the terminal (card) or pulls the drawer (cash), the receipt prints the real products, and the customer carries the bag out.
+- Same as before: customers, queue, product picks, prices, card/cash odds, fast bonus rule, lost sales.
+- The free hand does the work (right first, left if the torch is in the right). Both full: the product slides over by itself. Early presses: one is remembered, hands never overlap.
+- The on-screen panel is now the small total + button card on every screen, not only phones. The monitor lists the items.
+- Code: ReplicatedStorage.CashierTiming (all timings), CashierHands, HandWork, HandGrips (till grips), Systems.Checkout.Register, Systems.Customers, ViewmodelAnimator. Dev menu: "Till test (6 items)".
+- Tested in Studio: real customer by card, 6-item test sales by card and cash, mashing the button (paid once), walking off mid-scan, customer gone mid-scan, torch in hand and away. Not tested: phone, sound by ear, both hands full, a live envelope delivery over the new counter (only checked that nothing blocks the slot).
+- Do not run ServerStorage.StationRebuild.CashierCounterBuilder again: it rebuilds the OLD counter.
+- Saved as v765. Old counter and scripts in ServerStorage.Backup_Checkout_20261218.
+
+## 2026-12-18 - Cashier grab redone: the hand leads, the arm follows
+- Why: the hand reached palm up and tipped bottles sideways. The old code swung the whole arm as one stiff piece, so the hand's angle was whatever the arm gave it.
+- Now each step says which way the fingers and thumb point, and the wrist, forearm and elbow follow (HandGrips.turn / HandGrips.reach).
+- Bottles and cans: from the side, thumb in front, fingers behind, kept upright. Bags and flat packs: palm down from above, fingers on top, thumb under the edge. Card: finger on the green key. Cash: fingers over the drawer handle.
+- A product keeps its angle in the hand from the moment the fingers close. One product takes about 1.7 s (was 1.4). Timings in ReplicatedStorage.CashierTiming, poses in ReplicatedStorage.HandGrips (HandGrips.till).
+- Tested in Studio: bags with the right hand, a bottle with the left, 6-item sales by card and cash, walking off mid-carry. Not tested: phone, both hands full.
+- Saved as v772. Backup in ServerStorage.Backup_CashierGrab_20261218.
+
+## 2026-12-18 - Garage removed, shop extended toward the parking lot
+- **Decision (yungpl4to):** remove the garage and make the station bigger, growing on the parking side. The garage side was out because the cashier booth stands between the shop and the garage.
+- The shop is 21.4 studs longer (6 floor tiles): 51 to 73. Five shelf rows instead of three, 750 products on sale instead of 522. New row 1 = candy and home, row 2 = jerky and puffs. Signs now read 1 to 5 from the coffee end.
+- The coffee counter (with its envelope drawer), CCTV models 04 and 07 and the west wall moved to the new end. New front window, ceiling lights and one emergency light. Three trees removed where the new roof is.
+- The shop's size is written by hand in these scripts, so any future resize must change them all: Lamplighter (box + corner points), ScareDirector (box, corners, window panes), ScarePresentation (window bang start), Deliveries, StoryBeatClient, WeatherConfig, Catalog (shelf rows). Also the ShopInterior light zone.
+- WeatherClient: rain on glass now picks the pane's face by its thin side, because the shop is no longer centred on the door.
+- **Tested in Studio:** two shoppers using only the new shelves (first one at the till 27 s after appearing), coffee drawer, window bang at the new window, no gaps in walls or floor, light zone, his route code on 462 routes (none stuck; he still clips the back corners by about a quarter stud, as before). Cost of the new stock: +20 draw calls from the counter, about +50 at worst.
+- **Not tested:** phone, a live Lamplighter chase around the new end, a full night's earnings.
+- Saved as v777. Backup: ServerStorage.Backup_ShopExtension_20261218 (garage, old shell, trees, old scripts).
+
+## 2026-12-18 - Shop made deeper at the back, and a wider counter aisle
+- **Decision (yungpl4to):** extend the shop a little at the back too, then widen the counter aisle because it felt cramped.
+- Back wall moved 7.1 studs (2 floor tiles) toward the shed, with the back door, drinks fridge, notice board, camera 03 and dumpster. Shelf rows are 7.1 studs longer. 980 products on sale instead of 750.
+- Shelf rows moved west in steps (3, 2.25, 1.5, 0.75, 0 studs). The counter aisle went from 5 to 8 studs. The other aisles are about 7. The front door now looks straight down an aisle.
+- The player spawn pad showed as a see-through box in the counter aisle. Now invisible and not solid.
+- Scripts with shop numbers changed: Lamplighter, ScareDirector, Deliveries, StoryBeatClient, WeatherConfig, ShopAmbience, ManagerConfig (walk route), Catalog (row positions), AutoDoors.
+- **Tested in Studio:** shoppers on the new row ends and the moved fridge, back door, player walking past a shopper in the counter aisle area, paths to both sides of the rows, manager route clear (checked before the rows moved; his leg was then shifted 1.5 studs to stay centred). New stock adds about 20 draw calls at most.
+- **Trade-off:** shoppers walk about 8 s longer each on average (13 s to 21 s, estimated). Only 2 can be inside at once, so this may lower a night's earnings. Picking the far shelf first would win back about 3 s. Not done yet.
+- **Not tested:** phone, a live Lamplighter chase around the new back wall, a full night's earnings, sound.
+- Saved as v781. Backup: ServerStorage.Backup_ShopDeeper_20261218.
+
+## 2026-12-18 - Green bunker door closes off the booth hallway
+- **Decision (yungpl4to):** replace the EMPLOYEES ONLY booth door with a Cold War bunker door (from a photo), placed across the hallway entrance. The old doorway stays as an open gap into the booth.
+- New: Booth.BunkerWall (wall, frame, pipes, sign, yellow cage lamp) and a new Booth.BoothDoor_Leaf. The red wheel turns while the door swings (BunkerDoorClient, looks only). It swings in 0.9 s (SwingSeconds attribute, read by Systems.Doors).
+- Deliveries: the Lamplighter's counter check now goes through the new doorway. BoothDoorSensor: customers no longer open the door, because they walk out right beside it.
+- Fixed an older bug: the hallway's hanging lamp stayed lit in a power cut.
+- **Tested in Studio:** closed door blocks the player, prompt opens it, walk through to the counter, auto-close after 7 s, cage lamp goes out with the power, a stand-in walked the Lamplighter's path at his real speed without touching the door.
+- **Not tested:** a real E key press (the test tool's keys never reached the game), a real Lamplighter counter check, the hanging lamp fix in a power cut, phone. No door sound added.
+- Saved as v784. Backup: ServerStorage.Backup_BoothDoor_20261218.
+
+## 2026-12-19 - Wall between the booth and its hallway removed
+- **Decision (yungpl4to):** take out the wall beside the old door gap, so the hallway and the cashier booth are one room behind the bunker door.
+- Removed the wall, the old door frame and threshold. A 2.4 stud piece stays behind the clock, because it closes the booth off from the shop. The clock moved 0.4 studs. The DO NOT SERVE poster moved to the end wall.
+- **Checked in Studio (not in Play):** no new openings to the shop (sight lines out only cross the customer window), and the Lamplighter's counter check path is clear.
+- **Open:** wall colour. Suggested two-tone bunker green for everything behind the door, with the shop left as it is. Previewed, not applied.
+- Saved as v786. Backup: ServerStorage.Backup_BoothWall_20261219.
+
+## 2026-12-19 - Booth walls painted bunker green
+- **Decision (yungpl4to):** two-tone green for everything behind the bunker door (upper 82,116,88; lower 50,74,58). The shop side stays grey, so green means your shelter.
+- Done with thin panels on the inside only (Booth.BunkerPaint, 10 panels with rust streaks and chipped paint). Delete that folder to undo it. The two older lower strips (Booth.Walls.Paint) were recoloured and keep their old colour in the OldColor attribute.
+- **Tested in Play:** in through the bunker door and straight to the counter where the wall was. The paint costs about 20 to 40 draw calls and under 1 ms per frame.
+- **Not tested:** phone.
+- Saved as v787.
+
+## 2026-12-19 - Shed, cellar and basement moved back 7 studs
+- **Decision (yungpl4to):** the yard behind the deeper shop was too tight and the ground didn't match, so the shed and basement move back.
+- **Moved together, z +7.144:** GeneratorShed, whole Basement, ShedDoor_Leaf, yard lamp and shed light zones, HolyLight, Camera_08. One tree by the cellar moved 6 studs east. The stairwell hole in the forest floor moved too.
+- **Scripts with new positions:** Basement, BasementClient, ManagerConfig, DevTools.
+- **Ground:** the shed yard is real grass instead of flat green plastic. One straight concrete path from the back door to the shed door. Asphalt reaches the yard.
+- **Flicker:** the yard lamp had Flicker on and dipped 1.10 to 0.15, lighting the whole back wall. Now steady (put the Flicker attribute back on LampLens to undo). Also separated surfaces that shared a plane: roof deck and shop walls, shed ribs, back door frame.
+- **Tested in Play:** manager tour and generator shot, back door to shed walk, generator prompts in reach, cellar down and back up, lamp steady for 12 s. Basement rooms reachable (checked in Edit).
+- **Not tested:** phone, Lamplighter in the new yard, the shed CCTV picture.
+- Backup: ServerStorage.Backup_Yard_20261219. Saved as v790.
+
+## 2026-12-19 - Cashier counter restyled to the reference picture
+- **Decision (yungpl4to):** the counter from the cashier's side should match the reference: dark steel, red scanner light spilling onto the counter, dim warm light.
+- **Look:** dark steel top, frames and rails. Bigger navy screen with white text. Order left to right: red card holder, belt, scanner, screen, card reader, printer, paper bag. Speaker moved to the left pane. Signs facing the booth (NEXT CUSTOMER PLEASE WAIT, NO BILLS OVER $50, two notes). The customer-side sticker now says $50 too.
+- **Red light:** CheckoutLane.ScanWindow.Spill (real light), ScanWindow.RedGlow and RedPool (glow). All tagged Powered, so they die in a power cut. The red X on the scan glass is hidden.
+- **Light:** LightingConfig.RegisterLight went from cold white at 5 to warm at 3.4.
+- **Script:** CashierHands aims at the green key on the reader's own face.
+- **Tested in Play:** scan, cash and card checkouts, screen text, red off in a power cut. The last 19-pixel correction of the card press was calculated, not watched again.
+- **Not tested:** phone.
+- Backup: ServerStorage.Backup_CounterLook_20261219. Saved after v793.
+
+## 2026-12-19 - Cash total removed from the HUD
+- **Decision (yungpl4to):** no running cash total on screen. Only what the player just earned, in green, top right (+$11), then it fades.
+- StarterGui.HUD.HUDController: the Money frame is hidden, not deleted, because TouchLayout places the phone's corner button beside it. Loading the save no longer counts as earning. "Money Earned!" line dropped. Cash still saves and counts.
+- **Tested in Play:** a sale showed +$11 (7 plus 4 fast bonus), the popup faded, no total on screen.
+- **Known downside:** players can't see their cash before buying (the $20 fuel can). Option: show the total only near something to buy.
+- **Not tested:** phone.
+- Backup: ServerStorage.Backup_HUDController_20261219. Stored by Team Create (no unsaved changes after the edit).
+
+## 2026-12-19 - Night 2: the Lamplighter really comes at midnight
+- **Bug:** he waits until no customer or car is at the station, and on Night 2 they overlap nearly all night.
+- **Fix (yungpl4to approved holding customers):** Story.Deliveries sets Shift.VisitHold; ChaseQuiet.visitPending stops new arrivals until he has been. Held 60 game minutes on Night 2 (quiet first hour), 20 on Nights 3-5. Held shoppers still count down, so they come closer together after.
+- **Tested in Play, Night 2:** came at 12:00 AM, left 4 envelopes, gone 12:36 AM. With a 20 minute hold he came at 1:07 AM.
+- **Open:** Night 2 earned only $24 and $36 in two automatic runs (no fuel sales, power ran out once each because nobody refuelled). Check against a real playthrough.
+- **Not tested:** Night 3 timing, phone.
+- Backup: ServerStorage.Backup_VisitHold_20261219.
