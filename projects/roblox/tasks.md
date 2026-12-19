@@ -6,6 +6,14 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 - [x] Pick game #1 idea and write a one-page design doc: Night Shift (2026-11-27)
 - [x] Break game #1 into milestones: see design-docs/Night Shift - Design Doc.md
 
+## Pick up here (left 2026-12-20, place saved as v836)
+- [ ] Decide what the "main parts" are for this session (start of session)
+- [ ] Playtest the new Lamplighter powers by hand (dev menu 0 → LAMPLIGHTER / SCARES): First Face, Name Tag, Wrong Room (doors only now), Learned Route, Second Footsteps
+- [ ] Hallway lighting for medium graphics (paused 2026-12-19, never finished)
+- [ ] Dev menu toasts didn't show on screen when a button was clicked (the button itself worked). Check it
+- [ ] Still untested: jumpscare caps in real play, Learned Route via the front door, co-op, phone
+- Built this session: see decisions/log.md 2026-12-19 / 2026-12-20 and design-docs/Night Shift - Lamplighter Mind Prompt.md
+
 ## Next
 - [x] Build first core system myself: shift clock (12 AM-6 AM, win/lose, night loop) 2026-11-27
 - [ ] Set up Roblox Creator Dashboard tracking once the game is published

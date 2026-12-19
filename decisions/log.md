@@ -1009,3 +1009,90 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 - **Open:** Night 2 earned only $24 and $36 in two automatic runs (no fuel sales, power ran out once each because nobody refuelled). Check against a real playthrough.
 - **Not tested:** Night 3 timing, phone.
 - Backup: ServerStorage.Backup_VisitHold_20261219.
+
+## 2026-12-19 - Counter notes removed from the booth glass
+- **Why:** yungpl4to said the three paper notes on the booth glass were wrong.
+- **Removed:** Note_A ("CALL MIKE / RE: PUMP 2"), Note_B ("CHANGE / COUNT x2"), Sign_Bills50 ("NO BILLS OVER $50 / Thank you for your cooperation"). No scripts used them.
+- **Kept:** Sticker_Bills (smaller "NO BILLS OVER $50 / after 10 PM" sticker lower on the counter). Not in the screenshot, so left alone.
+- Backup: ServerStorage.Backup_CounterNotes_20261219.
+
+## 2026-12-19 - Shed and back doors swing away from the player
+- **Why:** yungpl4to wants the generator shed door and the back door to open from both sides, swinging away instead of into the player. A door that swings toward you hits you, blocks the doorway and clips through the camera.
+- **How:** new door attribute `SwingAway = true` (set on ShedDoor and BackDoor). `Doors.set(door, open, from)` takes the opener's position; on open it picks the side away from them and keeps it in `SwingNow` until the door closes. The player's E prompt in Interactions passes the character's position. Other doors and other callers (Lamplighter, customers, Manager) are unchanged.
+- **Tested in Play (server):** both doors, both sides, open away from the opener. Back door is clear both ways. Shed door opening outward brushes the outside frame trim at the hinge corner (~0.3 studs), accepted.
+- **Not tested:** by hand from the player's view, phone.
+- Backup: ServerStorage.Backup_SwingAway_20261219.
+
+## 2026-12-19 - Digital wall clock above the HANG IN THERE poster
+- **Why:** yungpl4to wanted a better clock on the booth's north wall, the old one removed, digital, and the ticking audible.
+- **What:** old DeskClock (two-sided block on the south wall) replaced by a wall-mounted red LED clock above the poster (x 18.7, y 9.75, z 36.4): dark body, bezel, smoked red screen, faint "88:88" ghost segments, small red glow (SurfaceLight, no shadows). Kept the name `04_Props.DeskClock` so shiftclock still finds it; shiftclock now writes only ScreenFront.
+- **Tick:** ShopAmbience moved the tick to the new spot. Volume 0.05 → 0.14, roll-off 2-16 → 5-24 studs, so it carries across the booth.
+- **Tested:** Edit screenshot (reads clearly), Play: no script errors, tick playing at the new spot on the client. Time advancing not watched (night had not started); shiftclock code path unchanged apart from the label list.
+- Backup: ServerStorage.Backup_WallClock_20261219 (old clock, shiftclock, ShopAmbience).
+
+## 2026-12-19 - Fuel indicator only up close; fuel drivers just honk
+- **Why:** yungpl4to could see the white fuel-cap circle from the counter, and doesn't want the drivers talking.
+- **Indicator:** FuelCapGlow RANGE 45 → 18 studs. Counter to the cap is ~40 studs, front door ~22, so it now appears once you are out under the canopy; at 7 studs the "Hold" prompt takes over as before.
+- **Driver:** FuelCustomers no longer shows the speech bubble ("Fill it up" / "Thanks!" / "Forget it." + patience bar). The driver always honks on arrival (was 40%), plus the existing honks at patience 38 and 14. Bubble still built hidden, because the patience loop writes to it.
+- **Tested in Play:** both scripts load with no errors; a stand-in car showed the glow with MaxDistance 18. A real car arrival and its honk not watched (night had not started).
+- **Trade-off:** no patience bar now. The two later honks are the only "hurry up" warning.
+- Backup: ServerStorage.Backup_FuelQuiet_20261219.
+
+## 2026-12-19 - Design: the generator dying always brings the Lamplighter
+- **Problem found:** Night 1 blackouts never brought him (code rule: blackout trigger is Night 2+ only). On Night 2, a live test with the power out from 11 PM and no customers: he never came before midnight (blocker not found yet). After the midnight visit he came, but spawned behind the player and vanished on being glimpsed (18-40 s cooldown), so a blackout never felt dangerous.
+- **Decision (yungpl4to):**
+  - He arrives 10-20 s after the power dies, every night.
+  - Night 1: shows up close, stares, takes a few steps, can't kill, leaves when power is back.
+  - Night 2+: hunts until power is back. Seen does not make him vanish during a blackout. Flashlight pushes him back. Refuel = he leaves.
+- **Why:** the generator is the core chore. A dead generator has to mean "he's coming", from the first night.
+- **Not built yet.** Design doc updated (The threat → Blackout rule). Needs changes in Systems.Lamplighter (his brain), which has been left alone so far.
+
+## 2026-12-19 - Built: the generator dying always brings the Lamplighter
+- **Root cause of "he never comes before midnight":** the blackout trigger fired, but SpawnLogic.pick found no spot. It only allows spots where he has cover of his own and you could peek him; a wall between you is rejected. With the player inside the shop, every outside spot is behind a wall, so he retried every 1.5 s forever. (After the visit the player was in the booth, where a few spots passed, which is why he showed up then.)
+- **Second cause (Night 2+):** once out, his AI only hunts after line of sight, so from 30-50 studs behind walls he stood still. Both hunt() and ConductorAI keep their own "last saw you".
+- **Built in Systems.Lamplighter:** power off → due in 10-20 s (any night, any time, no sighting cooldown or dawn cap). Being seen doesn't send him away while blackoutOn. Night 1: stares, creeps 4-7 studs while unseen, stops at 12, no kill. Night 2+: in the dark he always knows where you are (refreshes ai.lastSeen / lastKnown / seenAt): beyond 45 studs he walks to you (Search), closer the soul hunt takes over. Flashlight push-back unchanged. Power back on → he's hidden, cooldown 15-30 s. Hidden mid-blackout → he comes back after at least 10 s.
+- **SpawnLogic:** new `hidden` option (blackout only): any spot nobody can see counts, walls included. Glimpse sightings unchanged.
+- **Tested in Play:** N1 blackout: in at 14.5 s, crept 37 → 12 studs, no kill. N2 blackout at 11 PM: in at 20 s, hunted around the shop, caught a standing player 16 s later. Power back on: gone in 0.1 s, not back 25 s later. No console errors.
+- **Not tested:** flashlight push-back during a blackout hunt, Nights 3-5, co-op, phone.
+- Backup: ServerStorage.Backup_BlackoutRule_20261219 (Lamplighter brain + SpawnLogic).
+
+## 2026-12-19 - Dev menu "Generator dies" explains itself
+- **Bug:** the button did nothing before the shift was running (intro, Night 1 before the manager talk) or with the power already off, but still printed "generator outage". NightEvents.outage only acts during a running shift with power on.
+- **Fix:** DevTools shows an on-screen toast: "the shift hasn't started...", "the power is already off", or "generator dying (lights stutter ~4 s, then out)". No change to NightEvents (a blackout outside a shift can't do anything: the Lamplighter and generator only run during a shift).
+- **Tested in Play:** press during a shift → power off after the 4 s sputter; press again → "already off"; Power back on works. "Shift hasn't started" path not triggered in the test (this save starts mid-shift).
+- Backup: ServerStorage.Backup_DevOutage_20261219.
+
+## 2026-12-19 - Lamplighter mind powers: the quick three built
+From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplighter Mind Prompt]] (powers 1, 2, 8).
+- **Second Footsteps:** upgraded the existing ScareDirector "FalseSteps" kind (ScarePresentation K.FalseSteps) instead of adding a new system. Now each of your footfalls (StepClock) is echoed 0.25 s later, 3.5-5.5 studs behind you, on the wrong floor (wood answers tile, tile answers wood). When you stop it takes one extra quieter step. Starts Night 2 (was Night 3). Tested: echoes about 0.27 s after each step at 3.6-4.9 studs, extra step after stopping.
+- **Wrong Room:** new `ServerScriptService.Systems.WrongRoom`, started by Systems.Lamplighter. Night 2+, everyone out of the shop 40+ s, no customer inside: he changes one thing nobody can see (fridge door, booth door, back door pushed open from outside, or a row of products turned to the wall). 1 per trip out, max 3 per night, no repeats in a night. Doors stay open (StayOpen) until you walk within 8 studs. Tested: fridge opened at 41 s out, released when walked up to, auto-closed 8 s after leaving; dev button did all four.
+- **Name Tag:** new `StarterPlayerScripts.NameTagClient` (only you see it). After midnight: Night 2+ receipt ends "THANK YOU, <NAME> / SEE YOU TOMORROW"; Night 3+ the booth MISSING poster asks "Have you seen <NAME>?"; Night 4+ the till header reads "CASHIER: <NAME>". Resets when the night ends. Fixed during the test: deferred Text-changed signals made it treat its own writes as server writes (receipt line repeated); it now compares against the text it wrote. Tested: off before midnight, N3 after midnight shows receipt + poster only, survives a sale rewriting the receipt, dev toggle on/off restores cleanly.
+- **Dev menu (LAMPLIGHTER):** "Wrong room (change 1 thing)" and "Name tag: all on / off".
+- Not tested: co-op, phone, real customer sale end-to-end, Night 4 POS header by the natural rule (only via dev toggle).
+- Backup: ServerStorage.Backup_MindPowers_20261219 (ScarePresentation, ScareDirector, Systems.Lamplighter, DevTools, DevToolsClient).
+
+## 2026-12-20 - Lamplighter mind power: Learned Route built
+From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplighter Mind Prompt]] (power 3).
+- **What:** new `ServerScriptService.Systems.LearnedRoute`, started by Systems.Lamplighter. Every walk from the shop to the generator shed is remembered as 6 points. The 3rd time you go the same way (avg < 7 studs apart from 2 earlier trips), Night 3+: you reach the shed, the forest goes quiet (crickets fade, player attribute ForestHush), and ~5 s later he stands on your way back, in a dark spot out of everyone's view. Then his normal brain runs (Watch, and on Night 3+ Hunt if you walk the dark without a torch).
+- **Rules:** once per night; he forgets that route after it fires; memory lasts the session across nights. If he can't come (customers or cars at the station, his delivery visit, chasing), nothing is used up: the next trip tries again.
+- **Hook in the brain:** `ServerScriptService.Lamplighter.AmbushAt` (BindableFunction) stands him on a given spot with the normal checks.
+- **Light rule:** route spots use `Light.isLit` (the real safe-light zones), not `SpawnLogic.lit`, which counts every lamp's full range (even basement tubes) and marks the whole back yard lit. Same check in `relocateIfNeeded` for a Route spawn, otherwise the brain moved him away instantly.
+- **Spot rule:** never inside any player's view cone, walls or not (the slatted shed door let the client see through gaps the server's rays missed).
+- **Dev menu (LAMPLIGHTER):** "Learned route: next trip" (any night).
+- **Tested in Play (Night 3, customers cleared):** 3 identical trips counted 0/1/2 then fired; forest hush on arrival; he appeared 21 studs away on the path by the back door and stayed ~26 s (then the normal unseen-relocate timer); stepping out into the dark yard without a torch: Watch -> Hunt -> Sprint -> Kill.
+- **Not tested:** routes via the front door / around the building, co-op, phone, a real player's hands-on run. Shared customer rule means he often waits until the forecourt is empty.
+- Backup: ServerStorage.Backup_LearnedRoute_20261219. ConductorConfig.AI.Debug was switched on for the test and is back off.
+
+## 2026-12-20 - Scare ladder (Nights 1-3) + The First Face
+From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplighter Mind Prompt]] Part 4. Problem: every scare tier was allowed from Night 1 at the same tension speed, so nothing built across nights (a Night 1 face could fire after ~2 min alone in the dark).
+- **Pacing (ConductorConfig.Director.Pace, used by ScareDirector):** tension gain x0.6 on Night 1, x0.8 Night 2, x1.0 Night 3+. Random tier-4 jumpscares capped per night: 0 / 1 / 2 (no cap after Night 3). Dev menu forcing ignores the cap.
+- **Director.report:** a reported tier 3-4 scare now also starts the 90 s mercy window (same as the director's own big scares). Affects NightEvents' reports at those tiers too.
+- **The First Face:** at the end of the Night 1 4:40 AM Seven beat, 0.35 s after the lights come back, his face lunges in front of you for under a second (the existing Night 1 face presentation, nothing touches you). It's Night 1's only jumpscare. Plumbing: ScarePresentation exposes a client BindableEvent `LocalScare`; StoryBeatClient fires it; StoryDirector reports the Seven as tier 4 so the director gives breathing room after.
+- **Tested in Play:** dev "7 knocks + dark" on Night 1: lights back at +12.6 s, face at +13.0 s, gone at +13.8 s, no errors. Tension speed alone in the dark (power on): Night 1 0.20/s (expected 0.23), Night 2 0.32/s (expected 0.33).
+- **Not tested:** the tier-4 caps by actual dice rolls (checked by reading the code only); the face when there's no room in front of you (it skips); Night 3 tension speed (he hunted me during the measurement, the expected rule).
+- Backup: ServerStorage.Backup_ScareLadder_20261220.
+
+## 2026-12-20 - Wrong Room: products change removed
+- **Why:** turned products never turned back. They stayed facing the wall for the whole session and piled up night after night.
+- **Now:** Wrong Room only leaves a door open (fridge, booth, or back door pushed from outside). Doors close normally after you walk up to them. Max 3 per night is unchanged, so on a full night all three doors get used.
+- Dev menu toast updated ("all 3 used"). Not retested in Play: the Play session running at the time still has the old copy; the change applies from the next Play.

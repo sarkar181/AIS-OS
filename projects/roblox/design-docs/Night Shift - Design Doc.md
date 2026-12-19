@@ -30,6 +30,13 @@ Story and endings: [[projects/roblox/design-docs/Night Shift - Story (The Failed
 - Sound: no monster sounds. Forest goes quiet, lantern creak, switch clicks on stutter steps, rare false footsteps, rare slow jingle hum, reaching hum. All 3D. No distance meter.
 - Catch: darkness only, 1.5s grab window (flashlight or light interrupts). Death: "Taking your place" scene, it stands where you serve, wearing your name tag. No scream.
 - Escalation: N1 watch, N2 creep, N3 hunt + mimicry, N4+ bolder. Quiet 12-1 AM, peak 3-5 AM.
+- Blackout rule (2026-12-19): the generator dying always brings him, 10-20 s after the lights go.
+  - Night 1: he shows up close in the dark, stares, takes a few steps toward you. Can't kill. Leaves when the power comes back. Teaches "keep the generator fed" before it matters.
+  - Night 2+: he hunts until the power is back. Spawns out of sight, walks toward you. Being seen does NOT make him vanish during a blackout. Only the flashlight pushes him back. Refueling the generator sends him away.
+  - Replaces: N1 ignoring blackouts, and the glimpse-and-vanish rule applying during blackouts.
+  - Built and tested 2026-12-19 (Systems.Lamplighter + SpawnLogic `hidden` option). See decisions log.
+
+**Mind powers (2026-12-19):** see [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplighter Mind Prompt]]. Built: Second Footsteps (N2+), Wrong Room (N2+), Name Tag (N2+, grows each night), Learned Route (N3+, 2026-12-20). Scare ladder (2026-12-20): tension x0.6/0.8/1.0 and random jumpscares 0/1/2 on Nights 1-3; Night 1's only face is the First Face after the 4:40 AM knocks. Next: Footsteps Catch Up, Receipt Prints Itself.
 
 ## Systems
 | System | Who builds it | Milestone | Status |
