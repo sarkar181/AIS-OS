@@ -1222,3 +1222,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: exit hint text
 - **What:** the basement exit hint now reads "Turn the stair light on before you climb out." (was "Keep your light on while exiting the basement."). Place saved v883.
 - **Why:** the old line sounded like the flashlight; the rule is the stair switch.
+
+## 2026-12-21 - Night Shift: Holy Light (Stage 5, part 2)
+- **What:** the tree's candle (shown after "Where is the Holy Light?") lights the empty lamp in the cellar; the lit lamp is the Holy Light (K_HolyLight, saved). Place saved v889.
+- **Why:** yungpl4to's six-night spec, Night 5. Also fixed: story pickups could show to everyone when their parts streamed in late.

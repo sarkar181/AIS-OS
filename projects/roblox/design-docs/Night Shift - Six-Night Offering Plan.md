@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-4 done, Stage 5 part 1 (light rule) done (v876)
+status: Stages 1-4 done, Stage 5 parts 1-2 (light rule, Holy Light) done (v889)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -108,3 +108,10 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Dev menu CELLAR + KEY: "Stairs, light off" (opens the hatch via new `Basement.DevOpen`), "Learn light rule". Backups: `ServerStorage.Backup_SixNightStage5_20261220`.
   - Tested in Play: dark climb -> killed at the hatch ("he was waiting"); light on -> walked out alive; light off again 5 s later. Not tested: pressing the switch prompt by hand (set by attribute in the test, same code path after the press).
   - Exit hint text changed (yungpl4to OK, 2026-12-21, v883): "Turn the stair light on before you climb out." (ReplicatedStorage.HintConfig, was "Keep your light on while exiting the basement.").
+- **Stage 5, part 2: the Holy Light (2026-12-21, place v889).**
+  - New prop `04_Props.OfferingTree.TreeCandle` (tag TreeCandle): a tall candle on a dish by the altar, shown only to players who asked "Where is the Holy Light?" (K_HolyLightHow; player attribute CandleHere). Take -> K_Candle.
+  - `04_Props.HolyLight` is now the empty lamp: its candle and flame hidden (part attribute Look = 1), its PointLight moved to the Stage 5 backup. Prompt "Light it": with the candle -> K_HolyLight (the lamp is yours, hidden for you); without -> toast "It's empty. It needs a flame".
+  - `Story.HolyLight` rewritten to own both. `CellarKeyClient` shows the candle per player, and now also hides parts that stream in after their model (fixes a pickup showing to everyone on load; affected the key and lamp too).
+  - Dev menu NIGHT 3 STORY: "Candle at the tree", "Empty lamp (Holy Light)".
+  - New player-facing text (change if you want): "You take the candle. The flame doesn't move" and "It's empty. It needs a flame". Kept: "The holy light. It's warm".
+  - Tested in Play: candle hidden until asked, shown after; lamp shows empty with the "Light it" prompt; flags saved across play sessions. Not tested: pressing Take / Light it by hand.
