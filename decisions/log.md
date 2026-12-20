@@ -1150,3 +1150,4 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Undone:** 08_Expansion (lot slabs, curbs, IN/OUT island, arrows, east canopy) deleted. 06_LightZones.DieselCanopy deleted. 159 trees, 291 colliders/ferns/deadwood and 26 WatcherSpots back at their original positions. EdgeWatch (RADIUS 115, ROAD_LINE 100), DevTools and DevToolsClient restored from Backup_ExpansionM1_20261220 (STATION menu and moved Map edge spots gone).
 - **Kept:** the audit doc, as a record. Backups stay in ServerStorage. Versions v846 / v850 still have the expanded station if it is ever wanted back.
 - **Next:** ask what the station should look like before building again (a reference screenshot of what's liked would help).
+- Place saved v851 (the reverted station).
