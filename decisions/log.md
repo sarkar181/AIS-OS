@@ -1121,5 +1121,5 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Changed:** StarterPlayerScripts.DeathSceneClient (stays black, no DeathSceneOutside), Systems.DeathScene SCENE_SECONDS = DrainKill.DURATION + 1.2 (was + 1.6 + 6.5). The DeathSceneOutside module and LamplighterCounter model are left in ReplicatedStorage, unused.
 - **Dev "Kill me" fixed:** it sent a Vector3 (the client ignored it) and used the old DrainKill path, which crashes (ConductorRig has no HumanoidRootPart). It now calls DeathScene.play exactly like every real kill (CFrame, afterRitual = true).
 - **Not fixed (no real kill uses it):** DrainKill itself still crashes if anything calls it.
-- **Still says:** "Someone else is working your shift." on the YOU DIED screen. Change if it no longer fits.
+- **Death line:** "Someone else is working your shift." -> "The lights went out." (yungpl4to picked it; the old line pointed at the cut scene). Fog deaths keep "You were consumed by the fog."
 - Backup: ServerStorage.Backup_DeathCounterScene_20261220 (DeathSceneClient, DeathScene, DevTools). Place saved.
