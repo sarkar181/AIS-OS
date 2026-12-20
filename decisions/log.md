@@ -1190,3 +1190,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
   - Nights 4-5 hold lifted: build in stages, Nights 1-3 first.
   - The friend is Dan. Night 6 is the final night.
   - Unwritten and kept hidden: "Sacrifice?" (Night 2) answer, Night 3 question C.
+
+## 2026-12-20 - Night Shift: six-night Stage 1 (question data)
+- **What:** `Story.QuestionBank` replaced with the six-night question table. Important questions carry over until asked; bait is tonight only; unwritten ones are hidden. Old questions backed up in ServerStorage. Place saved v869.
+- **Why:** Stage 1 of [[Night Shift - Six-Night Offering Plan]].

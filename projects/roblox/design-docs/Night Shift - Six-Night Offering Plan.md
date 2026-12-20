@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: plan, decisions made 2026-12-20, ready for Stage 1
+status: Stage 1 done (v869), Stage 2 next
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -84,3 +84,9 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
 6. **Nights 4-5 hold: lifted.** Build in stage order: Nights 1-3 first (Stages 1-4), then 4-6 (Stages 5-7).
 7. **Still unwritten (kept hidden):** the answer to "Sacrifice?" (Night 2) and Night 3 question C.
 8. **Friend's name: Dan.**
+
+## 7. Progress
+- **Stage 1 done (2026-12-20, place v869).** `Story.QuestionBank` now holds the 13 questions above (2 hidden), with Type (important / bait / unresolved). `QuestionBank.open`: important questions carry over to later nights until asked, bait is tonight only, Hidden never shows. Old list: `ServerStorage.Backup_SixNightStage1_20261220`.
+  - N5_Tape needs K_Cassette (the first tape comes first). Its answer reuses N3_Tape's line until Dan's tape exists (Stage 5).
+  - Tested in Play (server steps the tree runs): bait sets nothing, the warning sets K_Visit, each ask uses one envelope, a repeat or a hidden question is refused, no envelope = refused, Night 2 menu shows N2_Below + N2_Why. Not tested by hand: pressing E at the tree (MCP input doesn't reach the game window).
+  - Save/load not re-tested: the playtest lost the PlayerData session lock (no saves that run). Asked/Know already saved through the existing profile, unchanged.
