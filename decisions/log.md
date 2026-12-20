@@ -1166,3 +1166,15 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
   - Vessel: the friend's body is already the vessel; the sacrifice completes it, and that lets the seven take control.
 - **Fix order:** intro cutscene first (today it's a job hunt, no friend), then the Night 1 manager, then Night 3 (friend clues, tree rewrite, cut sacrifice + holy light). Nights 4-5 stay on hold; only the old finale is removed now.
 - **Not done yet in Studio:** nothing changed in the game for this decision.
+
+## 2026-12-20 - Night Shift: old 3-ending finale removed, Night 5 is not the end
+- **Decision (yungpl4to):** remove the old finale now (Escape / New Keeper / Seventh Sin, "take his lantern", seven candles). Night 5 is not the finale: the game runs for as many nights as the story needs, until it feels complete.
+- **Removed (moved, not deleted):** `ServerScriptService.Story.Finale`, `StarterPlayerScripts.FinaleClient`, `ReplicatedStorage.Story.FinaleConfig`, `NightShift_Map.04_Props.Finale`, all into `ServerStorage.Backup_OldFinale_20261220`, with the original shiftclock, NightTransition, DevTools and DevToolsClient beside them.
+- **Changed:**
+  - `shiftclock`: no finale at 5 AM on Night 5. It ends like any night (the manager's count, then dawn). `MAX_NIGHT = 5` now only means "the last night that has content", so surviving Night 5 plays Night 5 again. Raise it when Night 6 is built.
+  - Why a cap at all: envelopes, the chase, deliveries and NightPlan only have values for Nights 2-5. Night 6 with no values would crash.
+  - `NightTransition`: the THE END / "endings found" card is gone. The next-night card is capped by the new Shift attribute `LastNight`, so it says NIGHT 5 (not NIGHT 6) when Night 5 repeats.
+  - Dev menu: "Finale (Night 5, 4:59)" and "Unlock True ending" removed.
+- **Kept on purpose:** `PlayerData.Endings` and `RunsCompleted` (saved data; removing fields can break saves). Two unused text entries in NightTransitionConfig (THE END card).
+- **Tested:** Night 5 at 4:59 -> Survived at 5 AM -> back to Night 5, no finale, no errors. Not tested: phone.
+- Story Bible section 9 updated. Place saved v854.

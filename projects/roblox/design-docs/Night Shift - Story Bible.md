@@ -63,7 +63,9 @@ Related: [[Night Shift - Design Doc]], [[Night Shift - Offering Questions]], [[N
 - Elias stays: the man who filmed the ritual. His voice narrates the cassette, and one tree answer names him.
 - He is a minor witness, not a major character. Who he was beyond that is **not decided**.
 
-## 9. Five nights
+## 9. The nights
+**Changed 2026-12-20 (yungpl4to):** Night 5 is not the finale. The game goes on for as many nights as the story needs, until it feels complete. The five below are the first draft of the arc; the order of the beats stays, but more nights can sit between them. In the game, the last built night repeats until the next one exists (`shiftclock` MAX_NIGHT, now 5).
+
 Each night moves both the gameplay and the mystery forward. The player always has a goal beyond surviving.
 - **Night 1, The New Job:** arrive, meet the manager, learn the job (till, customers, fuel, generator, exploring). Set up the station, the protagonist, the mood and the manager. Subtle inconsistencies only. Nothing supernatural is understood yet.
 - **Night 2, Something Is Wrong:** the Lamplighter becomes an active threat. Blackouts and encounters. The station is clearly not normal. Clues that the manager knows more than he says.
@@ -126,4 +128,4 @@ Each night moves both the gameplay and the mystery forward. The player always ha
 2. **Intro cutscene:** the friend is missing, a year of searching, the Pinewood Mart link, he applies on purpose. Today it's a job hunt ("I can't really be picky right now"). The bedroom has to set up the ending's phone call.
 3. Night 1 manager: subtle hints only.
 4. Night 3: the friend becomes the focus (idea: the booth's MISSING poster shows the friend). Rewrite the tree's answers. Remove the manager sacrifice and the holy light.
-5. Nights 4-5 (on hold): the chamber, the chair, the two endings. The old finale gets removed now (decision 5).
+5. Nights 4-5 (on hold): the chamber, the chair, the two endings. The old finale was removed 2026-12-20 (place v854).
