@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-4 done, Stage 5 parts 1-2 (light rule, Holy Light) done (v889)
+status: Stages 1-4 done, Stage 5 parts 1-3 (light rule, Holy Light, Dan's tape) done (v893)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -115,3 +115,12 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Dev menu NIGHT 3 STORY: "Candle at the tree", "Empty lamp (Holy Light)".
   - New player-facing text (change if you want): "You take the candle. The flame doesn't move" and "It's empty. It needs a flame". Kept: "The holy light. It's warm".
   - Tested in Play: candle hidden until asked, shown after; lamp shows empty with the "Light it" prompt; flags saved across play sessions. Not tested: pressing Take / Light it by hand.
+- **Stage 5, part 3: Dan's tape (2026-12-21, place v893).** Spec: yungpl4to's "Dan's VHS recording" prompt. Decisions (yungpl4to): moves keyframed in code, no uploaded animations; Dan is an R15 body built in Studio; no mouth tape, he speaks; the real ritual chamber gets the centred chair and one hanging bulb.
+  - Same player as the first tape: `TapeSceneClient` plays `WatchingTape = "Dan"` through its new child module `DanTape` (same cassette-in shot, screen, static, sounds; the Elias tape is unchanged in the else branch). `Story.TapeTV` plays Dan's tape once you hold K_DanTape; watching it to the end saves K_DanTapeSeen and does nothing to the cellar.
+  - Set: `ReplicatedStorage.Story.DanSet` is a copy of `Basement.RitualChamber`, placed 2500 studs to the side at the same depth (deeper, the fog turns solid). Re-copy it if the chamber changes. Camera: fixed in the chamber's south-east corner; the real chamber has the matching wall camera (`Lights.CornerCamera`).
+  - Real chamber: new `Dressing.RitualChair` in the centre (cut ropes left on it) and `Lights.HangingBulb`. The old small seat is in `ServerStorage.Backup_DanTape_20261221` with the script backups.
+  - Dan: `ReplicatedStorage.Story.Dan` (R15 body, messy dark hair, faded hoodie, jeans, sneakers, a face with eyelids, eyes and mouth, ropes). `ReplicatedStorage.Story.DanRig` poses him and holds the 8 reusable moves: RaiseHead, LookAtCamera, Struggle, LeanForward, Speak, LookOff, Freeze, LookBack (plus Slump). Night 6 can reuse it.
+  - The 77 s follow the spec beat by beat. Lines verbatim as subtitles, no voice. Tells: two blinks in the whole tape, he listens off camera, the mouth stays open a beat after "save me", and after the look away he is completely still (no breath, no tremor).
+  - Cassette label: "DAN — DO NOT ERASE" in marker. Sounds (Roblox licensed): low hum, quiet breaths, chair creaks, tape static, silence before the end.
+  - Dev menu CELLAR + KEY: "Dan's tape (plays it)".
+  - Tested in Play: the whole tape runs, subtitles at the right times, K_DanTapeSeen saved, no errors. NOT seen: the picture itself. Studio was not drawing 3D during the test (a test block in front of the camera didn't show either). yungpl4to needs to watch it once.

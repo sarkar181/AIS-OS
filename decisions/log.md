@@ -1226,3 +1226,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Holy Light (Stage 5, part 2)
 - **What:** the tree's candle (shown after "Where is the Holy Light?") lights the empty lamp in the cellar; the lit lamp is the Holy Light (K_HolyLight, saved). Place saved v889.
 - **Why:** yungpl4to's six-night spec, Night 5. Also fixed: story pickups could show to everyone when their parts streamed in late.
+
+## 2026-12-21 - Night Shift: Dan's tape (Stage 5, part 3)
+- **What:** Dan's cassette plays a 77 s tape of him tied in the real ritual chamber, built like the first tape (parts filmed live, nothing uploaded). Dan's moves are code keyframes in a reusable rig. The real chamber now has the centred chair and hanging bulb the tape shows. Place saved v893.
+- **Why:** yungpl4to's spec. Code keyframes avoid uploads (the ritual footage got a violation). Matching the real room means the player recognises it on Night 6.
