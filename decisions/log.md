@@ -1210,3 +1210,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: six-night Stage 4 (key timer, cellar lock)
 - **What:** his key appears one game hour after asking "How do I go below?" (past 5 AM: 12:00 AM next night), saved per player. The cellar is chained every night until his key is used; a blown fuse still opens it. Place saved v873.
 - **Why:** yungpl4to's spec (the 1-hour key rule) and "don't grant progression just for reaching a night".
+
+## 2026-12-20 - Night Shift: cellar is key only
+- **What:** a blown fuse no longer opens the cellar. Outages only blow a fuse once his key has opened the cellar that shift; before that they stall the generator instead.
+- **Why:** yungpl4to chose "key only" so no one reaches the basement without the key; the stall swap stops a player without the key being stuck in the dark.
