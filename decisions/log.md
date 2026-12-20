@@ -1218,3 +1218,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: basement light rule (Stage 5, part 1)
 - **What:** wall switch at the cellar stairs lights the stairwell. Climb out with it off and the Lamplighter kills you at the hatch. The light turns itself off when the cellar is empty. Clue scratched on the wall: "he waits where it's dark". The old exit hint only shows after the Night 3 answer. Place saved v876.
 - **Why:** yungpl4to's spec + choices: a switch (not the flashlight), hint after Night 3, the vague scratch.
+
+## 2026-12-21 - Night Shift: exit hint text
+- **What:** the basement exit hint now reads "Turn the stair light on before you climb out." (was "Keep your light on while exiting the basement."). Place saved v883.
+- **Why:** the old line sounded like the flashlight; the rule is the stair switch.
