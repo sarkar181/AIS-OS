@@ -1135,3 +1135,12 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Seen once, not reproduced:** a shop car stood inside the store at (-39, 22). Two traced parks were correct. Watch for it.
 - **Next:** M2, the canopy (4 islands, cold white light).
 - Backup: ServerStorage.Backup_ExpansionM1_20261220 (EdgeWatch, DevTools, DevToolsClient + README). Place saved v846.
+
+## 2026-12-20 - Station expansion, M1 fix + Milestone 2: east canopy
+- **M1 bug fixed:** M1 moved the tree models but not their loose parts. Left on the lot were 160 invisible TrunkColliders (invisible walls for players and cars), 26 WatcherSpots (the forest silhouette spots, now out on open asphalt) and 131 Ferns/Deadwood (through the asphalt). Colliders now follow their trees. Spots and plants were pushed out to the new treeline. Undo: attributes M1_OrigCF / M1_OrigWorld. The silhouette shows 54-78 studs away, so the spots still work from the lot.
+- **Why a second canopy, not a wider one:** the main utility pole (Powerlines.ServicePole, x 31) would go through a stretched roof. A separate, slightly lower canopy beside it reads as a diesel bay and leaves the main canopy, its CCTV columns and both real pumps untouched.
+- **Built:** NightShift_Map.08_Expansion.M2_Canopy, x 31..59, z -31..-9, deck bottom y 15.35. 2 islands (x 38, 52) with columns, bollards and dead pumps (copies of VintagePump_1, no nozzle: not usable). Forecourt now ~84 studs wide.
+- **Lights:** 4 copies of CanopyFixture_1, Tint White, 1 spot each, no shadows (+4 lights). They keep the Powered/CanopyLight tags, so the generator, LightFlicker and LightingConfig treat them like the main canopy.
+- **Lamplighter rules:** new LightZone 06_LightZones.DieselCanopy (RequiresPower, DarkWhen = CanopyDark). Tested: lit under it, dark with CanopyDark, nothing outside it counts.
+- **Tested:** fuel cars, shop cars and traffic for ~6 min: none entered the new canopy, no shop car past the stalls. No errors.
+- Backup: ServerStorage.Backup_ExpansionM2_20261220 (README; M2 is additive). Place saved v850.
