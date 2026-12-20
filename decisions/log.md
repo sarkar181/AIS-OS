@@ -1198,3 +1198,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: six-night Stage 2 (tree menu order)
 - **What:** the tree menu shows tonight's questions first, then important ones carried over. Menu UI unchanged (already scrolls, thumb-sized buttons). Place saved v870.
 - **Why:** with carry-over, Night 5 can list 9 questions; tonight's were at the bottom, below the fold on a phone.
+
+## 2026-12-20 - Night Shift: "Who comes tomorrow?" ends after Night 2
+- **What:** the question carries over to Night 2 only (field `LastNight = 2` in `Story.QuestionBank`). Other important questions still carry over to Night 6. Place saved v871.
+- **Why:** yungpl4to: after Night 2 he has already come, so the warning is out of date.

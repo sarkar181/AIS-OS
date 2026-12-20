@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-2 done (v870), Stage 3 next
+status: Stages 1-2 done (v871), Stage 3 next
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -93,3 +93,4 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
 - **Stage 2 done (2026-12-20, place v870).** The tree menu (`OfferingClient`) already scrolls, has 44 px buttons and works with mouse, touch and gamepad: not changed. `Story.Offerings.available` now lists tonight's questions first, then carried-over important ones (story order), so tonight's stay at the top on a phone. Backup of the old Offerings in `Backup_SixNightStage1_20261220`.
   - Tested with the live modules: Night 5 with nothing asked shows its 2 visible questions first, then 7 carried over.
   - Not tested by hand: the Studio game view was frozen during the test (no keys, no camera), so the real menu still needs one look on PC and phone (Device Emulator).
+- **N1_Tomorrow stops after Night 2 (2026-12-20, v871).** New question field `LastNight` (checked in `QuestionBank.open`). "Who comes tomorrow?" carries over to Night 2 only; once he has come it is out of date.
