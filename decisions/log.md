@@ -1202,3 +1202,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: "Who comes tomorrow?" ends after Night 2
 - **What:** the question carries over to Night 2 only (field `LastNight = 2` in `Story.QuestionBank`). Other important questions still carry over to Night 6. Place saved v871.
 - **Why:** yungpl4to: after Night 2 he has already come, so the warning is out of date.
+
+## 2026-12-20 - Night Shift: six-night Stage 3 (envelopes)
+- **What:** Night 1 has only the counter envelope (shed and coffee-drawer ones backed up). Nights 2-5: he comes at 12:00 AM and brings 2 new envelopes; unused ones carry over. Place saved v872.
+- **Why:** yungpl4to's six-night table (1 / 2 / 2 / 2 / 2 envelopes) and decisions earlier today.

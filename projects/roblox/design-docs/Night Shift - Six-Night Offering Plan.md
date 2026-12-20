@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-2 done (v871), Stage 3 next
+status: Stages 1-3 done (v872), Stage 4 next
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -94,3 +94,7 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Tested with the live modules: Night 5 with nothing asked shows its 2 visible questions first, then 7 carried over.
   - Not tested by hand: the Studio game view was frozen during the test (no keys, no camera), so the real menu still needs one look on PC and phone (Device Emulator).
 - **N1_Tomorrow stops after Night 2 (2026-12-20, v871).** New question field `LastNight` (checked in `QuestionBank.open`). "Who comes tomorrow?" carries over to Night 2 only; once he has come it is out of date.
+- **Stage 3 done (2026-12-20, place v872).** Night 1 has one envelope (counter); the shed and coffee-drawer envelopes are in `ServerStorage.Backup_SixNightStage3_20261220` (with the original Envelopes and Deliveries scripts; the coffee drawer lost its EnvelopeDrawer tag). `Story.Envelopes`: each visit brings `PER_VISIT` = 2 new envelopes on Nights 2-5 (replaces the top up to 3-4), unused ones carry over on the worktop, none on Night 6. `Story.Deliveries`: VISIT_WINDOW is 12:00 AM (minute 60) on Nights 2-5 (was up to 5 AM on Nights 3-5).
+  - Tested in Play: Night 1 world has only N1_Counter and no visit. Night 3 visit time = minute 60; forced delivery put exactly N3_Delivery1-2 on the worktop and they are the player's (EnvelopesGone). Delivery logic: 2 per night, no extra on a second call, nothing on Night 6.
+  - Economy not changed: Night 1 pays ~$72 and now only $20 goes into an envelope (was $60 for three).
+  - Seen, not from this change: Customers.dropAll error "Parent property of Item is locked" when he panics customers (line 593).
