@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stage 1 done (v869), Stage 2 next
+status: Stages 1-2 done (v870), Stage 3 next
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -90,3 +90,6 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - N5_Tape needs K_Cassette (the first tape comes first). Its answer reuses N3_Tape's line until Dan's tape exists (Stage 5).
   - Tested in Play (server steps the tree runs): bait sets nothing, the warning sets K_Visit, each ask uses one envelope, a repeat or a hidden question is refused, no envelope = refused, Night 2 menu shows N2_Below + N2_Why. Not tested by hand: pressing E at the tree (MCP input doesn't reach the game window).
   - Save/load not re-tested: the playtest lost the PlayerData session lock (no saves that run). Asked/Know already saved through the existing profile, unchanged.
+- **Stage 2 done (2026-12-20, place v870).** The tree menu (`OfferingClient`) already scrolls, has 44 px buttons and works with mouse, touch and gamepad: not changed. `Story.Offerings.available` now lists tonight's questions first, then carried-over important ones (story order), so tonight's stay at the top on a phone. Backup of the old Offerings in `Backup_SixNightStage1_20261220`.
+  - Tested with the live modules: Night 5 with nothing asked shows its 2 visible questions first, then 7 carried over.
+  - Not tested by hand: the Studio game view was frozen during the test (no keys, no camera), so the real menu still needs one look on PC and phone (Device Emulator).

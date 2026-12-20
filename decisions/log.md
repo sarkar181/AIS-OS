@@ -1194,3 +1194,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: six-night Stage 1 (question data)
 - **What:** `Story.QuestionBank` replaced with the six-night question table. Important questions carry over until asked; bait is tonight only; unwritten ones are hidden. Old questions backed up in ServerStorage. Place saved v869.
 - **Why:** Stage 1 of [[Night Shift - Six-Night Offering Plan]].
+
+## 2026-12-20 - Night Shift: six-night Stage 2 (tree menu order)
+- **What:** the tree menu shows tonight's questions first, then important ones carried over. Menu UI unchanged (already scrolls, thumb-sized buttons). Place saved v870.
+- **Why:** with carry-over, Night 5 can list 9 questions; tonight's were at the bottom, below the fold on a phone.
