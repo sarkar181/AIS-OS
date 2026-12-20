@@ -1206,3 +1206,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: six-night Stage 3 (envelopes)
 - **What:** Night 1 has only the counter envelope (shed and coffee-drawer ones backed up). Nights 2-5: he comes at 12:00 AM and brings 2 new envelopes; unused ones carry over. Place saved v872.
 - **Why:** yungpl4to's six-night table (1 / 2 / 2 / 2 / 2 envelopes) and decisions earlier today.
+
+## 2026-12-20 - Night Shift: six-night Stage 4 (key timer, cellar lock)
+- **What:** his key appears one game hour after asking "How do I go below?" (past 5 AM: 12:00 AM next night), saved per player. The cellar is chained every night until his key is used; a blown fuse still opens it. Place saved v873.
+- **Why:** yungpl4to's spec (the 1-hour key rule) and "don't grant progression just for reaching a night".

@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-3 done (v872), Stage 4 next
+status: Stages 1-4 done (v873), Stage 5 next
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -98,3 +98,6 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Tested in Play: Night 1 world has only N1_Counter and no visit. Night 3 visit time = minute 60; forced delivery put exactly N3_Delivery1-2 on the worktop and they are the player's (EnvelopesGone). Delivery logic: 2 per night, no extra on a second call, nothing on Night 6.
   - Economy not changed: Night 1 pays ~$72 and now only $20 goes into an envelope (was $60 for three).
   - Seen, not from this change: Customers.dropAll error "Parent property of Item is locked" when he panics customers (line 593).
+- **Stage 4 done (2026-12-20, place v873).** `Story.CellarKey`: the key lies at the lone pine one game hour after the player first knows K_Key (asked "How do I go below?"); a due time past 5 AM moves to 12:00 AM the next night. Saved as `Story.KeyDue = {Night, Minute}`, wiped by START OVER. Seeing the dance on CAM 01 (K_KeyTree) is still needed too. `Systems.Basement`: the cellar doors stay chained every night until someone uses his key (no more open-for-all from Night 3); a blown fuse still opens them. Dev menu: CELLAR + KEY -> "Key timer (1 game hour)"; "His key at the pine" now skips the hour. Backups: `ServerStorage.Backup_SixNightStage4_20261220`.
+  - Tested in Play (game's own modules, via the dev command): asked Night 2 minute 7 -> due minute 67; not there at 65, there at 67. Asked at 4:05 AM (minute 305) -> due Night 3 at 12:00 AM. Night 3, no key, fuse fine -> chained.
+  - Not tested: taking the key and opening the chain with it (prompts can't be pressed from MCP). That code was not changed.
