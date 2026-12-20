@@ -1115,3 +1115,11 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Kept:** Mom's text (only moment that makes him a person).
 - **Result:** tested full run, no errors. ~2:13 without the form (was ~3:10 this morning). Didn't reach 1:55: the rest is the 6 s light warmup and the drop-off drive, both needed.
 - Backup: ServerStorage.Backup_IntroTrim2_20261220. Place saved.
+
+## 2026-12-20 - Death: "he takes your place at the counter" scene removed
+- **What:** after a Lamplighter kill, the window scene (lights back on, he stands behind the counter in your cap, scans, stares) is gone. Now: his kill -> black -> YOU DIED about 1.2 s later.
+- **Changed:** StarterPlayerScripts.DeathSceneClient (stays black, no DeathSceneOutside), Systems.DeathScene SCENE_SECONDS = DrainKill.DURATION + 1.2 (was + 1.6 + 6.5). The DeathSceneOutside module and LamplighterCounter model are left in ReplicatedStorage, unused.
+- **Dev "Kill me" fixed:** it sent a Vector3 (the client ignored it) and used the old DrainKill path, which crashes (ConductorRig has no HumanoidRootPart). It now calls DeathScene.play exactly like every real kill (CFrame, afterRitual = true).
+- **Not fixed (no real kill uses it):** DrainKill itself still crashes if anything calls it.
+- **Still says:** "Someone else is working your shift." on the YOU DIED screen. Change if it no longer fits.
+- Backup: ServerStorage.Backup_DeathCounterScene_20261220 (DeathSceneClient, DeathScene, DevTools). Place saved.
