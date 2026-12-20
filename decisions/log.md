@@ -1123,3 +1123,15 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not fixed (no real kill uses it):** DrainKill itself still crashes if anything calls it.
 - **Death line:** "Someone else is working your shift." -> "The lights went out." (yungpl4to picked it; the old line pointed at the cut scene). Fog deaths keep "You were consumed by the fog."
 - Backup: ServerStorage.Backup_DeathCounterScene_20261220 (DeathSceneClient, DeathScene, DevTools). Place saved.
+
+## 2026-12-20 - Station expansion, Milestone 1: ground + clearing
+- **Why:** the station felt cramped (trees ~57 studs away, one in front of the canopy). Goal: a lonely, spacious station with room to be chased and to hide. Plan: [[Night Shift - Station Expansion Audit]].
+- **Trees:** 159 forest trees inside x -100..100, z -50..112 moved out to the 104-155 ring (not deleted). Each keeps attribute M1_OrigPivot: PivotTo it to undo. 04_Props trees (KeyTree, OfferingTree) untouched.
+- **New ground:** NightShift_Map.08_Expansion.M1_Ground. Dark asphalt slabs reach x -90..90, z -48..100 (top y 0.125, same as the old lot, around the shed and basement hatch, not over them). Low concrete curbs on the outer edges and along the road.
+- **IN / OUT:** a grass island with curbs at x -4..12, z -50..-42 (the key tree already stood there) splits the mouth into an entrance (west) and exit (east). Painted arrows. Every car route stays clear of it.
+- **Playable circle:** EdgeWatch RADIUS 115 -> 150, ROAD_LINE 100 -> 135. Dev "Map edge" buttons moved to match.
+- **Dev menu:** new STATION (expansion) section: Go entrance / west lot / east lot / back lot.
+- **Tested:** highway traffic, fuel cars, both shop-car stalls (park at z -6, leave past the island). No errors.
+- **Seen once, not reproduced:** a shop car stood inside the store at (-39, 22). Two traced parks were correct. Watch for it.
+- **Next:** M2, the canopy (4 islands, cold white light).
+- Backup: ServerStorage.Backup_ExpansionM1_20261220 (EdgeWatch, DevTools, DevToolsClient + README). Place saved v846.
