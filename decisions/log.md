@@ -1144,3 +1144,9 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Lamplighter rules:** new LightZone 06_LightZones.DieselCanopy (RequiresPower, DarkWhen = CanopyDark). Tested: lit under it, dark with CanopyDark, nothing outside it counts.
 - **Tested:** fuel cars, shop cars and traffic for ~6 min: none entered the new canopy, no shop car past the stalls. No errors.
 - Backup: ServerStorage.Backup_ExpansionM2_20261220 (README; M2 is additive). Place saved v850.
+
+## 2026-12-20 - Station expansion reverted (M1 + M2)
+- **Decision (yungpl4to):** didn't like any of the expansion. Everything from Milestones 1 and 2 is undone.
+- **Undone:** 08_Expansion (lot slabs, curbs, IN/OUT island, arrows, east canopy) deleted. 06_LightZones.DieselCanopy deleted. 159 trees, 291 colliders/ferns/deadwood and 26 WatcherSpots back at their original positions. EdgeWatch (RADIUS 115, ROAD_LINE 100), DevTools and DevToolsClient restored from Backup_ExpansionM1_20261220 (STATION menu and moved Map edge spots gone).
+- **Kept:** the audit doc, as a record. Backups stay in ServerStorage. Versions v846 / v850 still have the expanded station if it is ever wanted back.
+- **Next:** ask what the station should look like before building again (a reference screenshot of what's liked would help).
