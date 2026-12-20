@@ -112,6 +112,12 @@ Each night moves both the gameplay and the mystery forward. The player always ha
 | 7 | Offering tree | **Kept, answers rewritten** for the new story (the friend, the wish ritual) | Rewrite `Story.QuestionBank` text and flags |
 | 8 | Vessel | The body is **already** the vessel. The sacrifice **completes** it | Nothing yet (Night 5) |
 
+### Changed later the same day (six-night spec, 2026-12-20)
+- **Rows 1-2 reversed:** the manager sacrifice and the Holy Light are back. Night 4: "Sacrifice the manager. Shine the Holy Light on him." Night 6: the Holy Light exposes him and he gives up the ritual key. Without it you die: "If you had made enough offering, you would have made your way out."
+- **The friend's name is Dan.**
+- **Night 6 is the final night** (manager at 3 AM, ritual room, the chair, the two endings). Details: [[Night Shift - Six-Night Offering Plan]].
+- **Dan's cassette (Night 5) is a deception:** "I'm inside this room. I'm held captive. I want you to come and save me." The tree's true clue: his last words were "Sacrifice me."
+
 ## 14. Still open (don't answer these as canon; bring options)
 - What was the group's huge wish? What did each of the seven wish for?
 - What exactly happened when the ritual failed?

@@ -1,0 +1,86 @@
+---
+type: design-doc
+status: plan, decisions made 2026-12-20, ready for Stage 1
+created: 2026-12-20
+source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
+---
+# Night Shift - Six-Night Offering Plan
+
+Related: [[Night Shift - Story Bible]], [[Night Shift - Offering Questions]], [[Night Shift - Lamplighter Visits Audit]].
+
+Goal: one connected six-night mystery. The tree's questions drive everything. Night 6 is the final night (the manager, the ritual room, the chair, two endings).
+
+## 1. What already exists (reuse, don't rebuild)
+| Need in the spec | Existing system | State |
+|---|---|---|
+| Question data (night, text, answer, effects, unlock) | `Story.QuestionBank` (List with Night, Text, Answer, Effects, Needs, GoneBy; `open()` decides what shows) | Works. Already data-driven. |
+| Answered state, flags, save | `Story.StoryState` (Know / Lies / Names / Asked, saved in `PlayerData.Story`, wiped by START OVER) | Works |
+| Tree interaction + menu (PC + phone) | `Story.Offerings` (server) + remotes OfferingMenu / Ask / Answer, client menu | Works. Server-checked (range, cooldown, hidden questions refused) |
+| Envelopes ($20 each, one envelope = one question, per player, saved) | `Story.Envelopes` (Night 1: shed, counter, coffee drawer; KEEP per night) | Works. Counts differ from the spec |
+| He brings envelopes | `Story.Deliveries` (disguised visit, Nights 2-5, VISIT_WINDOW per night, hiding, paralysis) | Works. Times differ (Night 3+: 1:30-4 AM) |
+| Warning on Night 1 (K_Visit) | `N1_Tomorrow` + Deliveries (warned vs unwarned) | Works. Only the text changes |
+| Dance on CCTV + key at the tree | `Story.TreeDance` (CAM 01, KeyTree), `Story.CellarKey` (K_CellarKey) | Works. No 1-hour timer yet |
+| Basement access | `Systems.Basement` (chained Nights 1-2, open to all from Night 3; key opens it early) | Works. "Open from Night 3 for everyone" conflicts with "no auto-progress" |
+| Cassette + TV | `Story.TapeTV` + `TapeSceneClient` (K_Cassette, K_TapeSeen) | Works (the ritual tape) |
+| Holy Light | `Story.HolyLight` + `04_Props.HolyLight` (a lamp found in the cellar) | Exists. **Decided "remove" this morning** (see conflicts) |
+| Manager NPC | `Systems.Manager` (welcome), `Systems.ManagerAudit` (5 AM count) | No Night 6 encounter |
+| Ritual room | `Basement.RitualChamber`, steel door needs K_RitualKey | Locked, nothing gives the key |
+| Endings, chair, Dan's body | (old finale removed 2026-12-20) | Not built |
+| Bedroom for the true ending | Intro set (`Scene1_Bedroom`) | Exists, reusable |
+| Seven souls splitting | Tape soul models (`Story.TapeSoul`, `TapeFace`) | Reusable for the true ending |
+
+## 2. What's missing (new mechanics or assets)
+- 1-game-hour key timer (asked at 4 AM -> appears 12 AM next night).
+- Basement light rule: a switch at the exit; leaving without it on kills you. Clues before Night 3.
+- Second cassette (Dan's recording) and its scene. Dan's lines need a voice or subtitles only.
+- Candle at the offering tree + an empty lamp in the basement -> Holy Light. (The existing HolyLight lamp could become the empty lamp.)
+- Night 6: manager arrives, Holy Light exposes him, he drops the ritual key. Without it: you die, with his line.
+- Ritual chair with Dan's body (model), the choice prompt (free / sacrifice).
+- Ending A scene (merge, capture, you in the chair). Ending B scene (souls split, wish, bedroom, phone call).
+- Night 6 itself (MAX_NIGHT 5 -> 6, plus Night 6 values in NightPlan, Deliveries, Envelopes, Lamplighter chase).
+
+## 3. The question table (from the spec)
+| Night | Envelopes | Id (proposed) | Question | Answer | Type | Sets |
+|---|---|---|---|---|---|---|
+| 1 | 1 | N1_Tomorrow | Who comes tomorrow? | Lamplighter in disguise. Watch the CCTV and hide tomorrow. | important | K_Visit (existing) |
+| 1 | | N1_Below | What's below me? | Secret. | bait | B_N1_Below |
+| 2 | 2 | N2_Below | How do I go below? | Watch the camera. Watch where he dances. | important | K_Key (existing) + key timer |
+| 2 | | N2_Why | Why does he come? | To give envelope. | bait | B_N2_Why |
+| 2 | | N2_Sacrifice | Sacrifice? | **not final: hidden** | unresolved | |
+| 3 | 2 | N3_Tape | Hand me the cassette. | (gives the cassette) | important | K_Cassette (existing) |
+| 3 | | N3_Safe | Is it safe down there? | Always turn the light on when coming out. | important | K_LightRule |
+| 3 | | (C) | **not final: hidden** | | unresolved | |
+| 4 | 2 | N4_Ritual | How do I get to the ritual room? | Sacrifice the manager. Shine the Holy Light on him. | important | K_ManagerKey |
+| 4 | | N4_When | When will the manager come? | Night 6, 3 AM. **(time not confirmed)** | important | K_ManagerTime |
+| 4 | | N4_Friend | Where is my friend? | Vessel? He's ours. | important | K_Vessel |
+| 5 | 2 | N5_Light | Where is the Holy Light? | There is an empty lamp in the basement. Light it with the candle from here. | important | K_HolyLightHow |
+| 5 | | N5_Tape | Hand me the cassette. | (gives Dan's cassette) | important | K_DanTape |
+| 5 | | N5_Last | What were Dan's last words? | Sacrifice me. | important (true clue) | K_LastWords |
+| 6 | - | - | (final encounter, no questions) | | | |
+
+Old questions not in this table (N1_Place, N1_Safe, N1_Lamp, the Night 2 lights / dark / name questions, the Night 3 fuse / name / ritual key / quit questions, all Night 4-5 ones) would be retired. Their flags (K_Circle, K_Generator, K_Road, K_Cage, the seven names, K_Reverse) would no longer be set. K_Road also switches on RoadWatch's early road hunt: retiring N2_Dark means that only happens from 1 AM for everyone.
+
+## 4. Progression flags (spec list -> flag)
+N1 warning K_Visit · N2 key clue K_Key · key discovered K_CellarKey · basement entered K_BasementSeen (new) · N3 cassette K_Cassette · first recording K_TapeSeen · light rule K_LightRule (new) · N4 manager clue K_ManagerKey (new) · N5 candle K_Candle (new) · Holy Light crafted K_HolyLight (existing name) · Dan's cassette K_DanTape (new) · last words K_LastWords (new) · manager exposed K_ManagerExposed (new) · ritual room K_RitualKey (existing) · ending E_Ending (saved in PlayerData.Endings, existing field).
+
+## 5. Stages (each tested before the next)
+1. **Data:** rewrite `QuestionBank.List` to the table above (type + envelope night per entry, unresolved ones `Hidden = true`), bait flags. Retire the old questions (backup first).
+2. **Tree:** no rebuild. Only check the menu shows 2-3 questions per night, refuses hidden ones, one envelope per answer, no repeat.
+3. **Envelopes:** Night 1 = 1 envelope, Nights 2-5 = he brings 2 at 12:00 AM. `Envelopes` KEEP / Night 1 envelopes, `Deliveries` VISIT_WINDOW.
+4. **Key timer:** `CellarKey` shows the key 60 game minutes after N2_Below (4 AM -> 12 AM next night). Dance stays on CAM 01. Basement opens only with the key.
+5. **Basement:** light switch + exit rule, the tape (exists), candle at the tree, empty lamp -> Holy Light, Dan's cassette.
+6. **Night 6 + manager:** MAX_NIGHT 6, manager arrives at the confirmed time, Holy Light exposes him -> ritual key. Without it: death + his line.
+7. **Ritual room + endings:** chair, Dan's body, the choice, Ending A, Ending B (bedroom + call).
+8. **Whole run:** save/load, phone, exploits (server checks on every step), a full Night 1 -> 6 playthrough both ways.
+
+Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule death test", "Give candle", "Night 6 manager now", "Ending A / B".
+
+## 6. Decisions (yungpl4to, 2026-12-20)
+1. **Holy Light + manager sacrifice: back (this spec wins).** Replaces this morning's cut. The existing `04_Props.HolyLight` lamp becomes the empty lamp you light with the tree's candle.
+2. **Envelopes:** Night 1 = 1 envelope, on the counter (the shed and coffee-drawer envelopes go). Nights 2-5: he brings 2 new ones at 12:00 AM. **Unused envelopes carry over.**
+3. **Missed questions:** important ones carry over to later nights until asked. Bait questions stay tonight-only.
+4. **Manager on Night 6: 3 AM.** The Night 4 answer stays "Night 6, 3 AM."
+5. **Basement light rule:** the Lamplighter kills you (waits at the top of the stairs in the dark, the normal kill and death screen). No AI changes.
+6. **Nights 4-5 hold: lifted.** Build in stage order: Nights 1-3 first (Stages 1-4), then 4-6 (Stages 5-7).
+7. **Still unwritten (kept hidden):** the answer to "Sacrifice?" (Night 2) and Night 3 question C.
+8. **Friend's name: Dan.**

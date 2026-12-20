@@ -1178,3 +1178,15 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Kept on purpose:** `PlayerData.Endings` and `RunsCompleted` (saved data; removing fields can break saves). Two unused text entries in NightTransitionConfig (THE END card).
 - **Tested:** Night 5 at 4:59 -> Survived at 5 AM -> back to Night 5, no finale, no errors. Not tested: phone.
 - Story Bible section 9 updated. Place saved v854.
+
+## 2026-12-20 - Night Shift: six-night offering plan (decisions)
+- **What:** yungpl4to's six-night spec (every tree question and answer, Nights 1-6, the manager, the Holy Light, Dan, two endings). Plan and mapping onto existing systems: [[Night Shift - Six-Night Offering Plan]]. Nothing built yet.
+- **Decisions:**
+  - The manager sacrifice and the Holy Light are back (reverses this morning's cut).
+  - Night 1: one envelope, on the counter. Nights 2-5: he brings 2 at 12:00 AM. Unused envelopes carry over.
+  - Important questions carry over until asked; bait questions are tonight-only.
+  - The manager comes on Night 6 at 3 AM.
+  - Leaving the basement without the light on: the Lamplighter kills you.
+  - Nights 4-5 hold lifted: build in stages, Nights 1-3 first.
+  - The friend is Dan. Night 6 is the final night.
+  - Unwritten and kept hidden: "Sacrifice?" (Night 2) answer, Night 3 question C.
