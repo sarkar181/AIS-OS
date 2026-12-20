@@ -9,7 +9,7 @@ target-ship: 2027-01-15
 **Idea note:** [[projects/roblox/ideas/Night Shift|Night Shift]]
 **Studio place:** Untitled Experience (placeId 112959320129329), to be renamed.
 **Servers:** single-player (decided 2026-12-03, replaces the 1-4 co-op decision of 2026-11-30). Co-op parts already built (teammate revive, shared quota, spectate) still need cutting down to one player.
-**Story:** [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|The Failed Ritual]] is canon (2026-12-03). The old Lamplighter Legend is in `archives/`. Opening cutscene: [[projects/roblox/design-docs/Night Shift - Opening Cutscene Plan|Opening Cutscene Plan]]. Camera: first person; the protagonist is a fixed character.
+**Story:** [[projects/roblox/design-docs/Night Shift - Story Bible|Story Bible]] is canon (2026-12-20: the missing friend, the wish ritual, 2 endings). Older stories (The Failed Ritual, the Lamplighter Legend) are in `archives/`. Opening cutscene: [[projects/roblox/design-docs/Night Shift - Opening Cutscene Plan|Opening Cutscene Plan]]. Camera: first person; the protagonist is a fixed character.
 
 ## Core loop
 1. Shift runs 11:00 PM to 5:00 AM. One shift = ~9 real minutes (1 game hour = 90 s).
@@ -21,7 +21,7 @@ target-ship: 2027-01-15
 
 ## The threat: the Lamplighter (designed 2026-11-27)
 Full spec + reasoning: [[brainstorms/2026-11-27-lamplighter-design|Lamplighter design capture]]
-Story and endings: [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|The Failed Ritual]] (replaced the 2026-11-30 Legend draft). The look and behaviour below predate it; the story describes a silhouette with tendrils, so the look needs revisiting.
+Story and endings: [[projects/roblox/design-docs/Night Shift - Story Bible|Story Bible]] (2026-12-20). The current model (faceless, thin, lantern, crawls) fits it.
 - Who: the station's old night worker, caught in the dark decades ago. Wants the light and your place behind the counter. Light burns it.
 - Look: ~10 studs, too thin, stooped, old station uniform + cap, name tag shows YOUR username, dark oil lantern, no face.
 - Movement: Watching (head tracks you, never approaches while lit) / Creeping (moves when unseen, freezes when seen, new pose each time) / Darkness (stutter-step every 0.5s, never runs).

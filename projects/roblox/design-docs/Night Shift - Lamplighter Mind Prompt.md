@@ -5,7 +5,7 @@ created: 2026-12-19
 ---
 # Night Shift - Lamplighter Mind Prompt
 
-Related: [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|Story]], [[projects/roblox/design-docs/Night Shift - Design Doc|Design Doc]], [[projects/roblox/design-docs/Night Shift - Lamplighter Visits Audit|Visits Audit]].
+Related: [[projects/roblox/design-docs/Night Shift - Story Bible|Story]], [[projects/roblox/design-docs/Night Shift - Design Doc|Design Doc]], [[projects/roblox/design-docs/Night Shift - Lamplighter Visits Audit|Visits Audit]].
 
 **What this is:** a prompt that makes an AI think *as* the Lamplighter, so its ideas come from inside the world instead of generic horror. Paste Part 1 + Part 2 into Claude (or any model) to generate behaviour ideas.
 

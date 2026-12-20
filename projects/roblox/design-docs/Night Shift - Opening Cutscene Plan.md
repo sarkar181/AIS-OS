@@ -5,7 +5,7 @@ created: 2026-12-03
 ---
 # Night Shift - Opening Cutscene Plan (Part 1)
 
-Story: [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|The Failed Ritual]]. Brief: user, 2026-12-03 (below). Visual references: messy bedroom lit by the monitor with neon outside the window; a retro title/CRT look; a CRT mail screen; a foggy forest road through a windshield with a red-lit dashboard.
+Story: [[projects/roblox/design-docs/Night Shift - Story Bible|Story Bible]]. Brief: user, 2026-12-03 (below). Visual references: messy bedroom lit by the monitor with neon outside the window; a retro title/CRT look; a CRT mail screen; a foggy forest road through a windshield with a red-lit dashboard.
 
 ## Scope
 Scenes 1-4: job hunt -> application -> acceptance email -> taxi to Pinewood Mart (replaces the date card + drive + call with mother, 2026-12-03). Then Scene 5 (added 2026-12-04): the cab drops him at the front of the station and the game starts there.

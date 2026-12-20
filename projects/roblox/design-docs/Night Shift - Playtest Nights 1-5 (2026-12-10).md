@@ -1,6 +1,6 @@
 # Night Shift - Playtest Nights 1-5 (2026-12-10)
 
-Links: [[Night Shift - Design Doc]] · [[Night Shift - Story (The Failed Ritual)]]
+Links: [[Night Shift - Design Doc]] · [[Night Shift - Story Bible]]
 
 How: Night 1 played at real speed in Studio (tour, checkout, refuel, blackout, dawn). Nights 2-5 with dev skips: one chase death + Continue, one hide test, one Start Over, dawn skips. Server and client logs recorded every attribute change.
 

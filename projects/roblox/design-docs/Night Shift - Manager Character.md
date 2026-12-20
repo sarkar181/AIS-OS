@@ -5,7 +5,7 @@ created: 2026-12-04
 ---
 # Night Shift - Manager Character
 
-Related: [[Night Shift - Manager Welcome Prompt]], [[Night Shift - Story (The Failed Ritual)]], [[Night Shift - Protagonist Model]]
+Related: [[Night Shift - Manager Welcome Prompt]], [[Night Shift - Story Bible]], [[Night Shift - Protagonist Model]]
 
 ## Core idea
 An ordinary night-shift manager who moves just slightly wrong. Not a monster. The contrast with the Lamplighter: the Lamplighter is unnatural, the manager is controlled.

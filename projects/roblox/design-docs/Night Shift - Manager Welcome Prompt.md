@@ -1,13 +1,13 @@
 # Night Shift - Manager Welcome Prompt
 
 Copy everything in the block below into a new build session. Placeholder model first, real model later.
-Related: [[Night Shift - Story (The Failed Ritual)]], [[Night Shift - Opening Cutscene Plan]].
+Related: [[Night Shift - Story Bible]], [[Night Shift - Opening Cutscene Plan]].
 
 ```text
 Build the "Manager Welcome" in my Roblox game Night Shift (first-person, single-player horror at a gas station). Use Roblox Studio MCP.
 
 READ FIRST
-- design-docs: "Night Shift - Story (The Failed Ritual)" and "Night Shift - Opening Cutscene Plan".
+- design-docs: "Night Shift - Story Bible" and "Night Shift - Opening Cutscene Plan".
 - In the game: ReplicatedStorage.Intro (IntroConfig, IntroDirector, Scene5_Arrival), StarterPlayerScripts.IntroClient, ServerScriptService.Systems.IntroGate, and whatever starts the shift clock.
 - Tell me your plan before changing anything.
 

@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: canon (decided 2026-12-03)
+status: replaced 2026-12-20 by [[Night Shift - Story Bible]] (was canon from 2026-12-03)
 created: 2026-12-03
 source: user brief, 2026-12-03
 ---

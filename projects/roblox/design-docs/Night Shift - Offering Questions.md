@@ -5,7 +5,7 @@ created: 2026-12-09
 ---
 # Night Shift - Offering Questions
 
-Related: [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|Story: The Failed Ritual]], [[projects/roblox/design-docs/Night Shift - Design Doc|Design Doc]].
+Related: [[projects/roblox/design-docs/Night Shift - Story Bible|Story Bible]], [[projects/roblox/design-docs/Night Shift - Design Doc|Design Doc]].
 
 ## 1. Who answers at the tree
 The Seven. The cultists trapped inside the Lamplighter speak through the old tree, all at once, like a crowd whispering.

@@ -6,7 +6,7 @@ created: 2026-12-10
 # Night Shift - CCTV, Envelopes and Lamplighter Visits: Audit
 
 Spec: "CCTV, Lamplighter Intelligence and Offering System" (pasted 2026-12-10).
-Related: [[projects/roblox/design-docs/Night Shift - CCTV|CCTV]], [[projects/roblox/design-docs/Night Shift - Offering Questions|Offering Questions]], [[projects/roblox/design-docs/Night Shift - Story (The Failed Ritual)|Story]].
+Related: [[projects/roblox/design-docs/Night Shift - CCTV|CCTV]], [[projects/roblox/design-docs/Night Shift - Offering Questions|Offering Questions]], [[projects/roblox/design-docs/Night Shift - Story Bible|Story]].
 Read only. Nothing in Studio was changed for this audit.
 
 > **Changed 2026-12-12:** he now comes disguised, and being seen starts a sleep paralysis scene instead of an attack. See `decisions/log.md`.

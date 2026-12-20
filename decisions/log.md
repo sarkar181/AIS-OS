@@ -1151,3 +1151,18 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Kept:** the audit doc, as a record. Backups stay in ServerStorage. Versions v846 / v850 still have the expanded station if it is ever wanted back.
 - **Next:** ask what the station should look like before building again (a reference screenshot of what's liked would help).
 - Place saved v851 (the reverted station).
+
+## 2026-12-20 - Night Shift: new story canon (the missing friend)
+- **Decision (yungpl4to):** the master story bible is canon: [[Night Shift - Story Bible]]. The protagonist takes the job to find a friend who vanished a year ago. The friend was sacrificed; his body is the Lamplighter's vessel, his soul is trapped. The ritual was a wish ritual that broke and merged seven people into the Lamplighter. Two endings at the ritual chair: free the vessel (you become the next vessel) or sacrifice it (the seven break free, grant a wish, the friend calls you in your bedroom).
+- **Replaces:** "The Failed Ritual" (2026-12-03), moved to `archives/`. Links in 9 design docs now point to the new bible.
+- **Conflicts settled the same day:**
+  - Manager sacrifice for the ritual key (Night 3 tree): cut.
+  - Holy light lamp in the cellar: removed (with the sacrifice).
+  - Elias: kept, as the man who filmed the ritual (minor witness).
+  - Why the ritual: wish ritual, not the old "preserve consciousness" cult.
+  - Endings: 2 at the chair. The built 3-ending finale (Escape / New Keeper / Seventh Sin) gets removed now.
+  - Seven names (Ruth Calder ... Nell Ashby): kept as a draft.
+  - Offering tree: kept, questions and answers to be rewritten for the new story.
+  - Vessel: the friend's body is already the vessel; the sacrifice completes it, and that lets the seven take control.
+- **Fix order:** intro cutscene first (today it's a job hunt, no friend), then the Night 1 manager, then Night 3 (friend clues, tree rewrite, cut sacrifice + holy light). Nights 4-5 stay on hold; only the old finale is removed now.
+- **Not done yet in Studio:** nothing changed in the game for this decision.
