@@ -1214,3 +1214,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-20 - Night Shift: cellar is key only
 - **What:** a blown fuse no longer opens the cellar. Outages only blow a fuse once his key has opened the cellar that shift; before that they stall the generator instead.
 - **Why:** yungpl4to chose "key only" so no one reaches the basement without the key; the stall swap stops a player without the key being stuck in the dark.
+
+## 2026-12-20 - Night Shift: basement light rule (Stage 5, part 1)
+- **What:** wall switch at the cellar stairs lights the stairwell. Climb out with it off and the Lamplighter kills you at the hatch. The light turns itself off when the cellar is empty. Clue scratched on the wall: "he waits where it's dark". The old exit hint only shows after the Night 3 answer. Place saved v876.
+- **Why:** yungpl4to's spec + choices: a switch (not the flashlight), hint after Night 3, the vague scratch.

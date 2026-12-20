@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-4 done (v873), Stage 5 next
+status: Stages 1-4 done, Stage 5 part 1 (light rule) done (v876)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -102,3 +102,9 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Tested in Play (game's own modules, via the dev command): asked Night 2 minute 7 -> due minute 67; not there at 65, there at 67. Asked at 4:05 AM (minute 305) -> due Night 3 at 12:00 AM. Night 3, no key, fuse fine -> chained.
   - Not tested: taking the key and opening the chain with it (prompts can't be pressed from MCP). That code was not changed.
 - **Cellar is key only (yungpl4to, 2026-12-20).** A blown fuse no longer opens the cellar doors. `Systems.Basement` sets Trapdoor attribute `Chained`; `NightEvents.outage` only blows a fuse when the cellar was opened with his key this shift, otherwise the outage is a generator stall (pull cord in the shed). Tested: Night 3, fuse blown, no key -> still chained; outage while chained -> stall. Not tested: a fuse after the key opened it (prompt can't be pressed from MCP). The dev "Blow a fuse" button still forces a fuse.
+- **Stage 5, part 1: the basement light rule (2026-12-20, place v876).** Decisions (yungpl4to): a wall switch at the stairs (not the flashlight); the old exit hint only after the Night 3 answer; the clue is a scratch "he waits where it's dark".
+  - New props `Basement.StairLight`: switch at the foot of the stairs, conduit, caged stairwell bulb, the scratch (SurfaceGui).
+  - New `Story.StairLight`: the switch toggles the bulb (model attribute On). Climbing out with it off: he waits at the top, `Systems.Lamplighter` new BindableFunction `StairKill` stands him in front of you and plays his ritual kill. The light goes off once the cellar is empty 3 s, and at every new shift. Player attribute LightRule (from K_LightRule) gates `BasementExitHint`.
+  - Dev menu CELLAR + KEY: "Stairs, light off" (opens the hatch via new `Basement.DevOpen`), "Learn light rule". Backups: `ServerStorage.Backup_SixNightStage5_20261220`.
+  - Tested in Play: dark climb -> killed at the hatch ("he was waiting"); light on -> walked out alive; light off again 5 s later. Not tested: pressing the switch prompt by hand (set by attribute in the test, same code path after the press).
+  - Open: the exit hint still reads "Keep your light on while exiting the basement." (sounds like the flashlight). Proposed: "Turn the stair light on before you climb out." Waiting for yungpl4to's OK.
