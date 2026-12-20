@@ -1096,3 +1096,22 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Why:** turned products never turned back. They stayed facing the wall for the whole session and piled up night after night.
 - **Now:** Wrong Room only leaves a door open (fridge, booth, or back door pushed from outside). Doors close normally after you walk up to them. Max 3 per night is unchanged, so on a full night all three doors get used.
 - Dev menu toast updated ("all 3 used"). Not retested in Play: the Play session running at the time still has the old copy; the change applies from the next Play.
+
+## 2026-12-20 - Intro cutscene trimmed + bedroom music
+- **Why:** the opening felt too long. Goal: same story, less fat.
+- **Cut:**
+  - Scene 1: the clock + inbox refresh beat ("Come on. Just one.") repeated the rejection beat. Typing faster (16 -> 26 chars/s). Phone read 2.8 -> 2.2 s.
+  - Scene 3: "Two days. Nothing." + the clock shot. Email read 5 -> 4.2 s. Time card 2.4 -> 1.6 s.
+  - Scene 4 (taxi): cut "What kind of work?", "Is something wrong with it?", "A job's a job", "I suppose". Shorter holds. Taxi ~72 s -> ~46 s. Time card 2.4 -> 1.6 s.
+- **Added:** soft lo-fi from his PC speakers (Config.Sounds.BedroomMusic, DistroKid "sad lost", id 75909318547355, vol 0.16). Plays Scenes 1-3, stalls with the fan when the PC freezes in Scene 2, fades out when the taxi starts. Swap the Id in IntroConfig to try another track.
+- **Result:** full run tested, no errors. Without the form, about 35 s shorter (~3:10 -> ~2:35).
+- Backup: ServerStorage.Backup_IntroTrim_20261220. Place saved.
+
+## 2026-12-20 - Intro cutscene: second trim, clearer job, review applied
+- **Why:** an AI review (Intro Cutscene Review Prompt) said target 1:40-1:55, add a clock mismatch and the cursor going back to APPLY NOW, kill the music after submit. Player ask: short, clean, players must understand what they sign up for.
+- **Clearer job:** NIGHTWORK perks now read "Work alone. No experience required" / "Run the till, pump fuel, keep the lights on" / "Start this Friday", bigger and brighter. Email closing: "Please arrive on time. Whatever happens, keep the lights on." Taxi line: "New job. Night shift at a gas station, out on the highway."
+- **Creepy, cheap:** after he pulls back from APPLY NOW and takes his hand off the mouse, the cursor slides back onto the button by itself. Desk clock reads 3:17, the email is stamped 3:19 (arrives early). The lo-fi music dies like a tape when the PC freezes and never comes back. Station sound creeps back slower at the drop-off (2 -> 4 s).
+- **Cut:** hand close-up, one phone buzz, the dead-end hovers, "No way" + "I got it" -> one line "...Wait. Seriously?", wide end shot of Scene 3. Taxi: "You know it?" and "Probably nothing" gone; ~33 s.
+- **Kept:** Mom's text (only moment that makes him a person).
+- **Result:** tested full run, no errors. ~2:13 without the form (was ~3:10 this morning). Didn't reach 1:55: the rest is the 6 s light warmup and the drop-off drive, both needed.
+- Backup: ServerStorage.Backup_IntroTrim2_20261220. Place saved.
