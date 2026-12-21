@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done (v909). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done, Ending A rebuilt (v911). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -149,3 +149,11 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Exploits: every story step is checked on the server: tree questions (menu open, cooldown, near the tree), the tapes (started at the TV, minimum time), the dance (seed + time), candle (only when it's there), lamp (needs the candle), cellar key, steel door (K_RitualKey), the manager's light (holding it, in range), the ritual key (in range), the chair (Night 6, K_RitualKey, in range; only the chooser picks). DevTools does nothing outside Studio.
   - Save: every story flag is in the saved profile (PlayerData.Story). Fix: the story wipe and Night 1 now happen the moment the ending is chosen (with the ending save), not after the scene, so leaving mid-ending can't bring the old Night 6 back. Tested: during the ending the story was already empty, SavedNight 1, the ending counted.
   - Known and accepted: rejoining Night 6 after taking the ritual key keeps the key (the night restarts, the door still opens).
+- **Ending A rebuilt (2026-12-21, place v911).** Spec: yungpl4to's reference board + "ENDING A: UNTIE HIM AND LEAVE" prompt. 75 s, played on every screen from one server clock moment (`workspace:GetServerTimeNow`), so subtitles and the room line up for everyone.
+  - After "Untie him and leave" the chooser holds "Hold E to untie" / "Hold to untie" (1.6 s, fill bar); others see "<name> is untying him...". Starts anyway after 25 s.
+  - 0-15 ropes come off in three pulls, he raises his head: "You actually came back." / "I knew you would." 15-25 "Don't turn around." / "It isn't behind you.", every candle out at once, the bulb flickers. 25-35 candles back red, red grade, the room "breathes" (FOV), the CCTV turns to him. 35-47 he leans forward into black, the Lamplighter behind the chair: "You should have left me here." / "Now you can stay." 47-55 you turn to the steel door: the server slams and locks it (Systems.Basement ChamberDoor "Slam"); he's gone, then in your face, cut. 55-62 black, creaks, you in the chair (a copy of Dan's body in your skin colour and a dark jacket), the ropes tighten in three pulls. 62-75 he bends down, lantern brightening on you; the CCTV feed from straight above ("CAM 0 REC 03:14:07"), NO SIGNAL, black, a last rope pull.
+  - End card: ENDING A / UNTIE HIM AND LEAVE / "You were never supposed to save him." (Ending B card: ENDING B / SACRIFICE HIM AND LEAVE.)
+  - Fix: the steel door now closes and locks again when a new run starts (ChamberDoor "Reset"); it used to stay open.
+  - Sounds (Pro Sound Effects, licensed): Candles Blow Out 9113702967, Bow Stretches Wood Creaking 9125407481, Steel Lockers 9119634225 + the tape's static/hiss.
+  - Not done from the prompt: first-person hands untying the knots (no hand rig; would need an animation). Backups: `ServerStorage.Backup_Stage7_20261221` (*_beforeEndingA).
+  - Tested in Play (dev, solo): every beat on time (lines 11.5-43.5 s, Lamplighter 35, door slam 48.3, chair 54.5, CCTV 66.9, card 75), Night 1 after, nothing left behind (no tint, camera normal). NOT checked: how it looks, the hold button by hand, two players.

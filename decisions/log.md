@@ -1242,3 +1242,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: the chair and the two endings (Stage 7)
 - **What:** at the chair, "Untie him and leave" (Ending A: you become the next vessel) or "Sacrifice him and leave" (Ending B: the seven break free, one wish, Dan calls). First choice decides for the server. Ending saved, then a fresh run on Night 1. Place saved v907.
 - **Why:** canon endings (Story Bible 10). Both buttons promise "leave" so the choice stays a gamble, like the tape's lie. Built on the intro's director and Dan's rig, no new uploads.
+
+## 2026-12-21 - Night Shift: Ending A rebuilt from the reference board
+- **What:** Ending A is now yungpl4to's 75 s board: hold to untie, Dan's six lines, candles out then red, CCTV turns, merge, the door slams, you in the chair, the CCTV from above, "You were never supposed to save him." Place saved v911.
+- **Why:** the first version was a stand-in. One shared server clock keeps it in sync for every player; the door is real (server), the rest plays on each screen.
