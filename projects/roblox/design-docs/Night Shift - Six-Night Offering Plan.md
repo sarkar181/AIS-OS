@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done, Ending A rebuilt (v911). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done, Ending A v3 (v919). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -157,3 +157,11 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Sounds (Pro Sound Effects, licensed): Candles Blow Out 9113702967, Bow Stretches Wood Creaking 9125407481, Steel Lockers 9119634225 + the tape's static/hiss.
   - Not done from the prompt: first-person hands untying the knots (no hand rig; would need an animation). Backups: `ServerStorage.Backup_Stage7_20261221` (*_beforeEndingA).
   - Tested in Play (dev, solo): every beat on time (lines 11.5-43.5 s, Lamplighter 35, door slam 48.3, chair 54.5, CCTV 66.9, card 75), Night 1 after, nothing left behind (no tint, camera normal). NOT checked: how it looks, the hold button by hand, two players.
+- **Ending A v3 (2026-12-21, place v919).** yungpl4to's v3 board: Dan turns into the Lamplighter, ties you up, the ritual, the kill. 95 s, same shared server clock.
+  - 0-15 untie (as v2). 15-25 "Don't turn around." / "It isn't behind you.", every candle out, the steel door slams at 22 (server).
+  - 25-43 transformation: his head tilts too far, he goes black in the chair, the Lamplighter unfolds up out of him (smoke, whispers). Dan: "You thought you were saving me." Then "???" (the Lamplighter): "You should have left me here." / "But you untied me. Now... it's your turn."
+  - 43-58 he comes at you, black, creaks, you wake tied in Dan's chair looking at the floor, look up: he's there.
+  - 58-70 the ropes tighten in three pulls, you struggle (shake). "Stay still."
+  - 70-86 the ritual: candles relight red in a ring round the room, the floor symbols glow neon, the lantern raised. "One body." / "One soul." / "One more night."
+  - 86-95 the lantern fades, the corner CCTV shows you not moving, NO SIGNAL, black. Card unchanged.
+  - Tested in Play (dev, solo): every beat on time, card at 94.9 s, Night 1 after, symbols/lights/camera restored. NOT checked: how it looks, two players.

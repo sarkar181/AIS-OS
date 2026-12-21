@@ -1246,3 +1246,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Ending A rebuilt from the reference board
 - **What:** Ending A is now yungpl4to's 75 s board: hold to untie, Dan's six lines, candles out then red, CCTV turns, merge, the door slams, you in the chair, the CCTV from above, "You were never supposed to save him." Place saved v911.
 - **Why:** the first version was a stand-in. One shared server clock keeps it in sync for every player; the door is real (server), the rest plays on each screen.
+
+## 2026-12-21 - Night Shift: Ending A v3 (he becomes the Lamplighter)
+- **What:** Ending A is now 95 s: Dan turns into the Lamplighter after the candles go out, tells you you made a mistake, you wake tied in the chair, the ritual ("One body. One soul. One more night."), the lantern fades, CCTV, black. Place v919.
+- **Why:** yungpl4to's v3 board. The kill is shown through the lantern going out and the CCTV, no gore.
