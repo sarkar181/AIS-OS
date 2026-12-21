@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done. Ending A being remade as gameplay: part 1 (untie + trap) done (v921). Next: he changes, the hunt, the chair, the ritual
+status: Stages 1-7 done, Stage 8 part 1 done, Ending A played in game (v926). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -171,3 +171,12 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - NOT built yet: everything after the trap. For now the game stops there (phase "Trapped"). The v3 cutscene code is still in FinaleChamber.untie, unused; parts of it (you in the chair, CCTV) will be reused.
   - Tested in Play (dev auto-untie): prompts, ropes, lines, candles out, control back, no errors. NOT checked: how it looks, untying by hand, two players.
   - Backups: `ServerStorage.Backup_EndingAPlayable_20261221`.
+- **Ending A, played in game, part 2 (2026-12-21, place v926).** After the trap, all real and server-driven (Story.Finale), the real Lamplighter body borrowed from the brain (Lamplighter.BorrowBody):
+  - Changing: Dan's head tilts too far, he goes black, smoke, gone; the Lamplighter stands where he sat. Dan: "You thought you were saving me." ??? : "You should have left me here." / "But you untied me. Now... it's your turn."
+  - Hunt: he walks you down, 5 studs/s rising to 11 over 12 s (the passage through its mouth). Not caught after 25 s: he is behind you. Death is certain.
+  - Captured: your screen goes black, you wake pinned in Dan's chair; Dan's 24 rope pieces on your body pull tight in three (a jolt each). He stands in front of you.
+  - Ritual: "Stay still.", the candles relight red one by one round the room, the floor symbols glow, "One body." "One soul." (lantern held out, brighter) "One more night.", the lantern goes out, your screen fades. End card on black, then Night 1.
+  - Everything is put back after (body to the brain, you free, ropes gone, candles/symbols/lights restored), also if the chooser leaves or the shift ends. Other players watch; he only wants the chooser.
+  - The v3 cutscene code (FinaleChamber.untie) is removed. Backups: `ServerStorage.Backup_EndingAPlayable_20261221`.
+  - Bug fixed in testing: the end card step crashed and left the screen black into Night 1 (a helper defined below its user).
+  - Tested in Play (dev, standing still): every phase in order, card at 63 s, Night 1, cleanup complete, no errors. NOT checked: how it looks, really running from him, the sitting pose/rope fit on your avatar, two players.

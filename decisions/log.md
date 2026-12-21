@@ -1254,3 +1254,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Ending A is played, not watched
 - **What:** Ending A becomes gameplay: untie Dan rope by rope, his lines, the trap (candles out, door slams), then he turns into the Lamplighter, hunts and catches you, the chair, the ritual, death. Death is certain; other players only watch. Part 1 (untie + trap) built, place v921.
 - **Why:** yungpl4to found the cutscene version weak. Doing it in the game makes it the player's own mistake.
+
+## 2026-12-21 - Night Shift: Ending A part 2, the hunt and the ritual
+- **What:** After the trap Dan changes into the real Lamplighter, who hunts the chooser (caught for sure by 25 s), ties them in Dan's chair with Dan's ropes and does the ritual around them; the lantern goes out, end card. Place v926.
+- **Why:** yungpl4to: "after all dialogues he transforms, we try to run, he catches us, puts us in the chair, does the ritual and we are gone". The real body (borrowed from the brain) means everyone sees the same thing.
