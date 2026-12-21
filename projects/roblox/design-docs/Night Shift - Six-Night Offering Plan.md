@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done, Ending A v3 (v919). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done. Ending A being remade as gameplay: part 1 (untie + trap) done (v921). Next: he changes, the hunt, the chair, the ritual
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -165,3 +165,9 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - 70-86 the ritual: candles relight red in a ring round the room, the floor symbols glow neon, the lantern raised. "One body." / "One soul." / "One more night."
   - 86-95 the lantern fades, the corner CCTV shows you not moving, NO SIGNAL, black. Card unchanged.
   - Tested in Play (dev, solo): every beat on time, card at 94.9 s, Night 1 after, symbols/lights/camera restored. NOT checked: how it looks, two players.
+- **Ending A, played in game, part 1 (2026-12-21, place v921).** yungpl4to: no cutscene, "it actually happens in game". Plan: untie him yourself, his lines, the trap, he turns into the Lamplighter, you run, he catches you, the chair, the ritual, death, end card. Death is certain. Other players just watch (the Lamplighter only wants the chooser).
+  - Built: after "Untie him and leave" the chair scene hands control back. Four rope prompts on Dan (left wrist, right wrist, legs, then the chest last); only the chooser sees and can use them (server checks, other screens hide them). Each rope vanishes with a creak, he shifts and looks at you. Rope 1 "You actually came back.", rope 2 "I knew you would." (the manager's subtitle card, name DAN, his mouth moves). Last rope: "Don't turn around." / "It isn't behind you.", every candle out and the red lights off for everyone (server), the bulb flickers down, the steel door slams shut.
+  - The world stays paused (no clock, no roaming Lamplighter). Ropes, candles and lights reset on abort and on the next run.
+  - NOT built yet: everything after the trap. For now the game stops there (phase "Trapped"). The v3 cutscene code is still in FinaleChamber.untie, unused; parts of it (you in the chair, CCTV) will be reused.
+  - Tested in Play (dev auto-untie): prompts, ropes, lines, candles out, control back, no errors. NOT checked: how it looks, untying by hand, two players.
+  - Backups: `ServerStorage.Backup_EndingAPlayable_20261221`.

@@ -1250,3 +1250,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Ending A v3 (he becomes the Lamplighter)
 - **What:** Ending A is now 95 s: Dan turns into the Lamplighter after the candles go out, tells you you made a mistake, you wake tied in the chair, the ritual ("One body. One soul. One more night."), the lantern fades, CCTV, black. Place v919.
 - **Why:** yungpl4to's v3 board. The kill is shown through the lantern going out and the CCTV, no gore.
+
+## 2026-12-21 - Night Shift: Ending A is played, not watched
+- **What:** Ending A becomes gameplay: untie Dan rope by rope, his lines, the trap (candles out, door slams), then he turns into the Lamplighter, hunts and catches you, the chair, the ritual, death. Death is certain; other players only watch. Part 1 (untie + trap) built, place v921.
+- **Why:** yungpl4to found the cutscene version weak. Doing it in the game makes it the player's own mistake.
