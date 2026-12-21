@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-6 done (v895). Next: Stage 7 (the chamber, the chair, the two endings)
+status: Stages 1-7 done (v907). Next: Stage 8 (save/load, phone, exploits, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -133,3 +133,15 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Dev menu: "Night 6"; NIGHT 6 group: "Manager now (with Holy Light)", "Manager now (no Holy Light)", "Lamplighter's note (Night 6 first)". Backups: `ServerStorage.Backup_SixNightStage6_20261221`.
   - Tested in Play: no light -> walked in, line at the counter, Lamplighter kill, "Died". With light -> HolyLight in hand (with glow), prompt shown, shine (dev hook, same checks) -> burned away, key dropped. Clock stops with FinalHold and resumes without. Night 6 visit left the note, 0 envelopes. NOT tested by hand: pressing the prompts (shine, take key), the visuals (Studio wasn't drawing 3D).
   - Open: after the key the clock stops and nothing ends the night until Stage 7. New player text to review: "You have the ritual key", "Free a hand for the Holy Light".
+- **Stage 7: the chair and the two endings (2026-12-21, place v907).** Decisions (yungpl4to): a dramatic chair scene, then two buttons, "Untie him and leave" / "Sacrifice him and leave" (both say "and leave"; only one is true); the first choice decides for the server and everyone watches it; the ending names on the card are the same two lines. Default (not asked back): after the card, a fresh run on Night 1.
+  - Server `Story.Finale`: prompt "Go to him" on the chair seat (Night 6, needs K_RitualKey, 12 studs). Pauses the world (DeathScene hold "Finale"), the chooser gets the buttons. Saves `PlayerData.Endings` (A_Untie / B_Sacrifice, kept forever) + RunsCompleted, then wipes the story, Night 1 (shift Result "Ending"). Chooser leaves before picking: cancelled.
+  - Client `FinaleClient` (+ `FinaleChamber`, `FinaleBedroom`), using the intro's own director (bars, subtitles, HUD hidden):
+    - Night 6: Dan tied in the real chair (Story.Dan + DanRig, never blinks); the loose cut ropes are hidden while he's there.
+    - Chair scene: slow push in, he raises his head and looks at you, then the choice.
+    - **A:** the ropes come off, candles flare red, the bulb dies, he snaps to look at you, his body goes black into the Lamplighter (client puppet) rising behind the chair, he lunges, hard cut. Then your view from the chair, him bending down to you. Fade.
+    - **B:** candles flare gold, Dan goes still and glows, the Lamplighter rises and reaches, then convulses and bursts; seven pale lights circle and bow ("Thank you." / "One wish. Anything."), "I want my friend back.", white. The bedroom: he wakes at the desk, the phone rings ("Dan", incoming call), he answers: "Yo, you there?" / "Why aren't you picking up?" / "Hop on, man. I've been waiting." Fade.
+    - End card: the ending's line + "Ending N of 2 found", stays until Night 1 runs.
+  - Lines in `IntroConfig` (Config.Dialogue Fin_* / Call_*, Speakers Seven + Dan). **Drafts to approve:** "Thank you.", "One wish. Anything." Card text "Ending N of 2 found".
+  - Stand-ins: the seven are lights, not bodies; Dan's merge is a black glow + fade; sounds are licensed ones already in the game; the phone ring is the intro's stand-in buzz. No skip button during the finale.
+  - Dev menu NIGHT 6: "The chair: choose now", "Ending A (untie)", "Ending B (sacrifice)". Backups: `ServerStorage.Backup_Stage7_20261221`.
+  - Tested in Play (dev buttons, solo): both endings run start to finish with no errors, subtitles in order, the bedroom call, the card, then Night 1 running, camera back to normal. NOT checked: how it looks (Studio wasn't drawing 3D), the buttons by hand, phone screens, two players.

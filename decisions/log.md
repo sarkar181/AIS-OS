@@ -1238,3 +1238,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: the Night 6 note and three story answers
 - **What:** the seven wished to never die; the manager was the first clerk and stays alive by bringing them bodies; the manager took Dan. The Lamplighter's Night 6 note tells it in two handwritings (Dan's diary, then the seven), ending "Sacrifice me." Place saved v896.
 - **Why:** yungpl4to wanted the note to reveal the whole story, creepy not cheesy: plain diary details and a handwriting change instead of a villain explaining.
+
+## 2026-12-21 - Night Shift: the chair and the two endings (Stage 7)
+- **What:** at the chair, "Untie him and leave" (Ending A: you become the next vessel) or "Sacrifice him and leave" (Ending B: the seven break free, one wish, Dan calls). First choice decides for the server. Ending saved, then a fresh run on Night 1. Place saved v907.
+- **Why:** canon endings (Story Bible 10). Both buttons promise "leave" so the choice stays a gamble, like the tape's lie. Built on the intro's director and Dan's rig, no new uploads.
