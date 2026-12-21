@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-4 done, Stage 5 parts 1-3 (light rule, Holy Light, Dan's tape) done (v893)
+status: Stages 1-6 done (v895). Next: Stage 7 (the chamber, the chair, the two endings)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -124,3 +124,12 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Cassette label: "DAN — DO NOT ERASE" in marker. Sounds (Roblox licensed): low hum, quiet breaths, chair creaks, tape static, silence before the end.
   - Dev menu CELLAR + KEY: "Dan's tape (plays it)".
   - Tested in Play: the whole tape runs, subtitles at the right times, K_DanTapeSeen saved, no errors. NOT seen: the picture itself. Studio was not drawing 3D during the test (a test block in front of the camera didn't show either). yungpl4to needs to watch it once.
+- **Stage 6: Night 6 and the manager (2026-12-21, place v895).** Decisions (yungpl4to): the Holy Light is a prompt on him while you hold it; it burns him away (option A, a stand-in until yungpl4to adds the animation); without it he says the line and the Lamplighter kills; at 12 AM on Night 6 the Lamplighter comes to drop a note that reveals part of the story.
+  - `shiftclock` MAX_NIGHT 6. Night 6 values added: Deliveries (visit 12 AM, senses, find chance), Lamplighter chase, OmniPredatorConfig. NightPlan reuses Night 5's customers. Night 6 card: no line written, a random one shows. Also fixed: the end of the shift now waits for Dan's tape too.
+  - **12 AM note:** `Story.Deliveries` leaves `LamplighterNote` on the worktop after the Night 6 visit (no envelopes). Text: `ReplicatedStorage.Story.Notes.N6_LamplighterNote`. **Placeholder, yungpl4to writes it.**
+  - **Holy Light item:** Carry item `HolyLight` (glowing lamp in hand). `Story.HolyLight` puts it in your hotbar on Night 6 while you know K_HolyLight and have a free slot (toast "Free a hand for the Holy Light" otherwise).
+  - **3 AM manager:** new `Story.ManagerNight6` (server) + `ManagerNight6Client`. A copy of ServerStorage.ManagerModel walks in from the lot (pathfinding) to the nearest clerk and stops 7 studs away. Holding the light: prompt "Shine the Holy Light" (only you see it) -> flash + beam, he chars and turns to ash, the ritual key drops ("Ritual key" / "Take" -> K_RitualKey, toast "You have the ritual key", the clock stops: Shift.FinalHold). Knowing K_HolyLight but not using it: he waits 20 s, then the line. No light: "If you had made enough offering, you would have made your way out." (manager subtitles), he steps aside, `Lamplighter.FinalKill` (new BindableFunction).
+  - Animation slot: `EXPOSE_ANIMATION` at the top of `Story.ManagerNight6`.
+  - Dev menu: "Night 6"; NIGHT 6 group: "Manager now (with Holy Light)", "Manager now (no Holy Light)", "Lamplighter's note (Night 6 first)". Backups: `ServerStorage.Backup_SixNightStage6_20261221`.
+  - Tested in Play: no light -> walked in, line at the counter, Lamplighter kill, "Died". With light -> HolyLight in hand (with glow), prompt shown, shine (dev hook, same checks) -> burned away, key dropped. Clock stops with FinalHold and resumes without. Night 6 visit left the note, 0 envelopes. NOT tested by hand: pressing the prompts (shine, take key), the visuals (Studio wasn't drawing 3D).
+  - Open: after the key the clock stops and nothing ends the night until Stage 7. New player text to review: "You have the ritual key", "Free a hand for the Holy Light".

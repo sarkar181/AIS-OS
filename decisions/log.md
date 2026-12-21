@@ -1230,3 +1230,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Dan's tape (Stage 5, part 3)
 - **What:** Dan's cassette plays a 77 s tape of him tied in the real ritual chamber, built like the first tape (parts filmed live, nothing uploaded). Dan's moves are code keyframes in a reusable rig. The real chamber now has the centred chair and hanging bulb the tape shows. Place saved v893.
 - **Why:** yungpl4to's spec. Code keyframes avoid uploads (the ritual footage got a violation). Matching the real room means the player recognises it on Night 6.
+
+## 2026-12-21 - Night Shift: Night 6 and the manager (Stage 6)
+- **What:** Night 6 is playable. 12 AM: the Lamplighter leaves a note (text to write). 3 AM: the manager walks in; shining the Holy Light burns him away and drops the ritual key (the clock stops); without it he says his line and the Lamplighter kills you. Place saved v895.
+- **Why:** yungpl4to's six-night spec. Prompt use (works on all devices); option A burn with a stand-in until the real animation; the Lamplighter kills so the threat stays one monster.
