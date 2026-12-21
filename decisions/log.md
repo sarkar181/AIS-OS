@@ -1258,3 +1258,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Ending A part 2, the hunt and the ritual
 - **What:** After the trap Dan changes into the real Lamplighter, who hunts the chooser (caught for sure by 25 s), ties them in Dan's chair with Dan's ropes and does the ritual around them; the lantern goes out, end card. Place v926.
 - **Why:** yungpl4to: "after all dialogues he transforms, we try to run, he catches us, puts us in the chair, does the ritual and we are gone". The real body (borrowed from the brain) means everyone sees the same thing.
+
+## 2026-12-22 - Night Shift: Ending A "The Next Vessel"
+- **What:** Ending A rebuilt from yungpl4to's board, all in game with no camera cuts or black screens: "You shouldn't have come back." / "Don't turn around." (a shadow stands behind you, gone when you look) / "Please." Dan stands up and changes live in 10 s into the Lamplighter, the door slams, he comes on all fours (the rigged chase kept), grabs you by the neck, drags you to the chair, throws you in, the ropes wrap you, the ritual, the lantern grows, flickers and goes out, "Someone will find you here." Place v932.
+- **Why:** yungpl4to: the danger should be the person you just freed, not what is behind you. The transformation is code-driven (no uploaded animations); the ritual figures from the board are left out.

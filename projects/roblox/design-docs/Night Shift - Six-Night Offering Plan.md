@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done, Ending A played in game (v926). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done, Ending A "The Next Vessel" played in game (v932). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
