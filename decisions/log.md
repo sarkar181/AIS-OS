@@ -1234,3 +1234,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-21 - Night Shift: Night 6 and the manager (Stage 6)
 - **What:** Night 6 is playable. 12 AM: the Lamplighter leaves a note (text to write). 3 AM: the manager walks in; shining the Holy Light burns him away and drops the ritual key (the clock stops); without it he says his line and the Lamplighter kills you. Place saved v895.
 - **Why:** yungpl4to's six-night spec. Prompt use (works on all devices); option A burn with a stand-in until the real animation; the Lamplighter kills so the threat stays one monster.
+
+## 2026-12-21 - Night Shift: the Night 6 note and three story answers
+- **What:** the seven wished to never die; the manager was the first clerk and stays alive by bringing them bodies; the manager took Dan. The Lamplighter's Night 6 note tells it in two handwritings (Dan's diary, then the seven), ending "Sacrifice me." Place saved v896.
+- **Why:** yungpl4to wanted the note to reveal the whole story, creepy not cheesy: plain diary details and a handwriting change instead of a villain explaining.

@@ -118,11 +118,17 @@ Each night moves both the gameplay and the mystery forward. The player always ha
 - **Night 6 is the final night** (manager at 3 AM, ritual room, the chair, the two endings). Details: [[Night Shift - Six-Night Offering Plan]].
 - **Dan's cassette (Night 5) is a deception:** "I'm inside this room. I'm held captive. I want you to come and save me." The tree's true clue: his last words were "Sacrifice me."
 
+### Decided 2026-12-21 (yungpl4to, for the Night 6 note)
+- **The seven's huge wish:** to never die. It worked for one breath, then they became one thing that has to keep taking bodies.
+- **The manager:** he was the first clerk. He stays alive (keeps his face) by bringing the Lamplighter new clerks.
+- **Dan:** the manager took him. Lured downstairs on a shift ("help me carry something").
+- These are told in the Night 6 note (`Notes.N6_LamplighterNote`): Dan's diary, then the seven's handwriting, then "Sacrifice me."
+
 ## 14. Still open (don't answer these as canon; bring options)
-- What was the group's huge wish? What did each of the seven wish for?
+- What did each of the seven wish for? (The group's wish is decided: never die.)
 - What exactly happened when the ritual failed?
-- How did the friend get involved, and how was he sacrificed?
-- How did the manager find the ritual, why does he keep recruiting, and what does he want?
+- How exactly was Dan sacrificed? (Decided: the manager took him.)
+- How did the manager find the ritual? (Decided: he was the first clerk and recruits to stay alive.)
 - The exact rules for vessels.
 - Why does completing the sacrifice let the seven take control?
 - How does the wish bring the friend back, and does it have a cost?
