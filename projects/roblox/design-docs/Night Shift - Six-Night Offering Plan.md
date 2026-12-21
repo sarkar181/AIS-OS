@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done (v907). Next: Stage 8 (save/load, phone, exploits, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done (v909). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -145,3 +145,7 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - Stand-ins: the seven are lights, not bodies; Dan's merge is a black glow + fade; sounds are licensed ones already in the game; the phone ring is the intro's stand-in buzz. No skip button during the finale.
   - Dev menu NIGHT 6: "The chair: choose now", "Ending A (untie)", "Ending B (sacrifice)". Backups: `ServerStorage.Backup_Stage7_20261221`.
   - Tested in Play (dev buttons, solo): both endings run start to finish with no errors, subtitles in order, the bedroom call, the card, then Night 1 running, camera back to normal. NOT checked: how it looks (Studio wasn't drawing 3D), the buttons by hand, phone screens, two players.
+- **Stage 8, part 1: exploit and save checks (2026-12-21, place v909).**
+  - Exploits: every story step is checked on the server: tree questions (menu open, cooldown, near the tree), the tapes (started at the TV, minimum time), the dance (seed + time), candle (only when it's there), lamp (needs the candle), cellar key, steel door (K_RitualKey), the manager's light (holding it, in range), the ritual key (in range), the chair (Night 6, K_RitualKey, in range; only the chooser picks). DevTools does nothing outside Studio.
+  - Save: every story flag is in the saved profile (PlayerData.Story). Fix: the story wipe and Night 1 now happen the moment the ending is chosen (with the ending save), not after the scene, so leaving mid-ending can't bring the old Night 6 back. Tested: during the ending the story was already empty, SavedNight 1, the ending counted.
+  - Known and accepted: rejoining Night 6 after taking the ritual key keeps the key (the night restarts, the door still opens).
