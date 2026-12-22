@@ -1365,6 +1365,12 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** two players, a phone, pressing NEW GAME and START OVER in the menus by hand.
 - **Saved:** money and envelopes in v979, boards in the next save after it. Backups in ServerStorage.Backup_EnvelopeMoney_20261222 and Backup_Boards_20261222.
 
+## 2026-12-22 - Night Shift: the MISSING paper on the hint board is Dan
+- **Decision (yungpl4to):** the MISSING clerk on the big board is Dan, not an older clerk.
+- **Text:** "MISSING / DAN / Night clerk. / Missing one year. / BODY FOUND: UNKNOWN". One year, not "a few years back", because the opening says he vanished a year ago.
+- **Photo:** Dan's own in-game face in black and white, built from his model. Nothing uploaded. StarterPlayerScripts.BoardPhotoClient puts a copy of the whole page plus the photo in PlayerGui and sticks it on the paper. A 3D picture inside the map stays empty, and a separate photo layer on top of the page was sometimes drawn behind it. Seen in Play in v996.
+- **Danny stays (yungpl4to):** the posts on the opening's computer keep "Danny". Dan is his nickname, used everywhere else.
+
 ## 2026-12-22 - Night Shift: his steps and landings sound when you see them (v985)
 - **Problem (yungpl4to):** still delayed after v979. That fix was measured from the moment the script played the sound, not from the moment his hand hits the floor.
 - **Crawling:** a step sounds when the hand is down, not at the end of its swing. A hand caught in the air when he stops now sounds at the stop. In Ending A only his hands are heard, at most one per 0.2 s, plus one push-off the moment he starts to move. Replaces the v979 cap of 0.42 s.
@@ -1386,3 +1392,23 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **After the last run:** the lock and the door slam were trimmed by up to 0.07 s more. Not run again.
 - **Not checked:** by ear, the glass rattle and the shop doors on normal nights, two players, phone. The PC used wired or built-in Realtek audio, not Bluetooth.
 - **Backups:** `*_beforeStarts` in ServerStorage.Backup_EndingAPlayable_20261221.
+
+## 2026-12-22 - Night Shift: tree deeper in the woods, candle path, steel cellar doors, better shed (v996)
+- **Decision (yungpl4to):** move the offering tree a little back into the forest with a candle path to it, change the cellar doors, better quality shed.
+- **Tree:** 14 studs back. 18 candles lead from the gap in the guardrail to it (04_Props.CandlePath). His midnight route, the camera looks and the dev teleports moved with it.
+- **Cellar doors:** two rusted steel doors in a sloped concrete frame against the shed, KEEP OUT on them, chain and padlock over the handles. Same key, same prompt. The hinge lines in Systems.Basement follow the slope.
+- **Shed:** grey and rusted metal sheets instead of flat brown, corner trim, rust strip at the foot, a stronger door lamp, wooden framing, tool board and crates inside. The yellow lid and stick on the floor are gone.
+- **Checked in playtests:** chained shut, open with his key, walk down and up, close. A customer being taken down there. Shed door, take the can, refuel, the can goes back. Walk the path, the tree answers. His delivery walk to the counter and back.
+- **Not checked:** phone, two players, frame rate on a weak device.
+- **Backups:** ServerStorage.Backup_TreeCellarShed_20261222.
+
+## 2026-12-22 - Night Shift: unlimited revives, the price doubles each time (v996)
+- **Decision (yungpl4to):** no limit on paid revives. Every revive doubles the next price. Replaces "once per night" (2026-11-27). Start prices taken from other games, he will set the final ones.
+- **Other games:** DOORS sold 5 for 120 Robux (2022), Pressure's second revive cost 30 (2024), 99 Nights in the Forest 45 (one guide). Ours starts at R$ 25.
+- **Ladder:** 25, 50, 100, 200, 400, then it stays at 400. My cap: without one the 10th revive would cost 12,800.
+- **Reset:** back to R$ 25 with a new run (NEW GAME, START OVER, an ending). The count is saved, so leaving and rejoining does not lower it.
+- **Death screen:** shows the price and "Next time: R$ ..." so the doubling is not a surprise.
+- **Open:** a Roblox product has one fixed price, so each step needs its own product. Only R$ 25 exists. Until the other four are created and their IDs are in DeathScene.REVIVE_PRODUCTS, every revive costs R$ 25.
+- **Checked in a playtest:** 4 revives in one night, the screen came every time, START OVER sets the count to 0. The ladder was checked with test numbers only.
+- **Not checked:** a real purchase, the higher prices on screen, co-op.
+- **Dev menu:** "Reset revive price". **Backups:** ServerStorage.Backup_Revives_20261222.

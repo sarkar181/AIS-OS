@@ -192,7 +192,7 @@ On Night 5, in the chamber under the counter, the player picks one action. **Wha
 
 ## 8. Death (decided 2026-12-09)
 - Dying + START OVER: back to Night 1 with a **fresh story** (truths, lies, names, asked questions all wiped). Cash is kept. Reason: players often die because of wrong choices, so a fresh run lets them choose differently.
-- Robux "Continue Your Shift" (R$25, once per night): stay on the same night, story kept.
+- Robux "Continue Your Shift" (no limit since 2026-12-22; R$25, and every revive doubles the next price up to R$400, back to R$25 with a new run): stay on the same night, story kept.
 - Getting fired was removed (2026-12-09). Replaced by **the manager's count**: if **nobody was served** that night ($0 earned; spending doesn't count since 2026-12-15), the manager shows up at 5 AM, asks how much you made, sees $0 and snaps (jumpscare). Then the normal death screen: START OVER = Night 1, fresh story; Robux Continue = the night still passes.
 - Any amount above $0 at 5 AM = safe. No quota (removed 2026-12-10): the HUD shows "TONIGHT: $X", green above $0. Buying envelopes never brings the manager (2026-12-15).
 - Confirmed 2026-12-10: the code had grown a strike system (second night under quota = the manager kills you). Removed; `Systems.ManagerAudit` now matches this section again.
