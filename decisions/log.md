@@ -1302,3 +1302,12 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not needed:** short and tall avatars. Systems.PlayerHeight gives everyone the same height and shape.
 - **Not checked:** two players, phone, the door slam after an inside catch.
 - **Backups:** `*_beforeLimp` in ServerStorage.Backup_EndingAPlayable_20261221.
+
+## 2026-12-22 - Night Shift: Ending A, he hunts you in the chair (v959)
+- **What:** new phase "Stalk" (about 29 s) between waking and the ritual, phases 5-7 of the board. While your eyes are shut he drops to all fours and goes up onto the ceiling. Then: a fast crawl over the ceiling and down over the door, silence, he crosses above your head, "I'm up here." and his light comes on, two bursts toward you upside down, he drops, darts left and right, rushes you, rears up to your face and smells you, circles behind the chair, circles back, and stands up.
+- **Why:** yungpl4to: his movement after the chair was too normal. Wants fast, crawling, uncanny. The pattern is speed, then dead stillness.
+- **Reused:** the wall and ceiling crawl (Gait "Climb"), the pounce arc, crawl sounds. No new animation, model or audio. No camera cuts.
+- **Light:** his lantern is hidden on all fours by design, so the stalk has its own light stage (EndingLighting "S"): dim while he skitters, bright from the line on (model attribute StalkLit).
+- **Checked:** four runs in Play. Screenshots from your eyes at each beat, through to Night 1, control back, no Output errors.
+- **Not checked:** sound by ear, two players, phone, leaving mid-stalk.
+- **Backups:** `*_beforeStalk` in ServerStorage.Backup_EndingAPlayable_20261221.
