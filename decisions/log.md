@@ -1286,3 +1286,10 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Why:** yungpl4to's screenshot: caught on the basement stairs, his arm went through the steps and your body was stuck in the staircase. He is 10.7 studs tall and only fits standing up in the chamber. The door was open for about 16 s before the chase, so you could walk out.
 - **Checked:** a log of all his bones against walls and furniture, caught in the passage and in front of the chair, through to Night 1. No contact from the lift on. Screenshots of the grab, the touch and your own view. The door works again on the new night.
 - **Not checked:** running yourself to the corners, two players, phone.
+
+## 2026-12-22 - Night Shift: Ending A, you can run out, caught just before the stairs (v952)
+- **What:** the steel door seals when the last rope comes off and swings open when the chase starts. Outside the chamber his speed follows from the route both of you have left, so he reaches you about 7 studs before the stairs door (cap 46 studs/s). Hide or stop and he takes you sooner. He then drags you back face down along the path you ran, the door slams, and the capture plays in the chamber. Starting the ending also calls off the 3 AM manager (with the dev button he could kill you mid-ending).
+- **Why:** yungpl4to: let players escape the ritual room, but he must catch them before the stairs.
+- **Checked with a bot sprinting at 22 studs/s:** from the chair and from the door (best head start). Caught at z 67 and z 65; the stairs door is at z 73.
+- **Known:** his fingers still brush walls for moments while he runs the narrow passage. Not checked: hiding in side rooms, a real player, two players, phone.
+- **Next:** the grab itself. The "hook" through the head is ceiling decoration (Dressing.Pipe_Merged), not part of the scene.
