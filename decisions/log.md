@@ -1293,3 +1293,12 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked with a bot sprinting at 22 studs/s:** from the chair and from the door (best head start). Caught at z 67 and z 65; the stairs door is at z 73.
 - **Known:** his fingers still brush walls for moments while he runs the narrow passage. Not checked: hiding in side rooms, a real player, two players, phone.
 - **Next:** the grab itself. The "hook" through the head is ceiling decoration (Dressing.Pipe_Merged), not part of the scene.
+
+## 2026-12-22 - Night Shift: Ending A throat grab fixed, no hook (v956)
+- **Decision (yungpl4to):** keep the throat grab. No hook scene.
+- **Causes found:** the hook was ceiling decoration with no collision, so the spot check missed it. No script posed the player's body, and Roblox turned it to match the camera. He stood 7.7 studs away, so his arm locked straight.
+- **Changed:** you face him, claw and kick, then go limp with your feet about 1.9 studs off the floor. He stands 6.2 studs away, stoops less, grips the side of your neck, and his lantern arm hangs down. The camera starts wide enough to show your feet. Ceiling chains rebuilt with interlocking links; the four near the grab are short, and he never lifts you under one. The steel door also slams when he catches you inside.
+- **Checked:** caught in front of the chair, and after a full escape. Big hair plus hat passes. Control, camera and animations come back after the ending. No Output errors.
+- **Not needed:** short and tall avatars. Systems.PlayerHeight gives everyone the same height and shape.
+- **Not checked:** two players, phone, the door slam after an inside catch.
+- **Backups:** `*_beforeLimp` in ServerStorage.Backup_EndingAPlayable_20261221.
