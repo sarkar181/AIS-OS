@@ -1280,3 +1280,9 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Why:** dark only works if he, the chair and the ritual stay readable.
 - **Checked by screenshots:** shadow, transformation, capture, falling asleep, waking, ritual. Torch dies on Untie and stays dead. Lighting restores with nothing left over (v942 left two lights on him after the ending; fixed).
 - **Not checked:** the chase and kill by eye, two players, phone, frame rate.
+
+## 2026-12-22 - Night Shift: Ending A stays in the ritual chamber, no more clipping (v950)
+- **What:** the steel door slams and seals (the ritual key can't open it) the moment the last rope comes off, not when the chase starts. In the chase he keeps his feet about 7 studs from the walls; hide in the passage or a corner and he pulls you out after 0.6 s. He only lifts you where his whole body and yours fit. The capture camera picks its side from where he stands and prefers the side the bulb lights.
+- **Why:** yungpl4to's screenshot: caught on the basement stairs, his arm went through the steps and your body was stuck in the staircase. He is 10.7 studs tall and only fits standing up in the chamber. The door was open for about 16 s before the chase, so you could walk out.
+- **Checked:** a log of all his bones against walls and furniture, caught in the passage and in front of the chair, through to Night 1. No contact from the lift on. Screenshots of the grab, the touch and your own view. The door works again on the new night.
+- **Not checked:** running yourself to the corners, two players, phone.
