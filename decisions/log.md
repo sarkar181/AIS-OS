@@ -1467,5 +1467,5 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Uploaded (shapes only, private):** Rope 83115202794794, Cave props 87452313450670. No pictures, no audio.
 - **Checked in playtests:** untying by hand, Dan's fight, running, the catch, the chair scene, hell, the end card, everything back to normal after. The good ending runs through without errors. Hell runs at about 50 to 60 fps on this PC.
 - **Not checked:** how it sounds, the last half second of Dan's rush after its fix, two players, phone, Reduced Motion.
-- **Open:** the hands are plain blocks since the change in Team Create. Blocks or fingers?
+- **Hands (yungpl4to):** keep the plain block hands in first person. No fingers.
 - **Backup:** ServerStorage.Backup_HellEnding_20261223.
