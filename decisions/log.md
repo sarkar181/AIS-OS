@@ -1422,3 +1422,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in playtests:** the full ladder on the death screen, R$ 400 again after a rejoin on the same night, R$ 25 on a new night and after START OVER. The walk to the tree takes about 8 seconds from the road with no mist, the tree answers. His delivery walk in and back out. No script errors.
 - **Not checked:** a real Robux purchase (the test button gives the revive without paying), phone, two players.
 - **Backups:** ServerStorage.Backup_TreeDeeper_20261222 and Backup_Revives_20261222.
+
+## 2026-12-22 - Night Shift: Robux icon instead of "R$" (v1002)
+- **Decision (yungpl4to):** the revive button and the "Next time" line show Roblox's own Robux icon, not "R$". "$" stays for the in-game cash, so the two can't be mixed up.
+- **How:** the icon is a letter in the text (utf8.char(0xE002)) in DeathChoiceClient. No image upload. Seen on the death screen in Play.
