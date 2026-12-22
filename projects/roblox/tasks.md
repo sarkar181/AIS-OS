@@ -10,7 +10,7 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 - [ ] Look at the new tree, candles and cars in the game at night (Studio open on screen). Only checked by numbers so far
 - [ ] Manager's death: run the prompt in design-docs/Night Shift - Manager Holy Light Death Prompt.md
 - [ ] First customer: decide what to change (he works today: dev menu 0, "First customer")
-- [ ] Decide: delete all old store-car copies from ServerStorage?
+- [x] Delete all old store-car copies from ServerStorage (2026-12-23)
 
 ## Earlier (left 2026-12-20, place saved as v836)
 - [ ] Decide what the "main parts" are for this session (start of session)
