@@ -1364,3 +1364,14 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in a playtest:** $0 on CONTINUE and on the reset NEW GAME and START OVER use, no red popup on a reset, envelope refused with $0, $25 to $5 when paid, tree refuses an empty one and opens for a paid one, all six TONIGHT pages, hotbar hidden in Ending A. No Output errors.
 - **Not checked:** two players, a phone, pressing NEW GAME and START OVER in the menus by hand.
 - **Saved:** money and envelopes in v979, boards in the next save after it. Backups in ServerStorage.Backup_EnvelopeMoney_20261222 and Backup_Boards_20261222.
+
+## 2026-12-22 - Night Shift: his steps and landings sound when you see them (v985)
+- **Problem (yungpl4to):** still delayed after v979. That fix was measured from the moment the script played the sound, not from the moment his hand hits the floor.
+- **Crawling:** a step sounds when the hand is down, not at the end of its swing. A hand caught in the air when he stops now sounds at the stop. In Ending A only his hands are heard, at most one per 0.2 s, plus one push-off the moment he starts to move. Replaces the v979 cap of 0.42 s.
+- **Dropping onto all fours:** the thud comes when the body is down (fold weight 0.55), not when the pose finishes.
+- **Landing from the ceiling:** each player's own screen plays it when the jump it draws ends (model attribute ArcLand, OmniPredatorClient). The server no longer sends it afterwards.
+- **Rule:** time a sound against what is seen on screen, never against the line that plays it.
+- **Measured in playtests:** ending, 86 steps, 1 more than 50 ms late, most of them slightly early. Two landings, thud 17 to 23 ms before the jump ends, hands down about 50 ms after it ends. Normal night floor crawl, 71 steps seen and 71 heard, worst 24 ms off. No errors.
+- **Not checked:** by ear, the ceiling grab and the tree attacks on normal nights, the road charge played for real (he did not come in the test, so the crawl was driven by a test script), two players, phone.
+- **Backups:** `*_beforeSync` in ServerStorage.Backup_EndingAPlayable_20261221.
+- v985 also holds the "Game fixes" session's boards and Dan's photo. The photo was not tested in Play when it was saved.
