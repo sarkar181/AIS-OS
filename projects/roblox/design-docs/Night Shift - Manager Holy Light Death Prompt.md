@@ -1,5 +1,7 @@
 # Night Shift - Manager Holy Light Death Prompt
 
+> **Replaced 2026-12-23 (v1040):** he turns into bats instead. See decisions/log.md. Kept for reference.
+
 Night 6, 3 AM: you shine the Holy Light on the manager, he dies, he drops the ritual key.
 Related: [[Night Shift - Story Bible]], [[Night Shift - Six-Night Offering Plan]], [[Night Shift - Manager Welcome Prompt]].
 

@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done, Ending A "The Next Vessel" reworked (v1032: short chair scene, hell with the seven, burned Dan). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done, Ending A "The Next Vessel" reworked (v1032: short chair scene, hell with the seven, burned Dan). Night 6 manager now turns into bats, crows in the tree (v1040). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
@@ -180,3 +180,10 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - The v3 cutscene code (FinaleChamber.untie) is removed. Backups: `ServerStorage.Backup_EndingAPlayable_20261221`.
   - Bug fixed in testing: the end card step crashed and left the screen black into Night 1 (a helper defined below its user).
   - Tested in Play (dev, standing still): every phase in order, card at 63 s, Night 1, cleanup complete, no errors. NOT checked: how it looks, really running from him, the sitting pose/rope fit on your avatar, two players.
+- **Stage 6 again: the manager turns into bats (2026-12-23, place v1040).** Replaces the ash burn.
+  - Hold E 1.6 s with the Holy Light (`Story.ManagerNight6`): he shields his face, then comes apart into bats (48 on High, 34 Medium, 24 phone, 18 Low). Let go early: he recovers.
+  - The server finds the way out and opens the front doors for them (`HoldUntil` on the door, read by `Systems.AutoDoors`). They fly to the offering tree. The ritual key falls where he stood.
+  - The lamp in the hand is a real model now (`StoreModels.HolyLamp`), and it goes up while you shine.
+  - `StarterPlayerScripts.OfferingCrows`: seven crows. They watch you, shout when you come close, go quiet when the tree takes a gift, and all fly up when the gift is used or the bats arrive.
+  - Dev menu: STORY 5-6 "In front of you (hold E)", "Bats now"; SCARES "Crows fly up". Pictures: `assets/holy-light/screenshots/`.
+  - NOT checked: sound by ear, two players, a real phone.

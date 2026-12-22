@@ -114,7 +114,7 @@ Each night moves both the gameplay and the mystery forward. The player always ha
 | 8 | Vessel | The body is **already** the vessel. The sacrifice **completes** it | Nothing yet (Night 5) |
 
 ### Changed later the same day (six-night spec, 2026-12-20)
-- **Rows 1-2 reversed:** the manager sacrifice and the Holy Light are back. Night 4: "Sacrifice the manager. Shine the Holy Light on him." Night 6: the Holy Light exposes him and he gives up the ritual key. Without it you die: "If you had made enough offering, you would have made your way out."
+- **Rows 1-2 reversed:** the manager sacrifice and the Holy Light are back. Night 4: "Sacrifice the manager. Shine the Holy Light on him." Night 6: the Holy Light breaks him into bats that fly back to the offering tree, and he drops the ritual key (2026-12-23). Seven crows live in that tree. Without the light you die: "If you had made enough offering, you would have made your way out."
 - **The friend's name is Dan.**
 - **Night 6 is the final night** (manager at 3 AM, ritual room, the chair, the two endings). Details: [[Night Shift - Six-Night Offering Plan]].
 - **Dan's cassette (Night 5) is a deception:** "I'm inside this room. I'm held captive. I want you to come and save me." The tree's true clue: his last words were "Sacrifice me."

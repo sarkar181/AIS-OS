@@ -1469,3 +1469,14 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** how it sounds, the last half second of Dan's rush after its fix, two players, phone, Reduced Motion.
 - **Hands (yungpl4to):** keep the plain block hands in first person. No fingers.
 - **Backup:** ServerStorage.Backup_HellEnding_20261223.
+
+## 2026-12-23 - Night Shift: the manager leaves as bats, crows in the offering tree (v1040)
+- **Decision (yungpl4to):** shine the Holy Light at the manager and he turns into many bats. They fly out of the automatic front doors. He drops the ritual key. Crows live in the offering tree and call. Dev menu sorted, useless buttons out.
+- **Replaces:** the ash burn from Stage 6 and the plan in Night Shift - Manager Holy Light Death Prompt.
+- **My choices, change if you want:** hold E is 1.6 s now (was 0.6), let go early and he recovers. The bats fly to the offering tree. Seven crows, one per soul.
+- **How you get the lamp:** already built on Night 5 (ask the tree, take its candle, light the empty lamp in the cellar). Not changed.
+- **Dev menu:** 8 tabs in story order. Removed: road charge, after cassette, +$25, use envelope, the second visit-info button.
+- **Uploaded (shapes only, private):** Bats crows key 113111771066519. No pictures, no audio.
+- **Checked in playtests:** holding E by hand, letting go early, no light, power off, outside the shop, the night ending in the middle, taking the key, Low graphics, Reduced flashing, phone-size screen. No errors.
+- **Not checked:** how it sounds, two players, a real phone, a full Night 5 to 6 run by hand.
+- **Backup:** ServerStorage.Backup_HolyLightBats_20261224.
