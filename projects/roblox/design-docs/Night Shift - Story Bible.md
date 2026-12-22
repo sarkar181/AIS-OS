@@ -79,6 +79,7 @@ Each night moves both the gameplay and the mystery forward. The player always ha
 2. The ritual activates, the room changes.
 3. The body starts merging into the Lamplighter. He manifests and attacks.
 4. The protagonist is captured and put in the ritual chair.
+5. (2026-12-23) The candles light, the floor breaks, and he falls into hell. The seven who failed say he did not offer enough to the tree. The burned Dan keeps him there "for eternity".
 - **Outcome:** he becomes the next vessel. The cycle goes on. Trying to rescue his friend gets him sacrificed. (Transformation, dialogue, camera and last scene: later.)
 
 **Ending B: Sacrifice the vessel (true / wish ending)**

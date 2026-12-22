@@ -1454,3 +1454,18 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Kept:** our own Sedan and Pickup (ServerStorage.CarTemplates and two old backups), the old scripts in those folders, the cutscene characters in AssetStaging.
 - **Checked:** no script outside the backups reads from these folders, and no store car is left by name anywhere in the place.
 - **If one is ever needed again:** place version v1022 still has them all.
+
+## 2026-12-23 - Night Shift: Ending A now ends in hell (v1032)
+- **Decision (yungpl4to):** the long crawling around the chair is out. After he catches you it is short: tied, one foreign line in your face, he sits down and chants, every candle lights, the floor breaks, hell.
+- **Replaces:** the ceiling stalk, the drop and the second-face ritual (v990, earlier this month).
+- **Hell:** the seven say you did not offer enough to the tree. They do not say you chose wrong. Then burned Dan with a black skull: "You are also with me. Let's play together for eternity in this hell."
+- **Ropes:** new rope model, one left and one right, no middle one. They loosen in your hand and drop into a pile.
+- **Dan's split personality:** "Run." "Run. Run." "RUN! RUN!" between the lines of the thing inside him. The steel door bursts open and you can run right then.
+- **Draft lines, not approved yet:** "You thought you were saving me." / "Now someone has to take your place." / the four foreign lines (Don't move. You take his place. One body, one soul, one night. The lantern must not go out.)
+- **HUD:** bars and money are hidden while an ending runs.
+- **Dev menu:** two new buttons, "A: he ties you, the candles" and "A: the floor goes, hell".
+- **Uploaded (shapes only, private):** Rope 83115202794794, Cave props 87452313450670. No pictures, no audio.
+- **Checked in playtests:** untying by hand, Dan's fight, running, the catch, the chair scene, hell, the end card, everything back to normal after. The good ending runs through without errors. Hell runs at about 50 to 60 fps on this PC.
+- **Not checked:** how it sounds, the last half second of Dan's rush after its fix, two players, phone, Reduced Motion.
+- **Open:** the hands are plain blocks since the change in Team Create. Blocks or fingers?
+- **Backup:** ServerStorage.Backup_HellEnding_20261223.

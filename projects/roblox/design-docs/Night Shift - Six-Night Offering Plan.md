@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: Stages 1-7 done, Stage 8 part 1 done, Ending A "The Next Vessel" played in game (v990, ceiling stalk, sound fixed and in sync). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
+status: Stages 1-7 done, Stage 8 part 1 done, Ending A "The Next Vessel" reworked (v1032: short chair scene, hell with the seven, burned Dan). Next: Stage 8 part 2 (phone layout, a full Night 1-6 run both ways)
 created: 2026-12-20
 source: yungpl4to's "complete six-night offering & story progression" spec, 2026-12-20
 ---
