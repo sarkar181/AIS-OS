@@ -1349,3 +1349,18 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** the delay fix by ear, the replaced scare hits on normal nights, two players, phone. One run logged a burst of player footsteps in the transformation; it did not come back when walking on purpose.
 - **Backups:** `*_beforeGlitch`, `*_beforeHushFix`, `*_beforeSmooth`, `*_beforeDelayFix` in ServerStorage.Backup_EndingAPlayable_20261221.
 - v979 also holds newer untested edits from the "Game fixes" session (money, envelopes, HUD).
+
+## 2026-12-22 - Night Shift: first night starts at $0, plain envelope, two hint boards
+- **Decision (yungpl4to):** the first night always starts at $0. Replaces the old rule that NEW GAME and START OVER keep your cash.
+- **Money:** $0 on NEW GAME, START OVER, after an ending, on CONTINUE with a Night 1 save, and on every new try at Night 1. A friend with a later save who joins your Night 1 keeps their money. One owner: Economy.newWallet. The START OVER button and the NEW GAME hint say so.
+- **Envelope:** paper, folds and seal only. No writing, no "Read", and its letter is gone.
+- **Paid only:** the tree refuses an envelope with no $20 in it ("This envelope is empty. It wants money."). Before, it only checked that you held one.
+- **Big board (yungpl4to picked 5 papers and gave the hints):** 14 papers down to 5. TONIGHT changes every night. Around it: watch the CCTV for the imposter customer, crouch behind the counter, a MISSING night clerk, $20 per envelope.
+- **Red paper (yungpl4to picked one creepy line):** "$20. One envelope. One question. The old tree waits."
+- **TONIGHT lines rewritten:** two old ones were wrong (fuses in the cellar, the tree's names) and Night 6 had none. Rule: the board never uses the wording of a tree answer, those cost $20.
+- **Why:** players should know what to do, and most of the old papers told them nothing.
+- **Drafts to approve:** the TONIGHT lines for Nights 1 to 6 (Story.HintBoard) and the "IF HE COMES IN" paper.
+- **Open:** the MISSING clerk is "a few years back" but Dan went missing one year ago, so for now it reads as an older clerk. The DO NOT SERVE poster says "after 1 AM", he comes at 12 AM.
+- **Checked in a playtest:** $0 on CONTINUE and on the reset NEW GAME and START OVER use, no red popup on a reset, envelope refused with $0, $25 to $5 when paid, tree refuses an empty one and opens for a paid one, all six TONIGHT pages, hotbar hidden in Ending A. No Output errors.
+- **Not checked:** two players, a phone, pressing NEW GAME and START OVER in the menus by hand.
+- **Saved:** money and envelopes in v979, boards in the next save after it. Backups in ServerStorage.Backup_EnvelopeMoney_20261222 and Backup_Boards_20261222.

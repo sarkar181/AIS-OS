@@ -51,7 +51,7 @@ There is no tell. The player only finds out which answers were lies from clues.
   - Filled is saved per envelope (`Story.EnvelopesFilled`), so losing a filled envelope to a death or a full hotbar keeps the money in it. START OVER wipes the story, so money in filled-but-unused envelopes is lost.
   - New players start with little cash, so on a first Night 1 they must sell before they can make an offering (about one offering on a first Night 1).
   - Code: `Economy.spendCash` (new), `Story.Envelopes.take` (fills first), `EnvelopeClient` (prompt text per player via attribute `EnvelopesFilled`). Dev key I also empties them again. Backup: `ServerStorage.Backup_PaidEnvelopes_2026-12-10`.
-- **Offering notice (2026-12-10):** `04_Props.OfferingNotice`, a red-bordered paper with its own lamp: "MAKE AN OFFERING / The envelope answers the truth. / Put $20 in an envelope. Take it to the old tree." Final spot (confirmed 2026-12-10): on the wall above the counter envelope.
+- **Offering notice (2026-12-10):** `04_Props.OfferingNotice`, a red-bordered paper with its own lamp: "MAKE AN OFFERING / $20. One envelope. One question. / The old tree waits." (text changed 2026-12-22) Final spot (confirmed 2026-12-10): on the wall above the counter envelope.
 - The tree only offers tonight's questions (changed 2026-12-15). Unasked ones are gone for that run, asked ones disappear.
 - Pick up: Take prompt (E; Q on the counter envelope, where E reads the note). One item in hand, like the fuel can.
 - Tree: hold E while carrying one. Asking takes the envelope. "Walk away" keeps it.
