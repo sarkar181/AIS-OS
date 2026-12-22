@@ -1311,3 +1311,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked:** four runs in Play. Screenshots from your eyes at each beat, through to Night 1, control back, no Output errors.
 - **Not checked:** sound by ear, two players, phone, leaving mid-stalk.
 - **Backups:** `*_beforeStalk` in ServerStorage.Backup_EndingAPlayable_20261221.
+
+## 2026-12-22 - Night Shift: Ending A gets its own music and sound (v964)
+- **Decision (yungpl4to):** the new background music stays. No screaming, no pulsing sting at the transformation, and the crawl must not feel crowded.
+- **Music (new client module FinaleClient.EndingScore):** two dark drones (Dark Drone 10 and 12, Epic Score), then slowed monk chanting (Monks F, Dave Hewson) for the ritual. All Roblox licensed. The whole mix is one table (MIX) per moment. The night's own music stays muted through the end card.
+- **Silence:** everything stops before "I'm up here." and while he smells you, rain and machines included. The music stops with his lantern.
+- **Effects:** real bone cracks (it was a wood creak), real sniffs (the old one measured about 1% loudness), throat clicks, a breath behind each ear, nails and falling grit under his hands.
+- **Removed after yungpl4to listened:** "Beautiful Horror - Stinger 1" (transformation and chase start), the looping chase scream, two spider screeches, the screeching drone, and in the crawl the insect loops and most of the thuds. Only in Ending A: normal nights still use the stinger and the chase scream.
+- **Checked:** full runs with every sound logged, music and drone restored on the new night. Not checked: final mix by ear, two players, phone speakers.
+- **Backups:** `*_beforeSound` and `*_beforeCalm` in ServerStorage.Backup_EndingAPlayable_20261221.
+- v964 also holds untested edits from the parallel "Game fixes" session.
