@@ -1321,3 +1321,20 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked:** full runs with every sound logged, music and drone restored on the new night. Not checked: final mix by ear, two players, phone speakers.
 - **Backups:** `*_beforeSound` and `*_beforeCalm` in ServerStorage.Backup_EndingAPlayable_20261221.
 - v964 also holds untested edits from the parallel "Game fixes" session.
+
+## 2026-12-22 - Night Shift: small fixes round (shed, doors, touch, hotbar, money, skip flow, station tour)
+- **Decision (yungpl4to):** no complicated can handling, 5 slots like Minecraft, money always on screen, skipping the opening never skips the reason you are here.
+- **Shed:** 4.4 studs wider to the west, wooden double doors that always swing away from you, a lamp over the doors (runs on the generator).
+- **Counter door:** the bunker door is now a dark red metal staff door with a wire-glass window. Draft design, waiting for yungpl4to's OK or a reference.
+- **Fuel can:** back under the tap by itself about a second after the pour. Never stays in your hand.
+- **Hotbar:** 5 slots, keys 1 to 5, wheel, d-pad, tap. Same slot again puts the item away. Hidden in the intro, at the cameras, in death scenes and in the ending.
+- **Money:** always top right, green +$ when you earn, red -$ when an envelope takes it.
+- **Touch:** a round button sits on the door knob, fuel cap, tap and so on. You touch the thing itself. yungpl4to called the first version raw, so it was redone: an icon for what it does, a soft label, opens from a dot, flips colour when pressed, ring fills on holds. Icons are drawn in the engine (ReplicatedStorage.PromptIcons), nothing uploaded. PC keeps its [E] card.
+- **Counter room (yungpl4to asked):** 3.6 studs wider (6.4 to about 10). The notice board wall moved out, the counter and register did not.
+- **Flashlight (yungpl4to asked):** has its own hotbar slot. The slot puts it away or takes it out, F takes it out and switches it on. It keeps its own hand, so the can and the light work together.
+- **Opening:** three chapters: opening, manager, station tour. SKIP only skips the one you are in. Skip the opening and two lines on black say who Dan is, then the manager. New tour: counter, shed, generator, fuel tap. CONTINUE goes straight to the game.
+- **Why:** a player who skipped had no idea why they were there or where the work was.
+- **Drafts to approve:** the two recap lines and the four tour lines (PrologueConfig.RecapLines, PrologueConfig.Dialogue T_*).
+- **Checked in playtests:** skip flow, tour and its SKIP, refuel and can return, hotbar, flashlight slot, money up and down, shed and counter doors, and the touch buttons at iPhone 17 Pro size (this found and fixed the buttons sitting off the knob on phones with a notch).
+- **Not checked:** a real phone, two players, the hotbar being hidden in the ending, customers and the monster around the wider room.
+- **Saved:** place v971. Backups in ServerStorage.Backup_SmallFixes_20261222.
