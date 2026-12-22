@@ -1426,3 +1426,9 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 ## 2026-12-22 - Night Shift: Robux icon instead of "R$" (v1002)
 - **Decision (yungpl4to):** the revive button and the "Next time" line show Roblox's own Robux icon, not "R$". "$" stays for the in-game cash, so the two can't be mixed up.
 - **How:** the icon is a letter in the text (utf8.char(0xE002)) in DeathChoiceClient. No image upload. Seen on the death screen in Play.
+
+## 2026-12-22 - Night Shift: "Save me!" behind the ritual door is a subtitle, no voice
+- **Decision (yungpl4to):** when you reach the shut steel door on Night 6, someone begs "Save me!" as a subtitle only. No recorded or store voice.
+- **Why it works:** nothing to record, and it keeps the no screaming rule. It repeats the lie on Dan's cassette ("come and save me").
+- **Idea, not decided:** two fist hits on the steel per line stand in for the voice.
+- **Status:** requirements only, nothing built. Spec: [[Night Shift - Ending A Requirements Prompt]]. Waiting for yungpl4to's master prompt.

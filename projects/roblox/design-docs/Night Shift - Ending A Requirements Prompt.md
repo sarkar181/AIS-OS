@@ -20,15 +20,15 @@ Story: [[Night Shift - Story Bible]]. Plan: [[Night Shift - Six-Night Offering P
 
 | # | Question | Options | Your answer |
 |---|---|---|---|
-| 1 | Who shouts "Save me"? | **A (my pick):** you or a friend record it. **B:** subtitle only, with fists banging on the steel. **C:** you find a voice on the Creator Store. I searched and found no clean "save me". | |
-| 2 | How loud is the shout? You said no screaming earlier. | **A (my pick):** a desperate, muffled shout through the steel, 3 times, then silence. **B:** full screaming. | |
+| 1 | Who shouts "Save me"? | Decided 2026-12-22 | **Subtitle only.** No voice file. |
+| 2 | How is the shout felt without a voice? | **A (my pick):** two bangs on the steel for every "Save me!", like the two words, 3 times, each harder. The text shakes with the bangs. **B:** text only, no shaking. | |
 | 3 | What is Dan doing when the door opens? | **A (my pick):** head down, dead still, mouth shut. So who was shouting? **B:** he looks up and begs you. | |
 | 4 | Going to the chair is a cutscene today (the camera cuts away from you). | **A (my pick):** stay in your own eyes and walk up to him. **B:** keep the cutscene. | |
 | 5 | How strong is the dark energy at the door? | **A (my pick):** it hits your face and pushes you back a step. **B:** it knocks you to the floor for 2 seconds. | |
 | 6 | Reference for the door moment | 1 to 3 pictures or a video link | |
 | 7 | Anything in the ending you hate or love | Name the moment, e.g. "the sniffing", "the drop" | |
 
-**Why pick 3A works for the story:** Dan's cassette on Night 5 already says "come and save me", and it is a lie. The voice behind the door is the same trick. Later he says "You thought you were saving me." The player understands then.
+**Why pick 3A works for the story:** Dan's cassette on Night 5 already says "come and save me", and it is a lie. The words behind the door are the same trick. Later he says "You thought you were saving me." The player understands then.
 
 ## Part 2: The late sound, what I need to find it
 
@@ -68,7 +68,7 @@ Rebuild how the final scene of **Night Shift** (first-person horror, Roblox) fee
 - Never use sound 9047014318 ("ding ding") or 1837950656 (the orchestra jump scare hit).
 - Keep the current background music.
 - Few sounds with gaps between them. One clear sound beats five at once.
-- Every word is also a subtitle.
+- Every word is a subtitle. "Save me!" has no voice, only the fists on the door.
 - Everyone on the server sees it together. Others can watch but not interrupt.
 - Works on phones and on a GTX 1650. Respects Reduced Motion (no shake).
 - He, the chair and the ritual must stay readable in the dark.
@@ -98,8 +98,8 @@ Rebuild how the final scene of **Night Shift** (first-person horror, Roblox) fee
 | Time | You see | Camera | You hear |
 |---|---|---|---|
 | Walking up | Cold light flickering in the gap under the door. Dust sucked towards it. | Normal | Low hum through the steel. Your own breath. |
-| 5 studs away | The door jumps in its frame, twice. A shadow of feet in the gap. | Tiny jolt per hit | Fists on steel. Muffled: **"Save me!"** |
-| Hold E, "Use the ritual key" (1.5 s) | Your hand comes up with the key, goes in, turns. Dust falls from the frame. | Leans in slightly, view 70 to 64 | Key in, one heavy clunk. The voice again, right behind the door. |
+| 5 studs away | The door jumps in its frame, twice. A shadow of feet in the gap. | Tiny jolt per hit | Two fist hits per line, in time with the subtitle: **"Save me!"** No voice. |
+| Hold E, "Use the ritual key" (1.5 s) | Your hand comes up with the key, goes in, turns. Dust falls from the frame. | Leans in slightly, view 70 to 64 | Key in, one heavy clunk. Subtitle again, **"Save me!"**, with the two hardest hits yet, right where your hand is. |
 | Lock opens | Everything stops. The light under the door goes out. | Dead still | **Total silence for 1 second** |
 | 0 s | The door opens 10 degrees by itself. Black inside. | Holds its breath | One slow metal groan |
 | 0.8 s | It is thrown open. Black smoke, ash and candle embers fly **into your face**. Your torch dies. | View 64 to 82, strong shake, pushed back one step, arm up over your eyes | **The howl:** a wall of wind with a voice inside it, plus one deep hit |
@@ -140,8 +140,8 @@ Fill in the ID column. Listen on the link first. I picked these by name and desc
 
 | # | Sound | What it should be | Length | Options | Your ID |
 |---|---|---|---|---|---|
-| 1 | **"Save me!" x3** | A man, desperate, tired, close to the door. Three different takes. | 1 to 2 s each | Record it (Part 1, question 1) | |
-| 2 | **Fists on steel** | Flat palms on a heavy door, two hits | 1 s | Have one: [Door Pound 2](https://create.roblox.com/store/asset/9114148088) | |
+| 1 | **"Save me!"** | Subtitle only (decided). The fists in row 2 carry it. | none | No file | none |
+| 2 | **Fists on steel** | Flat palms on a heavy door, two hits: "SAVE ME". Three pairs, each harder. This sound replaces the voice, so it matters most. | 1 s per pair | Have one: [Door Pound 2](https://create.roblox.com/store/asset/9114148088). A deeper steel one would be better. | |
 | 3 | **Key and lock** | Key in, turn, one heavy clunk | 1 to 2 s | Have a small click. Try [Mack Truck unlatch](https://create.roblox.com/store/asset/9116363194) | |
 | 4 | **Steel door groan** | Slow, deep, long | 3 to 6 s | [Metal Screech 7](https://create.roblox.com/store/asset/9116830849), [Metal Tank Scrape 3](https://create.roblox.com/store/asset/9116893799) | |
 | 5 | **The howl** | Wind with something alive in it. Hits at once, then passes behind you. | 3 to 5 s | [Whoosh By Howling Wind](https://create.roblox.com/store/asset/9120697823), [Ghost Wind](https://create.roblox.com/store/asset/9114574104) | |
@@ -158,7 +158,7 @@ Fill in the ID column. Listen on the link first. I picked these by name and desc
 - Hit within 0.05 s of the start of the file. If it opens with silence, tell me and I skip it.
 - Be one sound, with no music under it.
 
-**If you record voices:** quiet room, phone about 20 cm away, no music, 3 takes each. The [[Night Shift - Scene 1 Voice Script]] has the setup and where the IDs go.
+**If you record your breathing (row 10):** quiet room, phone about 20 cm away, no music, 3 takes each. The [[Night Shift - Scene 1 Voice Script]] has the setup and where the IDs go.
 
 ## 8. Sound timing rules
 - The loud part of a sound lands within **0.05 s** of what you see. Early is better than late.
@@ -169,7 +169,7 @@ Fill in the ID column. Listen on the link first. I picked these by name and desc
 
 ## 9. How to build it (one part at a time, I test each)
 1. **Sound sync:** the test button, my recording, fix what is late.
-2. **The door:** dev button, key, shout, silence, blast, candles.
+2. **The door:** dev button, key, fists and subtitle, silence, blast, candles.
 3. **Go to him and untying:** first person, no cutscene.
 4. **Transformation, chase and grab.**
 5. **Chair scene:** waking, ceiling, drop, face, behind.
