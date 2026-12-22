@@ -1412,3 +1412,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in a playtest:** 4 revives in one night, the screen came every time, START OVER sets the count to 0. The ladder was checked with test numbers only.
 - **Not checked:** a real purchase, the higher prices on screen, co-op.
 - **Dev menu:** "Reset revive price". **Backups:** ServerStorage.Backup_Revives_20261222.
+
+## 2026-12-22 - Night Shift: revive prices are live, tree deeper again (v1001)
+- **Decision (yungpl4to):** "how much do you think would be reasonable, just put that". Prices: R$ 25, 50, 100, 200, 400, then it stays at 400.
+- **Products:** four new ones made, "Continue Your Shift 2" to "5" (3750070133, 3750070319, 3750070345, 3750070371). They can't be deleted, only taken off sale. Prices can change any time in Creator Dashboard > Monetization > Developer Products, and the death screen shows the new price by itself. They have Roblox's default icon.
+- **First product:** "Once per night." removed from its description, because it is no longer true.
+- **Reset (my pick, replaces "only a new run"):** every night starts at R$ 25 again. Over a whole run, one death per night would already cost R$ 400 on Night 5. The count is saved with its night, so rejoining does not make it cheaper. START OVER, NEW GAME and an ending reset it too.
+- **Tree (yungpl4to):** 18 more studs into the forest, 32 from where it first stood. 33 candles lead there. This is about as deep as it can go: the killer mist starts 4 studs further from the station than where you stand to make an offering.
+- **Checked in playtests:** the full ladder on the death screen, R$ 400 again after a rejoin on the same night, R$ 25 on a new night and after START OVER. The walk to the tree takes about 8 seconds from the road with no mist, the tree answers. His delivery walk in and back out. No script errors.
+- **Not checked:** a real Robux purchase (the test button gives the revive without paying), phone, two players.
+- **Backups:** ServerStorage.Backup_TreeDeeper_20261222 and Backup_Revives_20261222.
