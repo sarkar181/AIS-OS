@@ -1338,3 +1338,14 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in playtests:** skip flow, tour and its SKIP, refuel and can return, hotbar, flashlight slot, money up and down, shed and counter doors, and the touch buttons at iPhone 17 Pro size (this found and fixed the buttons sitting off the knob on phones with a notch).
 - **Not checked:** a real phone, two players, the hotbar being hidden in the ending, customers and the monster around the wider room.
 - **Saved:** place v971. Backups in ServerStorage.Backup_SmallFixes_20261222.
+
+## 2026-12-22 - Night Shift: Ending A sound glitch, the "ding ding" and the late sounds fixed (v979)
+- **Decision (yungpl4to):** the "ding ding" stinger does not fit the game. "Beautiful Horror - Stinger 1" (9047014318) is out of the whole game, not only Ending A. The two normal-night scares and the other ending that used it now play one low hit (9120769331). Replaces the v964 note that normal nights keep it.
+- **The glitch:** the hush wrote the rain, roof and lamp volumes to 0 every frame while their own scripts turned them back up, so they switched on and off (about 40 times in the first silence, over 170 after the lantern dies). Now every loop moves into one silent SoundGroup, the way IntroDirector does it. Rule: never mute by writing another script's volume.
+- **The delay:** a sound nothing holds is loaded only when first played. His landing came 0.5 s late, some steps up to 0.5 s. EndingScore and LamplighterLocomotion now hold a copy of each sound, and silence at the start of files is skipped. Landing now about 0.07 s, steps under 0.04 s.
+- **Clutter removed in Ending A:** nail ticks, joint and grit bits, both crawl loops from the catch on, basement metal popping, the chase's own heart, breathing and sub-bass (EndingScore has them), whispers over themselves, candle squeaks. His steps are capped at about one per 0.42 s. The heart uses two Sounds, so a beat is never cut off.
+- **All his crawls:** the scrape and insect loops follow a smoothed speed, so volume and pitch no longer shake.
+- **Checked:** full runs with every sound logged: no on/off flutter, no cut sounds, every group given back, no errors. yungpl4to listened before the delay fix: good apart from the delay.
+- **Not checked:** the delay fix by ear, the replaced scare hits on normal nights, two players, phone. One run logged a burst of player footsteps in the transformation; it did not come back when walking on purpose.
+- **Backups:** `*_beforeGlitch`, `*_beforeHushFix`, `*_beforeSmooth`, `*_beforeDelayFix` in ServerStorage.Backup_EndingAPlayable_20261221.
+- v979 also holds newer untested edits from the "Game fixes" session (money, envelopes, HUD).
