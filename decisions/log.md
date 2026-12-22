@@ -1375,3 +1375,14 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** by ear, the ceiling grab and the tree attacks on normal nights, the road charge played for real (he did not come in the test, so the crawl was driven by a test script), two players, phone.
 - **Backups:** `*_beforeSync` in ServerStorage.Backup_EndingAPlayable_20261221.
 - v985 also holds the "Game fixes" session's boards and Dan's photo. The photo was not tested in Play when it was saved.
+
+## 2026-12-22 - Night Shift: late sounds fixed at the source, orchestra jumpscare hit removed (v990)
+- **Decision (yungpl4to):** the jumpscare sound is bad. "Brute Force Sting 3" (1837950656) is out of the whole game: the grab in Ending A, the jumpscares on normal nights, the manager audit scare and the other ending. One short deep boom (Deep Hits, 9125484526) plays instead. Not approved by ear yet.
+- **Still late after v985, why:** many library files open with 0.1 to 0.8 s of silence. The scripts started them on time, but they were heard late: the chair and the drag along the floor about 0.5 s, sniffs, throat clicks and breath 0.4 to 0.6 s, whispers 0.4 s, the door lock 0.6 s. v979 and v985 had only fixed the steps, the bone cracks and the landing.
+- **Fix:** ReplicatedStorage.SoundStart lists where each file really begins. Used by Finale, FinaleChamber, ScarePresentation, LamplighterVisitClient, Basement and Doors. New one-shot in the game: measure its opening and add it there.
+- **Also:** the ending's sounds are loaded from the choice on (the first rope and the lock were 0.5 s late), and each normal-night scare sound is kept loaded.
+- **Steps and landings** now start about 0.05 s ahead of the picture, for the time the sound card needs.
+- **Checked in playtests:** full ending, 237 sounds logged, no errors. The slowest one is a quiet breath at 0.2 s. The old hit never plays. One normal-night jumpscare fired by hand plays the new boom at once.
+- **After the last run:** the lock and the door slam were trimmed by up to 0.07 s more. Not run again.
+- **Not checked:** by ear, the glass rattle and the shop doors on normal nights, two players, phone. The PC used wired or built-in Realtek audio, not Bluetooth.
+- **Backups:** `*_beforeStarts` in ServerStorage.Backup_EndingAPlayable_20261221.
