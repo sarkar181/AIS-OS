@@ -1432,3 +1432,18 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Why it works:** nothing to record, and it keeps the no screaming rule. It repeats the lie on Dan's cassette ("come and save me").
 - **Idea, not decided:** two fist hits on the steel per line stand in for the voice.
 - **Status:** requirements only, nothing built. Spec: [[Night Shift - Ending A Requirements Prompt]]. Waiting for yungpl4to's master prompt.
+
+## 2026-12-23 - Night Shift: graphics choice, own cars, bigger tree, no lamp, he notices you outside (v1022)
+- **Graphics (yungpl4to):** new row GRAPHICS in the main menu: Low, Medium, High. High is the default. Saved per player. Line at the bottom: "For the best experience, play with HEADPHONES and on HIGH graphics."
+  - Low: no shadows, no glow, little rain, less detail. Medium: only the flashlight casts shadows, lighter rain. High: everything on.
+  - It does not touch Roblox's own quality slider. That one belongs to the player and counts for every game.
+- **Cars (yungpl4to: copyright free):** the four road cars and the player's car in the opening were store models of real cars (Chevelle, Oldsmobile Vista Cruiser, Jeep Cherokee, a delivery van, KIA K4). All five are replaced by our own: Coupe, Wagon, OffRoader, Van, OwnCar. Built from code in projects/roblox/assets/vehicles/build_vehicle.py. No badges, no maker's face.
+  - Uploaded as private models, shapes only, no pictures: 104237125446864, 115435877249282, 74647622223101, 133518068264248, 106933094963974.
+- **Offering tree (yungpl4to: creepy, big, a bit satanic):** about 40 studs tall, goat skull with horns, seven-point star of sticks, the same sign on the ground, a burning crack in the trunk. The star is our own sign, no real religious symbol. Private model 134015596358163. Six forest trees moved out of its way.
+- **Candles:** 33 down to 13, warmer light, soft flicker.
+- **The lamp (yungpl4to):** gone from the Lamplighter's hand. A faint ember in his chest is left so he can still be seen in the dark. Replaces 2026-12-14, when the lamp was put in his hand.
+- **Envelope visit:** he no longer ignores you outside. He stops, turns to you, says a line and walks at you. Run in and hide, or he gets you. New lines are drafts.
+- **Manager's death:** nothing built. Prompt: [[Night Shift - Manager Holy Light Death Prompt]].
+- **Checked in playtests (by numbers, Studio was minimised; only the menu was seen on screen):** cars drive in, park, take fuel and brake, the opening from the bedroom to the pumps, the visit at the pumps, the first customer, the kill scene without the lamp, the menu row by keys and mouse, the choice after a restart.
+- **Not checked:** how the tree, the candles and the cars look in the game at night (only seen in Blender), phone, two players.
+- **Backups:** ServerStorage.Backup_BigList_20261222. The five old store cars are in its folder StoreCars.

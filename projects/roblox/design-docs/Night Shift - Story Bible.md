@@ -38,7 +38,7 @@ Related: [[Night Shift - Design Doc]], [[Night Shift - Offering Questions]], [[N
 
 ## 4. The Lamplighter
 - Not an ordinary monster: the result of the failed ritual, **seven souls merged into one**.
-- Look: tall, unnaturally thin, faceless, an old lantern, disturbing proportions, animal-like when chasing, crawls on all fours when fast. (The current in-game model already fits.)
+- Look: tall, unnaturally thin, faceless, empty hands (the lantern was removed 2026-12-23), disturbing proportions, animal-like when chasing, crawls on all fours when fast. (The current in-game model already fits.)
 - **Rule:** he needs a vessel to properly manifest. Without one his power is limited. He needs vessels to keep existing.
 - No new powers or weaknesses without approval. (Existing gameplay rules, like light pushing him back, stay as they are.)
 

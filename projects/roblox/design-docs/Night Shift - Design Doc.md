@@ -21,13 +21,13 @@ target-ship: 2027-01-15
 
 ## The threat: the Lamplighter (designed 2026-11-27)
 Full spec + reasoning: [[brainstorms/2026-11-27-lamplighter-design|Lamplighter design capture]]
-Story and endings: [[projects/roblox/design-docs/Night Shift - Story Bible|Story Bible]] (2026-12-20). The current model (faceless, thin, lantern, crawls) fits it.
+Story and endings: [[projects/roblox/design-docs/Night Shift - Story Bible|Story Bible]] (2026-12-20). The current model (faceless, thin, empty hands, crawls) fits it.
 - Who: the station's old night worker, caught in the dark decades ago. Wants the light and your place behind the counter. Light burns it.
-- Look: ~10 studs, too thin, stooped, old station uniform + cap, name tag shows YOUR username, dark oil lantern, no face.
+- Look: ~10 studs, too thin, stooped, old station uniform + cap, name tag shows YOUR username, no face. No lamp in his hand (removed 2026-12-23), only a faint ember in his chest.
 - Movement: Watching (head tracks you, never approaches while lit) / Creeping (moves when unseen, freezes when seen, new pose each time) / Darkness (stutter-step every 0.5s, never runs).
 - Signature: Imperfect Mimicry. Rarely copies you (stop, turn, crouch, strafe), delayed and slightly wrong. Paranoia, not patterns.
 - Light: flashlight on batteries pushes it back slowly, never defeats it. Signature visual: reaches a long arm toward the beam, fingers twitch, recoils, electrical crackle. Can intimidate in light, can only hurt in darkness. "Light is safety, not walls."
-- Sound: no monster sounds. Forest goes quiet, lantern creak, switch clicks on stutter steps, rare false footsteps, rare slow jingle hum, reaching hum. All 3D. No distance meter.
+- Sound: no monster sounds. Forest goes quiet, switch clicks on stutter steps, rare false footsteps, rare slow jingle hum, reaching hum. All 3D. No distance meter.
 - Catch: darkness only, 1.5s grab window (flashlight or light interrupts). Death: "Taking your place" scene, it stands where you serve, wearing your name tag. No scream.
 - Escalation: N1 watch, N2 creep, N3 hunt + mimicry, N4+ bolder. Quiet 12-1 AM, peak 3-5 AM.
 - Blackout rule (2026-12-19): the generator dying always brings him, 10-20 s after the lights go.
