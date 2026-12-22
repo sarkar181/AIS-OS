@@ -1448,7 +1448,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** how the tree, the candles and the cars look in the game at night (only seen in Blender), phone, two players.
 - **Backups:** ServerStorage.Backup_BigList_20261222. The five old store cars are in its folder StoreCars.
 
-## 2026-12-23 - Night Shift: old store cars deleted for good
+## 2026-12-23 - Night Shift: old store cars deleted for good (v1032)
 - **Decision (yungpl4to):** delete every copy of the old store cars, also from the backup folders.
 - **Deleted:** 31 car models in ServerStorage (Chevelle, Vista Cruiser, Jeep Cherokee, delivery van, KIA K4 with its badges, and an older set with a car from the game Metro Exodus). About 15,400 objects less in the place. The StoreCars backup from earlier today is gone too.
 - **Kept:** our own Sedan and Pickup (ServerStorage.CarTemplates and two old backups), the old scripts in those folders, the cutscene characters in AssetStaging.

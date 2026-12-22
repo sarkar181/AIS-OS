@@ -6,7 +6,7 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 - [x] Pick game #1 idea and write a one-page design doc: Night Shift (2026-11-27)
 - [x] Break game #1 into milestones: see design-docs/Night Shift - Design Doc.md
 
-## Pick up here (2026-12-23, place saved as v1022)
+## Pick up here (2026-12-23, place saved as v1032)
 - [ ] Look at the new tree, candles and cars in the game at night (Studio open on screen). Only checked by numbers so far
 - [ ] Manager's death: run the prompt in design-docs/Night Shift - Manager Holy Light Death Prompt.md
 - [ ] First customer: decide what to change (he works today: dev menu 0, "First customer")
