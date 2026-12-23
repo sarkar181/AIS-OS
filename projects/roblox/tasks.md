@@ -11,6 +11,8 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 - [x] Every item you pick up shows in the hotbar, 5 boxes (2026-12-23)
 - [x] Manager talks before the Holy Light, the light has its own gold box (2026-12-23)
 - [ ] New opening, M1 (storm, road, forest, station) is saved (v1064). M2 (bedroom) and M3 (memory 1, the woods) are saved (v1077). Look at M3 (dev menu 0, "Memory 1: the woods") and OK it. Then M4 (memories 2 and 3, first the orange hoodie pictures). Still to pick: station lamps (mix or all amber), and "Last active: 11 months ago" on his profile (mistake or hint). Plan: design-docs/Night Shift - Opening Build Plan.md
+- [x] He chokes you when he catches you at the envelope drop (2026-12-23, v1084)
+- [ ] Listen to the choke sounds (dev menu 0, HIS VISIT, "Visit: only the choke"), then publish so the live game gets it
 - [ ] Read the manager's 4 new lines and change what you want (ServerScriptService > Story > ManagerNight6, LINES)
 - [ ] Try the hotbar by hand: number keys 1 to 9, mouse wheel, phone
 - [ ] Look at the new tree, candles and cars in the game at night (Studio open on screen). Only checked by numbers so far

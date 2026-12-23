@@ -1594,3 +1594,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in Play:** seen standing at the register (forced and normal visit), hidden while crouched, found by his "remembers your hiding place" check, followed home running and walking, tree walk without fog, the old man's talk and sale, card and cash, cash drawer, both deliveries land on the counter. No errors.
 - **Not checked:** making an offering, the Night 5 candle and the Night 6 scene at the new tree spot, standing still beside his path, phone, two players.
 - **Backup:** ServerStorage.Backup_TreeCounterSight_20261223 (old scripts, and OldPlaces with every old position). v1077 to v1079 may hold half-finished parts of this. Last version before it: v1064.
+
+## 2026-12-23 - Night Shift: he chokes you at the envelope visit (v1084)
+- **Decision (yungpl4to):** when he catches you at the envelope drop, he chokes you and you die right there. No walking out and coming back crawling.
+- **Why he came back:** the old scene let you go on purpose. He vanished, you had 8 seconds to hide, then he was sent back in to hunt. That part is gone.
+- **Built:** one hand on the throat, lift, second hand, four squeezes, neck snap, black. Your eyes, then a side shot, then your eyes again. Death screen says "He found you. Next time, hide."
+- **Changes the rules:** getting caught on Night 2 kills now too (it was only a warning). With more players, only the one he found dies.
+- **Checked in Play:** caught in the booth (Nights 2 and 3), caught at the pumps, revive after each (walking, hotbar, camera fine), no return within about 20 seconds, hiding on Night 4 still saves you. No new errors.
+- **Not checked:** two players, phone, reduced motion setting, the sounds by ear.
+- **Dev menu:** HIS VISIT, "Visit: only the choke".
+- **Backup:** ServerStorage.Backup_ChokeKill_20261223.
