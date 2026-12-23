@@ -1604,3 +1604,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** two players, phone, reduced motion setting, the sounds by ear.
 - **Dev menu:** HIS VISIT, "Visit: only the choke".
 - **Backup:** ServerStorage.Backup_ChokeKill_20261223.
+
+## 2026-12-23 - Night Shift: the blackout hunt, he warns, chases and bangs (v1095)
+- **Decision (yungpl4to):** he always warns you, then chases you. Two safe spots: the counter and the generator shed. Caught = you die, on Night 1 too. First grab hurts, second one kills. Start the generator while he is outside and he breaks in. Basement: a warning and a chase, no instant kill.
+- **Built:** the full loop from lights out to lights on. Rules, numbers and lines: [[Night Shift - Blackout Hunt]].
+- **Gone:** the real jumpscare kill from behind (the fake one stays) and the instant kill at the top of the cellar stairs. Ceiling runs, tentacle and lunge start on Night 4 now (was Night 2).
+- **Found and fixed while testing:** on Nights 5 and 6 he ran so fast he circled the counter and never arrived. The midnight envelope visit could start in the middle of a blackout.
+- **Checked in Play:** warning and chase (Nights 1 to 6), death in the open, counter (miss, first grab, second grab), door opened = he breaks in, generator started = he breaks in, gives up, comes back if you stay, head start on Nights 4 to 6, refuel after he leaves, lights on = he goes, basement, a customer in the shop when the lights die, revive. yungpl4to ran counter to shed on Night 3 by hand. No script errors.
+- **Not checked:** two players, phone, the sounds by ear, a whole night played by hand on Nights 4 to 6, the Night 6 ending right after a hunt.
+- **Dev menu:** BLACKOUT HUNT (fuel runs out, he grabs now, he gives up, basement stairs).
+- **Backup:** ServerStorage.Backup_BlackoutHunt_20261223 (15 old scripts). Last version before it: v1084. v1090 is a half-finished state.
