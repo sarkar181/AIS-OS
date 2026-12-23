@@ -1553,5 +1553,9 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
   - **New story fact:** Dan called you the night he vanished and you didn't pick up. The good ending's phone call answers it.
   - The memories play during the rainy drive, cut by the wiper.
   - The opening gets shorter: about 1:30 before the station tour (about 2 minutes now, by the script timings).
-- **Next:** yungpl4to answers Part 1 and sends the master prompt. Requirements: [[Night Shift - Opening Requirements Prompt]].
-- **Still drafts:** all new lines, Dan's orange hoodie, why you didn't pick up.
+  - You didn't pick up because you were gaming: "I told myself: one more game."
+  - Subtitles only. The first two memories from outside, the last one through your own eyes.
+  - Dan wears a rust orange hoodie everywhere, also on the tape and on the chair on Night 6 (dirty and faded there). He is dark grey today.
+  - Kept from the old opening: his profile page, the look at the missing poster. With those it is about 1:35.
+  - All new lines are chosen.
+- **Next:** yungpl4to sends the master prompt. Requirements: [[Night Shift - Opening Requirements Prompt]].
