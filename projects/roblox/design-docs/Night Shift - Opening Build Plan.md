@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: M1 built, tested and saved 2026-12-23 (v1064). M2 not started, needs yungpl4to's OK
+status: M1 built, tested and saved 2026-12-23 (v1064). M2 (bedroom) built and tested 2026-12-23, NOT saved in the place yet, needs yungpl4to's OK
 created: 2026-12-23
 place: v1064
 ---
@@ -8,7 +8,7 @@ place: v1064
 # Night Shift - Opening Build Plan
 
 Master prompt: [[Night Shift - Opening Master Prompt]]. Lines and answers: [[Night Shift - Opening Requirements Prompt]].
-Storyboard: `projects/roblox/assets/opening/storyboard.png` (mood and framing only, never used as an asset).
+Storyboard: `projects/roblox/assets/opening/storyboard.jpg` (mood and framing only, never used as an asset).
 
 **How we work:** one milestone, one backup, one test, one report, one OK. Nothing from the next milestone starts before that.
 
@@ -112,6 +112,45 @@ Storyboard: `projects/roblox/assets/opening/storyboard.png` (mood and framing on
 **Good to know**
 - The manager scene has almost no rain in view: the car stands under the roof. That shot is M6.
 - The high shot is only seen in the editor so far, not with rain.
+
+---
+
+## 2b. M2: the bedroom (built 2026-12-23)
+
+**Goal:** panel 1 of the storyboard. About 25 seconds, it became 27.
+
+### M2 report
+**Pictures:** `projects/roblox/assets/opening/m2/`
+
+**What you see**
+| Time | Shot | Line |
+|---|---|---|
+| 0:00 | Black. Rain on the window, a phone buzzes on wood and stops | A year ago, my best friend Dan went to work. / He never came home. |
+| 0:04 | Over your shoulder: the MISSING post | They say he just left. |
+| 0:08 | Same move, closer: his profile | He wouldn't do that. Not without telling me. |
+| 0:13 | The phone: MISSED CALL, Dan, 11:42 PM, 1 year ago. The rain gets quieter | He called me that night. I told myself: one more game. |
+| 0:17 | The map with the same minute, then the job. APPLY. A low hum | His last signal came from a gas station on Route 9. |
+| 0:23 | Your hand takes the keys, then the photo of you two | (no words) |
+
+**Changed**
+- **Room:** a second window next to the monitor with a forest and rain. Framed photo on the desk. The kids' photo hangs flat on the wall now. The desk lamp stays off, the monitor lights the room.
+- **Pictures of Dan:** dark messy hair and rust orange hoodie at every age, you in dark blue. All drawn in the game, no uploads.
+- **Phone:** one script (`PhoneCall`) draws the missed call and the call in the good ending. Same phone, same place on the desk, same buzz.
+- **SKIP text:** your two exact lines.
+- **Good ending:** the camera points at the phone's new place, and it is morning behind the new window too.
+- **Dev menu 0, STORY 1-3:** "Bedroom".
+
+**Scripts:** new `PrologueBedroom` (the scene, out of the big controller) and `PhoneCall`. Changed: PrologueCutsceneController, PrologueConfig, PrologueKit, IntroConfig (the buzz), FriendPortrait, FinaleBedroom, DevTools, DevToolsClient.
+
+**Frame rate** (this laptop, in Studio): 60 in the desk, phone, monitor and keys shots, the slowest moments 54. Before: 55 to 61.
+
+**Checked in Play:** the scene alone, the whole opening into the drive and to its end, SKIP at the keys (rain, call, keys and camera all go back) and at the desk, the text after a skip, the good ending from the start to the last picture, Low graphics (a quarter of the rain). No errors.
+
+**Not checked:** a real phone, two players, sound by ear, a brand new save.
+
+**Good to know**
+- At the desk you see each player's own avatar, so not always a dark blue hoodie.
+- His profile says "Last active: 11 months ago", but he vanished a year ago. Kept, because it was an approved text. Decide: mistake, or a creepy hint?
 
 ---
 

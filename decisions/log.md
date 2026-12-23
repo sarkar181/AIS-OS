@@ -1570,3 +1570,11 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** a real phone, two players, a brand new save.
 - **Open:** station lamps as they are, or all amber.
 - **Backup:** ServerStorage.Backup_OpeningM1_20261223.
+
+## 2026-12-23 - Night Shift: new opening, M2 built (bedroom, not saved yet)
+- **Decision (yungpl4to):** "Build M2".
+- **Built:** window with rain and forest next to the monitor, missed call from Dan at 11:42 PM, framed photo of you two, new lines, shorter scene (27 seconds). Full report and pictures: [[Night Shift - Opening Build Plan]].
+- **Side effects outside the opening:** the good ending uses the same phone script and the phone's new place. Played after the change, it works.
+- **Correction:** `storyboard.png` in the project was the wrong picture (a game screenshot). It is `storyboard.jpg` now, with the real four panels.
+- **Open:** "Last active: 11 months ago" on Dan's profile does not fit "a year ago".
+- **Backup:** ServerStorage.Backup_OpeningM2_20261223.
