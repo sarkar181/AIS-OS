@@ -1614,3 +1614,12 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** two players, phone, the sounds by ear, a whole night played by hand on Nights 4 to 6, the Night 6 ending right after a hunt.
 - **Dev menu:** BLACKOUT HUNT (fuel runs out, he grabs now, he gives up, basement stairs).
 - **Backup:** ServerStorage.Backup_BlackoutHunt_20261223 (15 old scripts). Last version before it: v1084. v1090 is a half-finished state.
+
+## 2026-12-23 - Night Shift: offering tree 15 studs further back (v1096)
+- **Decision (yungpl4to):** push the offering tree back a little further. Memory 1 (M3) is OK, M4 may start.
+- **Moved with it:** candle star, crows, his walking route on the envelope visit, the leaves and lantern effects, the manager's bats. Four new candles on the path.
+- **Forest:** six trees stood in the way and went behind it. Nine new ones fill the gap, because the forest ended right there.
+- **Fog:** the deadly edge fog now leaves the whole candle path alone, not only a circle around the tree.
+- **Checked in Play:** no fog on the path or around the tree, prompt is on, crows sit on branches, his visit works from the new spot and hiding still saves you.
+- **Not checked:** making an offering, the Night 5 candle, the Night 6 scene, phone, two players.
+- **Backup:** ServerStorage.Backup_TreeBack_20261223 (old scripts, OldPlaces).
