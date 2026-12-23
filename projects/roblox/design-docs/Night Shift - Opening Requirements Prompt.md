@@ -65,7 +65,7 @@ About 2 minutes, in three parts:
 - Nothing shows the friendship. The photo of you two gets about 5 seconds and no words.
 - It rains on the windshield, but the road outside and the station are dry.
 - The drive tells you the mood ("the quieter the radio became") instead of showing it.
-- The forest is thin: 9 trees on each side for every 120 studs of road.
+- The forest is thin: 18 trees for every 120 studs of road, both sides together.
 
 **What stays**
 - The bedroom, the car, the manager, the road sign, the wall photo, the job listing, SKIP.
