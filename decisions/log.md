@@ -1514,5 +1514,6 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **The glitch:** the manager could stand inside the register counter, because his code did not know the booth (it is in PinewoodStation, not NightShift_Map). He now looks for a free spot in both. He also no longer pops in: the screen goes black for a moment and opens on him.
 - **The $0 kill:** he counts, stares, jumps the gap in 0.1 s, bares his teeth, then grins and says "Nothing. Not one dollar." in your face. Black. The death screen shows the same line (it used to say "The lights went out."). No new lines written.
 - **Checked in Play:** the $0 kill at the register, the Lamplighter's kill from the ground and from the ceiling, the counter scare, the false scare, the hell scene, Ending B. No script errors. All new hits, growls and swells load. Free-spot check without Play: 527 of 530 (the other 3 are at the counter).
-- **Not checked:** how it sounds (Claude can't hear, only measure), Dan's tape hit, the manager's bats hit, the real jumpscare, Ending A before hell, phone, two players.
+- **Not checked:** Dan's tape hit, the manager's bats hit, the real jumpscare, Ending A before hell, phone, two players.
+- **Approved by ear (yungpl4to):** "Sounds good". New scenes use this same set.
 - **Backup:** ServerStorage.Backup_ScareSounds_20261223 (old sources, with their paths).
