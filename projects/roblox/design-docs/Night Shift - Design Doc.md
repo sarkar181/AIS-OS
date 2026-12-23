@@ -58,8 +58,8 @@ Story and endings: [[projects/roblox/design-docs/Night Shift - Story Bible|Story
 - 5 boxes at the bottom of the screen, Minecraft style. The selected box is what's in your hand.
 - Every item you pick up shows there. The bar only grows when you have more than 5 things (mostly Night 6).
 - Things you carry (at most 5): fuel can, envelope, flashlight, snack.
-- Key items: spare fuse, cellar key, candle, Holy Light, ritual key, tape. They use empty boxes, never cost carrying room, can't be thrown away and stay when you die.
-- The candle's box becomes the Holy Light. Spare batteries are a number on the flashlight. The note has its own key, no box.
+- Key items: spare fuse, cellar key, candle, ritual key, tape. They use empty boxes, never cost carrying room, can't be thrown away and stay when you die.
+- The Holy Light has its own gold box right of the bar. It is never in your hand: it only comes up while you shine it on the manager, close to him. Spare batteries are a number on the flashlight. The note has its own key, no box.
 - Switch: number keys, mouse wheel, tap a box (phone), d-pad left / right (gamepad).
 - 5 carried things and you pick something up: it replaces the item in your hand. That item goes back where it came from.
 - The generator needs the fuel can selected. The tree takes the envelope selected.

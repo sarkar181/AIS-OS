@@ -1518,6 +1518,24 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Approved by ear (yungpl4to):** "Sounds good". New scenes use this same set.
 - **Backup:** ServerStorage.Backup_ScareSounds_20261223 (old sources, with their paths).
 
+## 2026-12-23 - Night Shift: the manager talks on Night 6, the Holy Light has its own box (v1055)
+- **Decision (yungpl4to):** the Holy Light sits in a small premium box next to the hotbar and can't be held in the hand. You can only shine it when you are close to the manager. He talks before that.
+- **Why he was silent:** his only Night 6 line was for players without the light. With it he just stood there. No words were ever written for that.
+- **His lines (written by Claude from the Story Bible, yungpl4to can change them):**
+  - "Three o'clock. And you're still standing."
+  - "Your friend asked too many questions. So I asked him to help me carry something."
+  - "I was the first one behind that counter. I'm still here because there's always a new clerk."
+  - Only if you have the Holy Light: "Wait. What did you bring with you?"
+  - Where: ServerScriptService > Story > ManagerNight6, LINES at the top.
+- **The scene now:** he stops in front of you and says his lines. Walk away and he finishes the line, follows you and goes on. Then you have 20 seconds to use the light. No light, or too late: the old offering line and the Lamplighter.
+- **The box:** gold, right of the hotbar, no number key. It glows when you are within 10 studs of him and he is done talking.
+- **The lamp:** comes up in your hand only while you hold E, then goes back. What you held comes back into your hand.
+- **Replaces:** "candle and lamp stay in the hotbar from Night 5 and give light in the hand" (v1050). The candle still does until the lamp is lit. The lamp doesn't.
+- **Dev menu:** STORY 5-6, "He talks, then hold E" and "Bats now (no talk)".
+- **Checked in Play:** the whole scene with and without the light, walking away while he talks, letting go early, 14 studs is too far, the fuse back in the hand after, taking the ritual key, waiting too long, lighting the real lamp in the cellar, the night ending while the light is on him. No script errors.
+- **Not checked:** phone, two players, a full Night 6 by hand.
+- **Backup:** ServerStorage.Backup_HolyLightBox_20261223.
+
 ## 2026-12-23 - Night Shift: new basement hints, and a photo of you at the pumps (v1055)
 - **Why:** four of the seven basement papers still told the old story (four men and "a fifth"). Canon is the seven, the wish, the manager and Dan.
 - **Decision (yungpl4to):** creepier and less clear. The papers hint, they never explain.
