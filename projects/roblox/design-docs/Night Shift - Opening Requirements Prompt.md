@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: requirements complete (Part 1 answered 2026-12-23), waiting for yungpl4to's master prompt
+status: done. The master prompt came in 2026-12-23, see Night Shift - Opening Master Prompt
 created: 2026-12-23
 place: v1055
 ---

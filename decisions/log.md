@@ -1558,4 +1558,5 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
   - Dan wears a rust orange hoodie everywhere, also on the tape and on the chair on Night 6 (dirty and faded there). He is dark grey today.
   - Kept from the old opening: his profile page, the look at the missing poster. With those it is about 1:35.
   - All new lines are chosen.
-- **Next:** yungpl4to sends the master prompt. Requirements: [[Night Shift - Opening Requirements Prompt]].
+- **Master prompt is in:** [[Night Shift - Opening Master Prompt]]. Rule from yungpl4to: inspect, plan, OK for each milestone, backup before every big change. Plan: [[Night Shift - Opening Build Plan]].
+- **Correction:** the station is dry because the storm follows the night's clock, and that starts after the opening.
