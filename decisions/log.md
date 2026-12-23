@@ -1487,3 +1487,14 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not changed (yungpl4to chose only the candle):** the lamp still goes away after you light it and comes back on Night 6. The empty lamp's text is the same.
 - **Checked in Play, nothing asked:** no candle on Night 4, there on Nights 5 and 6. Took it with E, lit the lamp in the cellar, Holy Light in the hotbar on Night 6. No errors.
 - **Backup:** ServerStorage.Backup_CandleNight5_20261223.
+
+## 2026-12-23 - Night Shift: new scare sounds, the manager jumps in your face (v1050)
+- **Asked by yungpl4to:** the jumpscare sounds are bad in every horror scene, the manager glitches when he comes for the money, and the $0 kill should be a sudden jump to the face with him talking.
+- **The sounds, why:** the old hits were 95 to 98 % deep bass, so small speakers barely play them. Some took 0.7 to 0.95 s to get loud, so they came after the scare. One file was used in about 9 places. The chase loop was a scream.
+- **The sounds, now:** hits from APM's "Horror Tools", loud within about 0.1 s. Growls are a bear, slowed down. The chase loop is a low rumble. All Roblox-licensed, nothing uploaded.
+- **Silent kill:** the Lamplighter's own kills had no sound at all (the chase music stops as they begin). Now: a hit as he reaches your face, a rumble that rises while he pulls you in, a deep impact on the flash. Owner: SoulSceneClient, for all kill styles.
+- **The glitch:** the manager could stand inside the register counter, because his code did not know the booth (it is in PinewoodStation, not NightShift_Map). He now looks for a free spot in both. He also no longer pops in: the screen goes black for a moment and opens on him.
+- **The $0 kill:** he counts, stares, jumps the gap in 0.1 s, bares his teeth, then grins and says "Nothing. Not one dollar." in your face. Black. The death screen shows the same line (it used to say "The lights went out."). No new lines written.
+- **Checked in Play:** the $0 kill at the register, the Lamplighter's kill from the ground and from the ceiling, the counter scare, the false scare, the hell scene, Ending B. No script errors. All new hits, growls and swells load. Free-spot check without Play: 527 of 530 (the other 3 are at the counter).
+- **Not checked:** how it sounds (Claude can't hear, only measure), Dan's tape hit, the manager's bats hit, the real jumpscare, Ending A before hell, phone, two players.
+- **Backup:** ServerStorage.Backup_ScareSounds_20261223 (old sources, with their paths).
