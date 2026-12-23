@@ -10,7 +10,7 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 - [x] Car standing in the shop aisle (2026-12-23)
 - [x] Every item you pick up shows in the hotbar, 5 boxes (2026-12-23)
 - [x] Manager talks before the Holy Light, the light has its own gold box (2026-12-23)
-- [ ] New opening: OK M1 (storm, road, forest, station). Plan: design-docs/Night Shift - Opening Build Plan.md
+- [ ] New opening, M1 (storm, road, forest, station) is built: look at it (dev menu 0, "Rainy drive" and "Station in the storm"), pick the lamps, then OK M2 (bedroom). Plan: design-docs/Night Shift - Opening Build Plan.md
 - [ ] Read the manager's 4 new lines and change what you want (ServerScriptService > Story > ManagerNight6, LINES)
 - [ ] Try the hotbar by hand: number keys 1 to 9, mouse wheel, phone
 - [ ] Look at the new tree, candles and cars in the game at night (Studio open on screen). Only checked by numbers so far

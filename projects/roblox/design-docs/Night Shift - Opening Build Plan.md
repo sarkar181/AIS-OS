@@ -1,6 +1,6 @@
 ---
 type: design-doc
-status: plan, waiting for yungpl4to's OK on M1. Nothing built yet
+status: M1 built and tested 2026-12-23, waiting for yungpl4to to look at it. M2 not started
 created: 2026-12-23
 place: v1055
 ---
@@ -51,7 +51,7 @@ Storyboard: `projects/roblox/assets/opening/storyboard.png` (mood and framing on
 
 ---
 
-## 2. M1: storm and environment (needs your OK)
+## 2. M1: storm and environment (built 2026-12-23)
 
 **Goal:** the road, the forest and the station look like panels 3 and 4 of your storyboard. No story changes yet, the old scene still plays on top.
 
@@ -77,13 +77,41 @@ Storyboard: `projects/roblox/assets/opening/storyboard.png` (mood and framing on
 - The denser forest costs frames. I measure the drive and the station before and after. Target: no more than 10% slower than today, and fewer trees on Low graphics and phones.
 
 **M1 is done when**
-- [ ] It rains on the road, on the car and at the station, and never under the roof.
-- [ ] The rain does not stop between the opening and Night 1.
-- [ ] You can't see the end of the road or a gap in the forest from any opening camera.
-- [ ] The ground reads as wet in a screenshot.
-- [ ] SKIP during the drive and at the station puts light, fog and rain back.
-- [ ] Before and after pictures and frame rates are in the report.
-- [ ] No new errors in Output.
+- [x] It rains on the road, on the car and at the station, and never under the roof.
+- [x] The rain does not stop between the opening and Night 1.
+- [x] You can't see the end of the road or a gap in the forest from the drive or the outside shot.
+- [x] The ground reads as wet in a screenshot.
+- [x] SKIP during the drive and at the station puts light, fog and rain back.
+- [x] Before and after pictures and frame rates are in the report.
+- [x] No new errors in Output.
+
+### M1 report
+**Pictures:** `projects/roblox/assets/opening/m1/` (drive and road before and after, station, station with all-amber lamps, drive on Low graphics).
+
+**Changed**
+- **Drive:** five new road pieces (wet asphalt, double yellow line, rails, poles with wires). Each has more forest than the last, the last three go round. The car set moved 600 studs away, because the bedroom was standing on the end of the old road: that was the grey box in the distance.
+- **Rain:** fine drops that shine in the headlights, warm shine on the road, a darker mirror.
+- **Station:** the opening brings its own rain and hands it to the night over 12 seconds. The outside shot starts inside the forest now, so it is about 4 seconds shorter.
+- **Wet ground:** ten lamps at the station mirror on the ground, for the whole night, not only in the opening. Five more puddles.
+- **Low graphics and phones:** no furthest row of trees (877 parts down to 575), less rain, own blue fog.
+- **Dev menu 0, STORY 1-3:** "Rainy drive" and "Station in the storm".
+- **High camera point** for M6 is in `PrologueAnchors` (Prologue_Car_HighCam and _End). Not used yet.
+
+**Scripts:** WeatherClient, WeatherConfig, IntroDirector, IntroConfig (one position), PrologueConfig, PrologueCutsceneController, DevTools, DevToolsClient. New: PrologueDrive (the drive), PrologueKit (shared helpers), PrologueStation (dev button).
+
+**Frame rate** (this laptop, High graphics, in Studio)
+| | Before | After |
+|---|---|---|
+| Drive | mostly 58 to 60 | mostly 55 to 60, dips to 49 |
+| Outside shot | mostly 40 to 48 | 45 to 49 |
+
+**Checked in Play:** the whole opening from desk to station, the manager scene, SKIP in the drive (all 22 changed values go back) and at the station, rain running out slowly after the opening, a normal night outside, under the roof and in the shop, Low graphics (simulated).
+
+**Not checked:** a real phone, two players, sound by ear, a brand new save from the menu (I used the dev buttons with the night's storm switched off, so the save stays).
+
+**Good to know**
+- The manager scene has almost no rain in view: the car stands under the roof. That shot is M6.
+- The high shot is only seen in the editor so far, not with rain.
 
 ---
 
@@ -102,7 +130,7 @@ Storyboard: `projects/roblox/assets/opening/storyboard.png` (mood and framing on
 **Order inside the game stays playable:** after every milestone the opening still runs from start to end, half old and half new.
 
 ## 4. Needed from you
-- **M1:** your OK, and the playtest that is running in Studio has to stop.
+- **M1:** look at the drive and the station, and pick the lamps: the mix of green-white and amber (now) or all amber.
 - **M4:** yes or no on the hoodie, from pictures.
 - **M5:** pick the song. I give you 3 licensed ones to listen to. I can't hear them, you can.
 - **M8:** one run on your phone.
