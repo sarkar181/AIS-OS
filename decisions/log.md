@@ -1480,3 +1480,10 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in playtests:** holding E by hand, letting go early, no light, power off, outside the shop, the night ending in the middle, taking the key, Low graphics, Reduced flashing, phone-size screen. No errors.
 - **Not checked:** how it sounds, two players, a real phone, a full Night 5 to 6 run by hand.
 - **Backup:** ServerStorage.Backup_HolyLightBats_20261224.
+
+## 2026-12-23 - Night Shift: the Holy Light candle is there for everyone
+- **Decision (yungpl4to):** from Night 5 the candle stands by the offering tree even if you never asked "Where is the Holy Light?". The question is a hint now, not a lock.
+- **Why:** skipping one question on Night 5 meant certain death on Night 6.
+- **Not changed (yungpl4to chose only the candle):** the lamp still goes away after you light it and comes back on Night 6. The empty lamp's text is the same.
+- **Checked:** the rule by itself, 10 cases. A run in Play is still to do.
+- **Backup:** ServerStorage.Backup_CandleNight5_20261223.
