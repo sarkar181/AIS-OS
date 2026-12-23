@@ -1578,3 +1578,9 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Correction:** `storyboard.png` in the project was the wrong picture (a game screenshot). It is `storyboard.jpg` now, with the real four panels.
 - **Open:** "Last active: 11 months ago" on Dan's profile does not fit "a year ago".
 - **Backup:** ServerStorage.Backup_OpeningM2_20261223.
+
+## 2026-12-23 - Night Shift: one photo in the bedroom, M2 saved, M3 built
+- **Decision (yungpl4to):** keep the photo on the table, take the one on the wall down. M2 is fine, go ahead with M3.
+- **Built:** memory 1. Two boys run through a golden evening wood, Dan laughs back at you and is gone behind a tree. Saved with M2 as v1077. Full report and pictures: [[Night Shift - Opening Build Plan]].
+- **For now:** memory 1 plays from the dev menu only. It gets cut into the drive in M5, with the song.
+- **Backup:** ServerStorage.Backup_OpeningM3_20261223. The wall photo is in Backup_OpeningM2_20261223.

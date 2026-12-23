@@ -115,7 +115,7 @@ Storyboard: `projects/roblox/assets/opening/storyboard.jpg` (mood and framing on
 
 ---
 
-## 2b. M2: the bedroom (built 2026-12-23)
+## 2b. M2: the bedroom (built 2026-12-23, approved, saved v1077)
 
 **Goal:** panel 1 of the storyboard. About 25 seconds, it became 27.
 
@@ -133,7 +133,7 @@ Storyboard: `projects/roblox/assets/opening/storyboard.jpg` (mood and framing on
 | 0:23 | Your hand takes the keys, then the photo of you two | (no words) |
 
 **Changed**
-- **Room:** a second window next to the monitor with a forest and rain. Framed photo on the desk. The kids' photo hangs flat on the wall now. The desk lamp stays off, the monitor lights the room.
+- **Room:** a second window next to the monitor with a forest and rain. Framed photo on the desk. The kids' photo on the wall is gone (one photo is enough, the one on the desk stays). The desk lamp stays off, the monitor lights the room.
 - **Pictures of Dan:** dark messy hair and rust orange hoodie at every age, you in dark blue. All drawn in the game, no uploads.
 - **Phone:** one script (`PhoneCall`) draws the missed call and the call in the good ending. Same phone, same place on the desk, same buzz.
 - **SKIP text:** your two exact lines.
@@ -151,6 +151,48 @@ Storyboard: `projects/roblox/assets/opening/storyboard.jpg` (mood and framing on
 **Good to know**
 - At the desk you see each player's own avatar, so not always a dark blue hoodie.
 - His profile says "Last active: 11 months ago", but he vanished a year ago. Kept, because it was an approved text. Decide: mistake, or a creepy hint?
+
+---
+
+## 2c. M3: memory 1, the woods (built 2026-12-23, saved v1077, waiting for your OK)
+
+**Goal:** panel 2 of the storyboard. About 3 seconds, it became 3.8 so Dan has time to vanish.
+
+### M3 report
+**Pictures:** `projects/roblox/assets/opening/m3/` (picture 2 was taken just before the flashlight beam got shorter)
+
+**What you see**
+| Time | Picture | Sound |
+|---|---|---|
+| 0:00 | Golden evening. Two boys run down a forest path towards the sun, the camera runs behind you | Birds, feet on dirt, no rain |
+| 0:00.4 | Dan looks back over his shoulder, laughing | Dan: "Bet you can't find me!" |
+| 0:02.3 | He leaves the path | |
+| 0:03 | He is gone behind the big tree. You slow down | |
+
+**Inspected:** Dan's model and how the chair scenes move it, the road trees and ferns, the director, the graphics settings, who else changes the light.
+
+**Changed**
+- **Woods:** new set `IntroSets.MemoryWoods`, 1,416 parts. 525 of them (far trees, half the grass, sun shafts, dust) are left out on phones and Low.
+- **The boys:** Dan's own body at a child's size, bigger eyes, open laugh, flashlight. Dan in rust orange, you in dark blue.
+- **The run:** made in code, no uploaded animation. Steps follow the ground speed, so the feet do not slide much.
+- **Dev menu 0:** "Memory 1: the woods".
+
+**Reused:** Dan's body and joints, the trees and ferns from the road, subtitles, SKIP, the birds from the good ending.
+
+**Scripts:** new `PrologueMemory1` (the scene) and `MemoryBoy` (moves a boy; memories 2 and 3 can use it). Changed: PrologueConfig (all numbers are in `Prologue.Memory1`), DevTools, DevToolsClient, FriendPortrait (the wall photo's drawing code is out).
+
+**Fixed while testing**
+- Dan ran through the big tree. He goes round it now.
+- The shift clock on the server kept turning the evening back to night. The scene holds its own time.
+- On Low the sky was teal. The scene brings its own haze.
+
+**Checked in Play:** the scene alone four times on High (60 frames per second, slowest frame 24 ms), Low graphics, SKIP in the middle (light, sky, camera and set all go back), the bedroom with one photo, the whole opening to its end (43 seconds, 60 frames per second). No errors.
+
+**Not checked:** a real phone, two players, sound by ear.
+
+**Good to know**
+- It is not in the opening yet. The wiper cuts from the drive into the memories are M5. Until then: dev menu only.
+- No song yet. You pick it in M5, and it plays warm and clear here.
 
 ---
 
