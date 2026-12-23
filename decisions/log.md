@@ -1541,6 +1541,7 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Decision (yungpl4to):** creepier and less clear. The papers hint, they never explain.
 - **New texts:** torn letter (Dan, to you), photograph ("still here", the manager, never said), ledger (a wish, a vessel, granted), stained page (a fair warning about untying him, right before the choice), pinned photographs. Kept: wall scratch, maintenance log, scribbled note signed D.
 - **Decision (yungpl4to):** the last pinned photo is the player, refueling a car, shot from behind. Each player sees their own avatar, on the wall and in the note. Drawn in the game, nothing uploaded.
+- **Changed (yungpl4to, v1056):** big flat pictures an avatar wears (like "meme2") are left out of that photo. The avatar still wears them in the game.
 - **Code:** texts in ReplicatedStorage.Story.Notes. The picture: Story.PumpPhoto + Story.PumpPhotoSet. On the wall: PumpPhotoClient (tag "PumpPhoto"). In the note: NoteReader (Photo = true).
 - **Checked in Play:** all five notes open and the text fits, the photo on the wall and in the note, two of the notes at phone size. No errors.
 - **Not checked:** a real phone, two players, reading them during a real night.
