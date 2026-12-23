@@ -125,6 +125,11 @@ Each night moves both the gameplay and the mystery forward. The player always ha
 - **Dan:** the manager took him. Lured downstairs on a shift ("help me carry something").
 - These are told in the Night 6 note (`Notes.N6_LamplighterNote`): Dan's diary, then the seven's handwriting, then "Sacrifice me."
 
+### Decided 2026-12-23 (yungpl4to, for the new opening)
+- **You and Dan grew up together.** The opening shows it in three short memories.
+- **The missed call:** Dan called you the night he vanished (11:42 PM, his phone's last signal) and you didn't pick up. In Ending B the same phone rings again and you answer.
+- Not built yet: [[Night Shift - Opening Requirements Prompt]].
+
 ## 14. Still open (don't answer these as canon; bring options)
 - What did each of the seven wish for? (The group's wish is decided: never die.)
 - What exactly happened when the ritual failed?

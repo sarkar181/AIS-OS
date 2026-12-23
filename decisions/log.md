@@ -1545,3 +1545,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in Play:** all five notes open and the text fits, the photo on the wall and in the note, two of the notes at phone size. No errors.
 - **Not checked:** a real phone, two players, reading them during a real night.
 - **Backup:** ServerStorage.Backup_BasementHints_20261223.
+
+## 2026-12-23 - Night Shift: what the new opening is about (nothing built yet)
+- **Why:** the opening never says Dan is your friend, never shows the friendship, and the rain stops when the car is seen from outside.
+- **Decisions (yungpl4to):**
+  - Three memories of you and Dan growing up together: two boys playing in the woods, teenagers gaming, Dan leaving for his first night shift.
+  - **New story fact:** Dan called you the night he vanished and you didn't pick up. The good ending's phone call answers it.
+  - The memories play during the rainy drive, cut by the wiper.
+  - The opening gets shorter: about 1:30 before the station tour (about 2 minutes now, by the script timings).
+- **Next:** yungpl4to answers Part 1 and sends the master prompt. Requirements: [[Night Shift - Opening Requirements Prompt]].
+- **Still drafts:** all new lines, Dan's orange hoodie, why you didn't pick up.
