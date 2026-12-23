@@ -1584,3 +1584,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Built:** memory 1. Two boys run through a golden evening wood, Dan laughs back at you and is gone behind a tree. Saved with M2 as v1077. Full report and pictures: [[Night Shift - Opening Build Plan]].
 - **For now:** memory 1 plays from the dev menu only. It gets cut into the drive in M5, with the song.
 - **Backup:** ServerStorage.Backup_OpeningM3_20261223. The wall photo is in Backup_OpeningM2_20261223.
+
+## 2026-12-23 - Night Shift: sharper Lamplighter eyes, taller counter, tree deeper in the forest (v1080)
+- **Decision (yungpl4to):** tree further into the forest, counter taller so crouching hides you, and he has to see you when you stand there or follow him home.
+- **Why he missed you:** the counter glass blocked his sight. On the way home the code never let him catch anyone.
+- **Eyes and ears:** he sees through glass, tree trunks block him. He hears walking within 16 studs and running within 30. Crouching is silent. Follow him home and he turns round, then takes you if you keep coming. Closer than 7 studs: at once.
+- **Counter:** 0.55 studs taller, with everything on it. Crouching lowers the view 2.2 studs instead of 1.8, everywhere in the game.
+- **Tree:** 25 studs deeper, with six new candles on the path. The deadly edge fog now leaves 24 studs around the tree alone.
+- **Checked in Play:** seen standing at the register (forced and normal visit), hidden while crouched, found by his "remembers your hiding place" check, followed home running and walking, tree walk without fog, the old man's talk and sale, card and cash, cash drawer, both deliveries land on the counter. No errors.
+- **Not checked:** making an offering, the Night 5 candle and the Night 6 scene at the new tree spot, standing still beside his path, phone, two players.
+- **Backup:** ServerStorage.Backup_TreeCounterSight_20261223 (old scripts, and OldPlaces with every old position). v1077 to v1079 may hold half-finished parts of this. Last version before it: v1064.
