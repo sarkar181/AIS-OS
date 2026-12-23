@@ -1488,6 +1488,24 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Checked in Play, nothing asked:** no candle on Night 4, there on Nights 5 and 6. Took it with E, lit the lamp in the cellar, Holy Light in the hotbar on Night 6. No errors.
 - **Backup:** ServerStorage.Backup_CandleNight5_20261223.
 
+## 2026-12-23 - Night Shift: no more cars in the shop, every item in the hotbar (v1050)
+- **The bug (yungpl4to's screenshot):** a customer's car stood in the shop aisle. The game counted how far the car had driven instead of measuring where it really was. If something held the car up, the count was wrong, it missed its parking spot and kept rolling through the front window.
+- **Fix:** shop cars and fuel cars now measure their real place on the route and stop at the end of it. A leaving fuel car honks and waits up to 12 seconds if you stand behind it, then drives out forward.
+- **Decision (yungpl4to):** every item you pick up shows in the hotbar: fuse, cellar key, candle, Holy Light, ritual key, tape, envelope, fuel can, flashlight.
+- **Decision (yungpl4to):** no long hotbar. It stays 5 boxes. It only grows when you have more than 5 things, mostly on Night 6.
+- **Hotbar rules:**
+  - Key items use the empty boxes and never cost you carrying room. You can always pick up 5 normal things.
+  - Key items can't be thrown away and you keep them when you die.
+  - The candle's box becomes the Holy Light when the lamp is lit.
+  - Spare batteries are a small number on the flashlight. The note has no box, it has its own key.
+- **Replaces:** the v1044 line "the lamp still goes away after you light it and comes back on Night 6". Candle and lamp now stay in the hotbar from Night 5, and they give light in the hand without a battery.
+- **Dev menu:** ITEMS, "Every key item (3 clicks)". The third click puts your own story back.
+- **Code:** ReplicatedStorage.HotbarItems (names, icon angles), Systems.KeyItems (which key items you own), Systems.Carry (the boxes).
+- **Checked in Play:** taking the ritual key after the manager turns into bats, the cellar key, the candle, lighting the lamp, the fuse out of the crate and into the breaker, 7 boxes at once, dying and coming back. Shop cars parked outside. A fuel car with a player behind it honked, waited and drove out. No errors in the console.
+- **Checked without Play:** 317 made-up drives with cars being pushed or blocked, none ended in the shop. The old code failed 13 of 60.
+- **Not checked:** picking up the tape by hand, opening the cellar chain and the steel door with the keys (that code was not changed), the number keys by hand, phone, two players.
+- **Backup:** ServerStorage.Backup_CarsHotbar_20261223.
+
 ## 2026-12-23 - Night Shift: new scare sounds, the manager jumps in your face (v1050)
 - **Asked by yungpl4to:** the jumpscare sounds are bad in every horror scene, the manager glitches when he comes for the money, and the $0 kill should be a sudden jump to the face with him talking.
 - **The sounds, why:** the old hits were 95 to 98 % deep bass, so small speakers barely play them. Some took 0.7 to 0.95 s to get loud, so they came after the scare. One file was used in about 9 places. The chase loop was a scream.

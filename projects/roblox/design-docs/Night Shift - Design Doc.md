@@ -54,15 +54,18 @@ Story and endings: [[projects/roblox/design-docs/Night Shift - Story Bible|Story
 | UI (menu, HUD, shop, end screens) | Claude | M6 | todo |
 | Audio | Claude | M6 | todo |
 
-### Hotbar (built 2026-12-10)
-- 2 slots at the bottom of the screen, Minecraft style. The selected slot is what's in your hand.
-- Any 2 items: fuel can + envelope, 2 envelopes, or 2 fuel cans.
-- Switch: keys 1 / 2, mouse wheel, tap a slot (phone), d-pad left / right (gamepad).
-- Both slots full and you pick something up: it replaces the item in your hand. That item goes back where it came from (fuel can to the rack, envelope to its spot).
+### Hotbar (built 2026-12-10, rules changed 2026-12-23)
+- 5 boxes at the bottom of the screen, Minecraft style. The selected box is what's in your hand.
+- Every item you pick up shows there. The bar only grows when you have more than 5 things (mostly Night 6).
+- Things you carry (at most 5): fuel can, envelope, flashlight, snack.
+- Key items: spare fuse, cellar key, candle, Holy Light, ritual key, tape. They use empty boxes, never cost carrying room, can't be thrown away and stay when you die.
+- The candle's box becomes the Holy Light. Spare batteries are a number on the flashlight. The note has its own key, no box.
+- Switch: number keys, mouse wheel, tap a box (phone), d-pad left / right (gamepad).
+- 5 carried things and you pick something up: it replaces the item in your hand. That item goes back where it came from.
 - The generator needs the fuel can selected. The tree takes the envelope selected.
-- Die or rejoin: both slots empty, carried envelopes go back.
+- Die: fuel can and envelopes go back where they came from. Flashlight and key items stay with you.
 - Hidden during the intro, on the cameras and in the death scene.
-- Code: `Systems.Carry` (slots, server only), `StarterPlayerScripts.HotbarClient` (UI and input), icons in `ReplicatedStorage.HotbarIcons`. Dev key `\` fills both slots. Cash dev keys moved from 1 / 2 to `[` and `;`.
+- Code: `Systems.Carry` (boxes, server only), `Systems.KeyItems` (which key items you own), `ReplicatedStorage.HotbarItems` (names, icon angles), `StarterPlayerScripts.HotbarClient` (UI and input), icons in `ReplicatedStorage.HotbarIcons`. Dev menu (0), ITEMS: "Every key item (3 clicks)".
 
 ## Milestones
 - [x] M1 (Nov 28 - Dec 4): Map. Status 2026-11-27: blockout, storefront, signs, lighting, 420-tree forest (user's pine, tall trunk) done; props in progress. Station, shop interior, pumps, parking, generator room, storage, forest edge, road. Lighting + fog.
