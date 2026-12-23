@@ -1517,3 +1517,13 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Not checked:** Dan's tape hit, the manager's bats hit, the real jumpscare, Ending A before hell, phone, two players.
 - **Approved by ear (yungpl4to):** "Sounds good". New scenes use this same set.
 - **Backup:** ServerStorage.Backup_ScareSounds_20261223 (old sources, with their paths).
+
+## 2026-12-23 - Night Shift: new basement hints, and a photo of you at the pumps (v1055)
+- **Why:** four of the seven basement papers still told the old story (four men and "a fifth"). Canon is the seven, the wish, the manager and Dan.
+- **Decision (yungpl4to):** creepier and less clear. The papers hint, they never explain.
+- **New texts:** torn letter (Dan, to you), photograph ("still here", the manager, never said), ledger (a wish, a vessel, granted), stained page (a fair warning about untying him, right before the choice), pinned photographs. Kept: wall scratch, maintenance log, scribbled note signed D.
+- **Decision (yungpl4to):** the last pinned photo is the player, refueling a car, shot from behind. Each player sees their own avatar, on the wall and in the note. Drawn in the game, nothing uploaded.
+- **Code:** texts in ReplicatedStorage.Story.Notes. The picture: Story.PumpPhoto + Story.PumpPhotoSet. On the wall: PumpPhotoClient (tag "PumpPhoto"). In the note: NoteReader (Photo = true).
+- **Checked in Play:** all five notes open and the text fits, the photo on the wall and in the note, two of the notes at phone size. No errors.
+- **Not checked:** a real phone, two players, reading them during a real night.
+- **Backup:** ServerStorage.Backup_BasementHints_20261223.
