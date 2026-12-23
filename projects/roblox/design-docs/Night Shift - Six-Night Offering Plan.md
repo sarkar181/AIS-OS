@@ -187,4 +187,4 @@ Dev menu: one button per new step (memory rule), e.g. "Key now", "Light rule dea
   - `StarterPlayerScripts.OfferingCrows`: seven crows. They watch you, shout when you come close, go quiet when the tree takes a gift, and all fly up when the gift is used or the bats arrive.
   - Dev menu: STORY 5-6 "In front of you (hold E)", "Bats now"; SCARES "Crows fly up". Pictures: `assets/holy-light/screenshots/`.
   - NOT checked: sound by ear, two players, a real phone.
-- **Stage 5, part 2 changed (2026-12-23):** `TreeCandle` shows for everyone from Night 5 (`CANDLE_NIGHT` in `Story.HolyLight`), asked or not. Before, only after "Where is the Holy Light?".
+- **Stage 5, part 2 changed (2026-12-23, place v1044):** `TreeCandle` shows for everyone from Night 5 (`CANDLE_NIGHT` in `Story.HolyLight`), asked or not. Before, only after "Where is the Holy Light?".
