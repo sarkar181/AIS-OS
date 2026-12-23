@@ -1562,8 +1562,8 @@ From [[projects/roblox/design-docs/Night Shift - Lamplighter Mind Prompt|Lamplig
 - **Master prompt is in:** [[Night Shift - Opening Master Prompt]]. Rule from yungpl4to: inspect, plan, OK for each milestone, backup before every big change. Plan: [[Night Shift - Opening Build Plan]].
 - **Correction:** the station is dry because the storm follows the night's clock, and that starts after the opening.
 
-## 2026-12-23 - Night Shift: new opening, M1 built (storm, road, forest, station)
-- **Decision (yungpl4to):** "Build M1".
+## 2026-12-23 - Night Shift: new opening, M1 built (storm, road, forest, station, v1064)
+- **Decision (yungpl4to):** "Build M1", then OK to save it. Last version known from before M1: v1056.
 - **Built:** new wet road with rails and poles, forest that gets denser, rain from the drive until into Night 1, reflections of the lamps on the wet ground, two dev buttons. Full report and pictures: [[Night Shift - Opening Build Plan]].
 - **Side effects outside the opening:** Night 1 starts with rain already falling. The station lamps mirror on the wet ground all night.
 - **Frame rate:** drive mostly 55 to 60 (was 58 to 60), outside shot 45 to 49 (was mostly 40 to 48).

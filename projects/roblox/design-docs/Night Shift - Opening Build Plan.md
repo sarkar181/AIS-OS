@@ -1,8 +1,8 @@
 ---
 type: design-doc
-status: M1 built and tested 2026-12-23, waiting for yungpl4to to look at it. M2 not started
+status: M1 built, tested and saved 2026-12-23 (v1064). M2 not started, needs yungpl4to's OK
 created: 2026-12-23
-place: v1055
+place: v1064
 ---
 
 # Night Shift - Opening Build Plan
