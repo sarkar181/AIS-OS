@@ -10,7 +10,7 @@ Simple task list. Ask the AIOS to add, check off, or reprioritize. Ties to `cont
 - [x] Car standing in the shop aisle (2026-12-23)
 - [x] Every item you pick up shows in the hotbar, 5 boxes (2026-12-23)
 - [x] Manager talks before the Holy Light, the light has its own gold box (2026-12-23)
-- [ ] New opening, M1 (storm, road, forest, station) is saved (v1064). M2 (bedroom) and M3 (memory 1, the woods) are saved (v1077). M3 is OK. M4 (memories 2 and 3) started: hoodie pictures of the tape are in assets/opening/m4, still to take: chair after, Ending B. On the tape an orange hoodie looks teal (stacked colour filters), fix with the hoodie. Still to pick: station lamps (mix or all amber), and "Last active: 11 months ago" on his profile (mistake or hint). Plan: design-docs/Night Shift - Opening Build Plan.md
+- [ ] New opening, M1 (storm, road, forest, station) is saved (v1064). M2 (bedroom) and M3 (memory 1, the woods) are saved (v1077). M3 is OK. M4 (memories 2 and 3) started: hoodie pictures are in assets/opening/m4 (tape, Ending A, Ending B). Waiting for yes or no. If yes: hoodie rgb(204,118,52), darker parts rgb(172,98,42) on ReplicatedStorage.Story.Dan, and the tape filter (TapeSceneClient, Dan tape) from -0.85 to -0.1 so colours stop flipping. Still to pick: station lamps (mix or all amber), and "Last active: 11 months ago" on his profile (mistake or hint). Plan: design-docs/Night Shift - Opening Build Plan.md
 - [x] He chokes you when he catches you at the envelope drop (2026-12-23, v1084)
 - [ ] Listen to the choke sounds (dev menu 0, HIS VISIT, "Visit: only the choke"), then publish so the live game gets it
 - [ ] Read the manager's 4 new lines and change what you want (ServerScriptService > Story > ManagerNight6, LINES)
